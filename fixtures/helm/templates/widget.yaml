@@ -1,0 +1,8 @@
+{{- $existing := lookup "v1" "ConfigMap" .Release.Namespace "seed" -}}
+apiVersion: example.com/v1
+kind: Widget
+metadata:
+  name: {{ .Values.widgetName }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  observed: {{ if $existing }}true{{ else }}false{{ end }}

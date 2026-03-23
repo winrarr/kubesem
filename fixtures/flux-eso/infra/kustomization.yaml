@@ -1,0 +1,4 @@
+resources:
+  - namespace.yaml
+  - eso-crd.yaml
+  - externalsecret.yaml

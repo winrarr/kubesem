@@ -1,0 +1,11 @@
+{
+  "hints": [
+    {
+      "kind": "flux.source-binding",
+      "payload": {
+        "sourceKey": "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform",
+        "artifactRoot": "."
+      }
+    }
+  ]
+}

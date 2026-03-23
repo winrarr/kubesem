@@ -1,0 +1,511 @@
+{
+  "rootPath": "$FIXTURE_ROOT/helm",
+  "summary": {
+    "targetCount": 1,
+    "subjectCount": 3,
+    "objectCount": 2,
+    "relationCount": 1,
+    "conditionCount": 0,
+    "supersessionCount": 0,
+    "planConstraintCount": 1,
+    "gateConstraintCount": 0,
+    "declaredObjectCount": 2,
+    "derivedObjectCount": 0,
+    "edgeCount": 1,
+    "phaseCount": 2,
+    "diagnosticCount": 2,
+    "runtimeDependentObjectCount": 1,
+    "uncertainEdgeCount": 0,
+    "objectsByRenderer": {
+      "helm": 2
+    },
+    "objectsByCertainty": {
+      "Certain": 1,
+      "RuntimeDependent": 1
+    },
+    "objectsByTag": {
+      "missing-namespace": 1,
+      "runtime-state": 1,
+      "unsatisfied-prerequisite": 1
+    },
+    "edgesByKind": {
+      "WaitFor": 1
+    },
+    "edgesByReasonCode": {
+      "crd-prerequisite": 1
+    },
+    "diagnosticsByCode": {
+      "MissingNamespace": 1,
+      "RuntimeDependentHelm": 1
+    },
+    "diagnosticsBySeverity": {
+      "Warning": 2
+    }
+  },
+  "subjects": [
+    {
+      "id": "target:path|$FIXTURE_ROOT/helm|helm",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/helm\",\"metadata\":{\"required\":\"true\"},\"preferredMaterializer\":\"helm\",\"sourceExtension\":\"builtin.filesystem\",\"sourceObjectKey\":\"\",\"type\":\"path\"}",
+      "kind": "analysis.target.path",
+      "title": "$FIXTURE_ROOT/helm",
+      "body": {
+        "locator": "$FIXTURE_ROOT/helm",
+        "metadata": {
+          "required": "true"
+        },
+        "preferredMaterializer": "helm",
+        "sourceExtension": "builtin.filesystem",
+        "sourceObjectKey": "",
+        "type": "path"
+      },
+      "provenance": {
+        "analyzer": "builtin.filesystem"
+      }
+    },
+    {
+      "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/widgets.example.com",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"helm\",\"rootPath\":\"$FIXTURE_ROOT/helm\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/helm/crds/widgets.example.com.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/helm|helm\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "CustomResourceDefinition widgets.example.com",
+      "body": {
+        "group": "apiextensions.k8s.io",
+        "kind": "CustomResourceDefinition",
+        "name": "widgets.example.com",
+        "namespace": "",
+        "origin": {
+          "metadata": {
+            "helmCRD": "true"
+          },
+          "phaseHint": 0,
+          "renderer": "helm",
+          "rootPath": "$FIXTURE_ROOT/helm",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/helm|helm",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "apiextensions.k8s.io/v1",
+          "kind": "CustomResourceDefinition",
+          "metadata": {
+            "name": "widgets.example.com"
+          },
+          "spec": {
+            "group": "example.com",
+            "names": {
+              "kind": "Widget",
+              "plural": "widgets",
+              "singular": "widget"
+            },
+            "scope": "Namespaced",
+            "versions": [
+              {
+                "name": "v1",
+                "schema": {
+                  "openAPIV3Schema": {
+                    "type": "object"
+                  }
+                },
+                "served": true,
+                "storage": true
+              }
+            ]
+          }
+        },
+        "source": {
+          "documentIndex": 0,
+          "path": "$FIXTURE_ROOT/helm/crds/widgets.example.com.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "helm",
+        "parents": [
+          "path|$FIXTURE_ROOT/helm|helm"
+        ]
+      }
+    },
+    {
+      "id": "example.com/v1/Widget/default/sample-widget",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"helm\",\"rootPath\":\"$FIXTURE_ROOT/helm\",\"runtime\":true,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/helm/sample/templates/widget.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/helm|helm\",\"templatePath\":\"$FIXTURE_ROOT/helm/sample/templates/widget.yaml\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Widget default/sample-widget",
+      "body": {
+        "group": "example.com",
+        "kind": "Widget",
+        "name": "sample-widget",
+        "namespace": "default",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "helm",
+          "rootPath": "$FIXTURE_ROOT/helm",
+          "runtimeDependent": true,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/helm|helm",
+          "templatePath": "$FIXTURE_ROOT/helm/sample/templates/widget.yaml"
+        },
+        "raw": {
+          "apiVersion": "example.com/v1",
+          "kind": "Widget",
+          "metadata": {
+            "name": "sample-widget",
+            "namespace": "default"
+          },
+          "spec": {
+            "observed": false
+          }
+        },
+        "source": {
+          "documentIndex": 0,
+          "path": "$FIXTURE_ROOT/helm/sample/templates/widget.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "helm",
+        "parents": [
+          "path|$FIXTURE_ROOT/helm|helm"
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-0001",
+      "from": {
+        "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/widgets.example.com",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"helm\",\"rootPath\":\"$FIXTURE_ROOT/helm\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/helm/crds/widgets.example.com.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/helm|helm\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "example.com/v1/Widget/default/sample-widget",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"helm\",\"rootPath\":\"$FIXTURE_ROOT/helm\",\"runtime\":true,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/helm/sample/templates/widget.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/helm|helm\",\"templatePath\":\"$FIXTURE_ROOT/helm/sample/templates/widget.yaml\"}"
+      },
+      "kind": "WaitFor",
+      "title": "Widget default/sample-widget should wait for CRD CustomResourceDefinition widgets.example.com to be applied first",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Widget default/sample-widget should wait for CRD CustomResourceDefinition widgets.example.com to be applied first",
+        "planDependency": true,
+        "reasonCode": "crd-prerequisite",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    }
+  ],
+  "planConstraints": [
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "example.com/v1/Widget/default/sample-widget",
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"helm\",\"rootPath\":\"$FIXTURE_ROOT/helm\",\"runtime\":true,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/helm/sample/templates/widget.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/helm|helm\",\"templatePath\":\"$FIXTURE_ROOT/helm/sample/templates/widget.yaml\"}"
+        }
+      ],
+      "title": "Widget default/sample-widget should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "helm",
+        "parents": [
+          "example.com/v1/Widget/default/sample-widget|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"helm\",\"rootPath\":\"$FIXTURE_ROOT/helm\",\"runtime\":true,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/helm/sample/templates/widget.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/helm|helm\",\"templatePath\":\"$FIXTURE_ROOT/helm/sample/templates/widget.yaml\"}",
+          "path|$FIXTURE_ROOT/helm|helm"
+        ]
+      }
+    }
+  ],
+  "targets": [
+    {
+      "key": "path|$FIXTURE_ROOT/helm|helm",
+      "type": "path",
+      "locator": "$FIXTURE_ROOT/helm",
+      "preferredMaterializer": "helm",
+      "sourceExtension": "builtin.filesystem",
+      "metadata": {
+        "required": "true"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "key": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/widgets.example.com",
+      "presence": "Declared",
+      "apiVersion": "apiextensions.k8s.io/v1",
+      "namespaced": false,
+      "id": {
+        "group": "apiextensions.k8s.io",
+        "version": "v1",
+        "kind": "CustomResourceDefinition",
+        "name": "widgets.example.com"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/helm/crds/widgets.example.com.yaml",
+        "documentIndex": 0
+      },
+      "origin": {
+        "renderer": "helm",
+        "rootPath": "$FIXTURE_ROOT/helm",
+        "sourceTargetKey": "path|$FIXTURE_ROOT/helm|helm",
+        "metadata": {
+          "helmCRD": "true"
+        }
+      },
+      "certainty": "Certain",
+      "phase": 1,
+      "raw": {
+        "apiVersion": "apiextensions.k8s.io/v1",
+        "kind": "CustomResourceDefinition",
+        "metadata": {
+          "name": "widgets.example.com"
+        },
+        "spec": {
+          "group": "example.com",
+          "names": {
+            "kind": "Widget",
+            "plural": "widgets",
+            "singular": "widget"
+          },
+          "scope": "Namespaced",
+          "versions": [
+            {
+              "name": "v1",
+              "schema": {
+                "openAPIV3Schema": {
+                  "type": "object"
+                }
+              },
+              "served": true,
+              "storage": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "example.com/v1/Widget/default/sample-widget",
+      "presence": "Declared",
+      "apiVersion": "example.com/v1",
+      "namespaced": true,
+      "id": {
+        "group": "example.com",
+        "version": "v1",
+        "kind": "Widget",
+        "namespace": "default",
+        "name": "sample-widget"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/helm/sample/templates/widget.yaml",
+        "documentIndex": 0
+      },
+      "origin": {
+        "renderer": "helm",
+        "rootPath": "$FIXTURE_ROOT/helm",
+        "templatePath": "$FIXTURE_ROOT/helm/sample/templates/widget.yaml",
+        "phaseHint": 1,
+        "runtimeDependent": true,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/helm|helm"
+      },
+      "certainty": "RuntimeDependent",
+      "phase": 2,
+      "raw": {
+        "apiVersion": "example.com/v1",
+        "kind": "Widget",
+        "metadata": {
+          "name": "sample-widget",
+          "namespace": "default"
+        },
+        "spec": {
+          "observed": false
+        }
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "subjectId": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/widgets.example.com",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "example.com/v1/Widget/default/sample-widget",
+      "subjectKind": "k8s.object",
+      "localTags": [
+        "missing-namespace",
+        "runtime-state",
+        "unsatisfied-prerequisite"
+      ],
+      "effectiveTags": [
+        "missing-namespace",
+        "runtime-state",
+        "unsatisfied-prerequisite"
+      ],
+      "certainty": "RuntimeDependent",
+      "flags": {
+        "runtimeDependent": true,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": true,
+        "phaseTentative": true
+      },
+      "evidence": [
+        {
+          "kind": "Diagnostic",
+          "tag": "missing-namespace",
+          "summary": "Widget default/sample-widget: Widget default/sample-widget has namespace \"default\" but no Namespace object is present in the plan",
+          "diagnosticCode": "MissingNamespace",
+          "details": {
+            "namespace": "default"
+          }
+        },
+        {
+          "kind": "Renderer",
+          "tag": "runtime-state",
+          "summary": "helm renderer marked Widget default/sample-widget runtime-dependent",
+          "details": {
+            "renderer": "helm"
+          }
+        },
+        {
+          "kind": "Diagnostic",
+          "tag": "unsatisfied-prerequisite",
+          "summary": "Widget default/sample-widget: Widget default/sample-widget has namespace \"default\" but no Namespace object is present in the plan",
+          "diagnosticCode": "MissingNamespace",
+          "details": {
+            "namespace": "default"
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "target:path|$FIXTURE_ROOT/helm|helm",
+      "subjectKind": "analysis.target.path",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-0001",
+      "from": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/widgets.example.com",
+      "to": "example.com/v1/Widget/default/sample-widget",
+      "kind": "WaitFor",
+      "reasonCode": "crd-prerequisite",
+      "explanation": "Widget default/sample-widget should wait for CRD CustomResourceDefinition widgets.example.com to be applied first",
+      "certainty": "Certain",
+      "contributor": "core"
+    }
+  ],
+  "phases": [
+    {
+      "index": 1,
+      "subjectIds": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/widgets.example.com"
+      ]
+    },
+    {
+      "index": 2,
+      "subjectIds": [
+        "example.com/v1/Widget/default/sample-widget"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "diag-0001",
+      "code": "MissingNamespace",
+      "severity": "Warning",
+      "message": "Widget default/sample-widget has namespace \"default\" but no Namespace object is present in the plan",
+      "subjectIds": [
+        "example.com/v1/Widget/default/sample-widget"
+      ],
+      "details": {
+        "namespace": "default"
+      }
+    },
+    {
+      "id": "diag-0002",
+      "code": "RuntimeDependentHelm",
+      "severity": "Warning",
+      "message": "chart $FIXTURE_ROOT/helm uses Helm lookup and was marked runtime-dependent",
+      "path": "$FIXTURE_ROOT/helm"
+    }
+  ],
+  "indexes": {
+    "phaseBySubject": {
+      "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/widgets.example.com": 1,
+      "example.com/v1/Widget/default/sample-widget": 2
+    },
+    "targetsBySourceObject": {},
+    "incomingRelationsBySubject": {
+      "example.com/v1/Widget/default/sample-widget": [
+        "rel-0001"
+      ]
+    },
+    "outgoingRelationsBySubject": {
+      "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/widgets.example.com": [
+        "rel-0001"
+      ]
+    },
+    "conditionsBySubject": {},
+    "blockingGatesBySubject": {},
+    "requiredBySubject": {},
+    "diagnosticsBySubject": {
+      "example.com/v1/Widget/default/sample-widget": [
+        "diag-0001"
+      ]
+    },
+    "objectsByTag": {
+      "missing-namespace": [
+        "example.com/v1/Widget/default/sample-widget"
+      ],
+      "runtime-state": [
+        "example.com/v1/Widget/default/sample-widget"
+      ],
+      "unsatisfied-prerequisite": [
+        "example.com/v1/Widget/default/sample-widget"
+      ]
+    },
+    "objectsByNamespace": {
+      "_cluster": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/widgets.example.com"
+      ],
+      "default": [
+        "example.com/v1/Widget/default/sample-widget"
+      ]
+    },
+    "objectsByKind": {
+      "CustomResourceDefinition": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/widgets.example.com"
+      ],
+      "Widget": [
+        "example.com/v1/Widget/default/sample-widget"
+      ]
+    },
+    "objectsBySourcePath": {
+      "$FIXTURE_ROOT/helm/crds/widgets.example.com.yaml": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/widgets.example.com"
+      ],
+      "$FIXTURE_ROOT/helm/sample/templates/widget.yaml": [
+        "example.com/v1/Widget/default/sample-widget"
+      ]
+    }
+  }
+}

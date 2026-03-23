@@ -1,0 +1,1139 @@
+{
+  "rootPath": "$FIXTURE_ROOT/eso/app.yaml",
+  "summary": {
+    "targetCount": 1,
+    "subjectCount": 6,
+    "objectCount": 5,
+    "relationCount": 6,
+    "conditionCount": 0,
+    "supersessionCount": 0,
+    "planConstraintCount": 6,
+    "gateConstraintCount": 0,
+    "declaredObjectCount": 4,
+    "derivedObjectCount": 1,
+    "edgeCount": 6,
+    "phaseCount": 3,
+    "diagnosticCount": 0,
+    "runtimeDependentObjectCount": 2,
+    "uncertainEdgeCount": 0,
+    "objectsByRenderer": {
+      "eso": 1,
+      "yaml": 4
+    },
+    "objectsByCertainty": {
+      "Certain": 3,
+      "RuntimeDependent": 2
+    },
+    "objectsByTag": {
+      "runtime-state": 2
+    },
+    "edgesByKind": {
+      "ApplyBefore": 4,
+      "References": 1,
+      "WaitFor": 1
+    },
+    "edgesByReasonCode": {
+      "crd-prerequisite": 1,
+      "external-secret-target": 1,
+      "namespace-membership": 3,
+      "object-reference": 1
+    },
+    "diagnosticsByCode": {},
+    "diagnosticsBySeverity": {}
+  },
+  "subjects": [
+    {
+      "id": "target:path|$FIXTURE_ROOT/eso/app.yaml|yaml",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/eso/app.yaml\",\"metadata\":{\"required\":\"true\"},\"preferredMaterializer\":\"yaml\",\"sourceExtension\":\"builtin.filesystem\",\"sourceObjectKey\":\"\",\"type\":\"path\"}",
+      "kind": "analysis.target.path",
+      "title": "$FIXTURE_ROOT/eso/app.yaml",
+      "body": {
+        "locator": "$FIXTURE_ROOT/eso/app.yaml",
+        "metadata": {
+          "required": "true"
+        },
+        "preferredMaterializer": "yaml",
+        "sourceExtension": "builtin.filesystem",
+        "sourceObjectKey": "",
+        "type": "path"
+      },
+      "provenance": {
+        "analyzer": "builtin.filesystem"
+      }
+    },
+    {
+      "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "CustomResourceDefinition externalsecrets.external-secrets.io",
+      "body": {
+        "group": "apiextensions.k8s.io",
+        "kind": "CustomResourceDefinition",
+        "name": "externalsecrets.external-secrets.io",
+        "namespace": "",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/eso",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/eso/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "apiextensions.k8s.io/v1",
+          "kind": "CustomResourceDefinition",
+          "metadata": {
+            "name": "externalsecrets.external-secrets.io"
+          },
+          "spec": {
+            "group": "external-secrets.io",
+            "names": {
+              "kind": "ExternalSecret",
+              "plural": "externalsecrets",
+              "singular": "externalsecret"
+            },
+            "scope": "Namespaced",
+            "versions": [
+              {
+                "name": "v1beta1",
+                "schema": {
+                  "openAPIV3Schema": {
+                    "type": "object"
+                  }
+                },
+                "served": true,
+                "storage": true
+              }
+            ]
+          }
+        },
+        "source": {
+          "documentIndex": 0,
+          "path": "$FIXTURE_ROOT/eso/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "apps/v1/Deployment/demo/app",
+      "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Deployment demo/app",
+      "body": {
+        "group": "apps",
+        "kind": "Deployment",
+        "name": "app",
+        "namespace": "demo",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/eso",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/eso/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "metadata": {
+            "name": "app",
+            "namespace": "demo"
+          },
+          "spec": {
+            "selector": {
+              "matchLabels": {
+                "app": "app"
+              }
+            },
+            "template": {
+              "metadata": {
+                "labels": {
+                  "app": "app"
+                }
+              },
+              "spec": {
+                "containers": [
+                  {
+                    "env": [
+                      {
+                        "name": "PASSWORD",
+                        "valueFrom": {
+                          "secretKeyRef": {
+                            "key": "password",
+                            "name": "app-secret"
+                          }
+                        }
+                      }
+                    ],
+                    "image": "nginx:1.25",
+                    "name": "app"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "source": {
+          "documentIndex": 3,
+          "path": "$FIXTURE_ROOT/eso/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/Namespace/_cluster/demo",
+      "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Namespace demo",
+      "body": {
+        "group": "",
+        "kind": "Namespace",
+        "name": "demo",
+        "namespace": "",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/eso",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/eso/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "kind": "Namespace",
+          "metadata": {
+            "name": "demo"
+          }
+        },
+        "source": {
+          "documentIndex": 1,
+          "path": "$FIXTURE_ROOT/eso/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/Secret/demo/app-secret",
+      "assertionId": "{\"documentIndex\":2,\"presence\":\"Derived\",\"renderer\":\"eso\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"external-secrets.io/v1beta1/ExternalSecret/demo/app-secret\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Derived",
+      "title": "Secret demo/app-secret",
+      "body": {
+        "group": "",
+        "kind": "Secret",
+        "name": "app-secret",
+        "namespace": "demo",
+        "origin": {
+          "metadata": {
+            "controller": "external-secrets"
+          },
+          "phaseHint": 1,
+          "renderer": "eso",
+          "rootPath": "$FIXTURE_ROOT/eso",
+          "runtimeDependent": false,
+          "sourceObjectKey": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+          "sourceTargetKey": "",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "kind": "Secret",
+          "metadata": {
+            "name": "app-secret",
+            "namespace": "demo"
+          },
+          "type": "Opaque"
+        },
+        "source": {
+          "documentIndex": 2,
+          "path": "$FIXTURE_ROOT/eso/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "eso",
+        "parents": [
+          "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret"
+        ]
+      }
+    },
+    {
+      "id": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+      "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "ExternalSecret demo/app-secret",
+      "body": {
+        "group": "external-secrets.io",
+        "kind": "ExternalSecret",
+        "name": "app-secret",
+        "namespace": "demo",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/eso",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/eso/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "external-secrets.io/v1beta1",
+          "kind": "ExternalSecret",
+          "metadata": {
+            "name": "app-secret",
+            "namespace": "demo"
+          },
+          "spec": {
+            "data": [
+              {
+                "remoteRef": {
+                  "key": "prod/app/password"
+                },
+                "secretKey": "password"
+              }
+            ],
+            "secretStoreRef": {
+              "kind": "SecretStore",
+              "name": "demo"
+            },
+            "target": {
+              "template": {
+                "type": "Opaque"
+              }
+            }
+          }
+        },
+        "source": {
+          "documentIndex": 2,
+          "path": "$FIXTURE_ROOT/eso/app.yaml"
+        },
+        "version": "v1beta1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-0001",
+      "from": {
+        "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "WaitFor",
+      "title": "ExternalSecret demo/app-secret should wait for CRD CustomResourceDefinition externalsecrets.external-secrets.io to be applied first",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "ExternalSecret demo/app-secret should wait for CRD CustomResourceDefinition externalsecrets.external-secrets.io to be applied first",
+        "planDependency": true,
+        "reasonCode": "crd-prerequisite",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0002",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0003",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "core/v1/Secret/demo/app-secret",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Derived\",\"renderer\":\"eso\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"external-secrets.io/v1beta1/ExternalSecret/demo/app-secret\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-secret",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-secret",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0004",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource ExternalSecret demo/app-secret",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource ExternalSecret demo/app-secret",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0005",
+      "from": {
+        "id": "core/v1/Secret/demo/app-secret",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Derived\",\"renderer\":\"eso\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"external-secrets.io/v1beta1/ExternalSecret/demo/app-secret\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "References",
+      "title": "Deployment demo/app references Secret demo/app-secret via spec.containers.env.valueFrom.secretKeyRef.name",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "refs",
+        "explanation": "Deployment demo/app references Secret demo/app-secret via spec.containers.env.valueFrom.secretKeyRef.name",
+        "planDependency": true,
+        "reasonCode": "object-reference",
+        "sourceFieldPath": "spec.containers.env.valueFrom.secretKeyRef.name"
+      },
+      "provenance": {
+        "analyzer": "refs"
+      }
+    },
+    {
+      "id": "rel-0006",
+      "from": {
+        "id": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "core/v1/Secret/demo/app-secret",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Derived\",\"renderer\":\"eso\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"external-secrets.io/v1beta1/ExternalSecret/demo/app-secret\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "ExternalSecret demo/app-secret should exist before ESO can materialize Secret demo/app-secret",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "eso",
+        "explanation": "ExternalSecret demo/app-secret should exist before ESO can materialize Secret demo/app-secret",
+        "planDependency": true,
+        "reasonCode": "external-secret-target"
+      },
+      "provenance": {
+        "analyzer": "eso",
+        "parents": [
+          "core/v1/Secret/demo/app-secret|{\"documentIndex\":2,\"presence\":\"Derived\",\"renderer\":\"eso\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"external-secrets.io/v1beta1/ExternalSecret/demo/app-secret\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+        ]
+      }
+    }
+  ],
+  "planConstraints": [
+    {
+      "kind": "Exclude",
+      "subjects": [
+        {
+          "id": "core/v1/Secret/demo/app-secret",
+          "assertionId": "{\"documentIndex\":2,\"presence\":\"Derived\",\"renderer\":\"eso\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"external-secrets.io/v1beta1/ExternalSecret/demo/app-secret\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Secret demo/app-secret is modeled for semantics but should not appear in the apply plan",
+      "provenance": {
+        "analyzer": "eso",
+        "parents": [
+          "core/v1/Secret/demo/app-secret|{\"documentIndex\":2,\"presence\":\"Derived\",\"renderer\":\"eso\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"external-secrets.io/v1beta1/ExternalSecret/demo/app-secret\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}",
+          "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "CustomResourceDefinition externalsecrets.external-secrets.io should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "apps/v1/Deployment/demo/app",
+          "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Deployment demo/app should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "apps/v1/Deployment/demo/app|{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/Namespace/_cluster/demo",
+          "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Namespace demo should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "core/v1/Namespace/_cluster/demo|{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/Secret/demo/app-secret",
+          "assertionId": "{\"documentIndex\":2,\"presence\":\"Derived\",\"renderer\":\"eso\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"external-secrets.io/v1beta1/ExternalSecret/demo/app-secret\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Secret demo/app-secret should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "eso",
+        "parents": [
+          "core/v1/Secret/demo/app-secret|{\"documentIndex\":2,\"presence\":\"Derived\",\"renderer\":\"eso\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"external-secrets.io/v1beta1/ExternalSecret/demo/app-secret\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}",
+          "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+          "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "ExternalSecret demo/app-secret should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret|{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/eso\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/eso/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/eso/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+        ]
+      }
+    }
+  ],
+  "targets": [
+    {
+      "key": "path|$FIXTURE_ROOT/eso/app.yaml|yaml",
+      "type": "path",
+      "locator": "$FIXTURE_ROOT/eso/app.yaml",
+      "preferredMaterializer": "yaml",
+      "sourceExtension": "builtin.filesystem",
+      "metadata": {
+        "required": "true"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "key": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
+      "presence": "Declared",
+      "apiVersion": "apiextensions.k8s.io/v1",
+      "namespaced": false,
+      "id": {
+        "group": "apiextensions.k8s.io",
+        "version": "v1",
+        "kind": "CustomResourceDefinition",
+        "name": "externalsecrets.external-secrets.io"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/eso/app.yaml",
+        "documentIndex": 0
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/eso",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 1,
+      "raw": {
+        "apiVersion": "apiextensions.k8s.io/v1",
+        "kind": "CustomResourceDefinition",
+        "metadata": {
+          "name": "externalsecrets.external-secrets.io"
+        },
+        "spec": {
+          "group": "external-secrets.io",
+          "names": {
+            "kind": "ExternalSecret",
+            "plural": "externalsecrets",
+            "singular": "externalsecret"
+          },
+          "scope": "Namespaced",
+          "versions": [
+            {
+              "name": "v1beta1",
+              "schema": {
+                "openAPIV3Schema": {
+                  "type": "object"
+                }
+              },
+              "served": true,
+              "storage": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "apps/v1/Deployment/demo/app",
+      "presence": "Declared",
+      "apiVersion": "apps/v1",
+      "namespaced": true,
+      "id": {
+        "group": "apps",
+        "version": "v1",
+        "kind": "Deployment",
+        "namespace": "demo",
+        "name": "app"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/eso/app.yaml",
+        "documentIndex": 3
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/eso",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+      },
+      "certainty": "RuntimeDependent",
+      "phase": 3,
+      "raw": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "metadata": {
+          "name": "app",
+          "namespace": "demo"
+        },
+        "spec": {
+          "selector": {
+            "matchLabels": {
+              "app": "app"
+            }
+          },
+          "template": {
+            "metadata": {
+              "labels": {
+                "app": "app"
+              }
+            },
+            "spec": {
+              "containers": [
+                {
+                  "env": [
+                    {
+                      "name": "PASSWORD",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "password",
+                          "name": "app-secret"
+                        }
+                      }
+                    }
+                  ],
+                  "image": "nginx:1.25",
+                  "name": "app"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "core/v1/Namespace/_cluster/demo",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": false,
+      "id": {
+        "version": "v1",
+        "kind": "Namespace",
+        "name": "demo"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/eso/app.yaml",
+        "documentIndex": 1
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/eso",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 1,
+      "raw": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "demo"
+        }
+      }
+    },
+    {
+      "key": "core/v1/Secret/demo/app-secret",
+      "presence": "Derived",
+      "apiVersion": "v1",
+      "namespaced": true,
+      "id": {
+        "version": "v1",
+        "kind": "Secret",
+        "namespace": "demo",
+        "name": "app-secret"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/eso/app.yaml",
+        "documentIndex": 2
+      },
+      "origin": {
+        "renderer": "eso",
+        "rootPath": "$FIXTURE_ROOT/eso",
+        "phaseHint": 1,
+        "sourceObjectKey": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+        "metadata": {
+          "controller": "external-secrets"
+        }
+      },
+      "certainty": "RuntimeDependent",
+      "phase": 0,
+      "raw": {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {
+          "name": "app-secret",
+          "namespace": "demo"
+        },
+        "type": "Opaque"
+      }
+    },
+    {
+      "key": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+      "presence": "Declared",
+      "apiVersion": "external-secrets.io/v1beta1",
+      "namespaced": true,
+      "id": {
+        "group": "external-secrets.io",
+        "version": "v1beta1",
+        "kind": "ExternalSecret",
+        "namespace": "demo",
+        "name": "app-secret"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/eso/app.yaml",
+        "documentIndex": 2
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/eso",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/eso/app.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 2,
+      "raw": {
+        "apiVersion": "external-secrets.io/v1beta1",
+        "kind": "ExternalSecret",
+        "metadata": {
+          "name": "app-secret",
+          "namespace": "demo"
+        },
+        "spec": {
+          "data": [
+            {
+              "remoteRef": {
+                "key": "prod/app/password"
+              },
+              "secretKey": "password"
+            }
+          ],
+          "secretStoreRef": {
+            "kind": "SecretStore",
+            "name": "demo"
+          },
+          "target": {
+            "template": {
+              "type": "Opaque"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "subjectId": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "apps/v1/Deployment/demo/app",
+      "subjectKind": "k8s.object",
+      "effectiveTags": [
+        "runtime-state"
+      ],
+      "certainty": "RuntimeDependent",
+      "flags": {
+        "runtimeDependent": true,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      },
+      "propagations": [
+        {
+          "tag": "runtime-state",
+          "fromSubjectId": "core/v1/Secret/demo/app-secret",
+          "relationKind": "References",
+          "relationCode": "object-reference",
+          "sourceFieldPath": "spec.containers.env.valueFrom.secretKeyRef.name",
+          "summary": "runtime-state propagated from core/v1/Secret/demo/app-secret via References (spec.containers.env.valueFrom.secretKeyRef.name)"
+        }
+      ]
+    },
+    {
+      "subjectId": "core/v1/Namespace/_cluster/demo",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "core/v1/Secret/demo/app-secret",
+      "subjectKind": "k8s.object",
+      "localTags": [
+        "runtime-state"
+      ],
+      "effectiveTags": [
+        "runtime-state"
+      ],
+      "certainty": "RuntimeDependent",
+      "flags": {
+        "runtimeDependent": true,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      },
+      "evidence": [
+        {
+          "kind": "Extension",
+          "tag": "runtime-state",
+          "summary": "ESO may create Secret demo/app-secret at runtime from ExternalSecret demo/app-secret",
+          "fromSubjectId": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+          "details": {
+            "extension": "eso"
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "target:path|$FIXTURE_ROOT/eso/app.yaml|yaml",
+      "subjectKind": "analysis.target.path",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-0001",
+      "from": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
+      "to": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+      "kind": "WaitFor",
+      "reasonCode": "crd-prerequisite",
+      "explanation": "ExternalSecret demo/app-secret should wait for CRD CustomResourceDefinition externalsecrets.external-secrets.io to be applied first",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0002",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0003",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "core/v1/Secret/demo/app-secret",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-secret",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0004",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource ExternalSecret demo/app-secret",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0005",
+      "from": "core/v1/Secret/demo/app-secret",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "References",
+      "reasonCode": "object-reference",
+      "explanation": "Deployment demo/app references Secret demo/app-secret via spec.containers.env.valueFrom.secretKeyRef.name",
+      "sourceFieldPath": "spec.containers.env.valueFrom.secretKeyRef.name",
+      "certainty": "Certain",
+      "contributor": "refs"
+    },
+    {
+      "id": "edge-0006",
+      "from": "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret",
+      "to": "core/v1/Secret/demo/app-secret",
+      "kind": "ApplyBefore",
+      "reasonCode": "external-secret-target",
+      "explanation": "ExternalSecret demo/app-secret should exist before ESO can materialize Secret demo/app-secret",
+      "certainty": "Certain",
+      "contributor": "eso"
+    }
+  ],
+  "phases": [
+    {
+      "index": 1,
+      "subjectIds": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
+        "core/v1/Namespace/_cluster/demo"
+      ]
+    },
+    {
+      "index": 2,
+      "subjectIds": [
+        "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret"
+      ]
+    },
+    {
+      "index": 3,
+      "subjectIds": [
+        "apps/v1/Deployment/demo/app"
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "indexes": {
+    "phaseBySubject": {
+      "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io": 1,
+      "apps/v1/Deployment/demo/app": 3,
+      "core/v1/Namespace/_cluster/demo": 1,
+      "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret": 2
+    },
+    "targetsBySourceObject": {},
+    "incomingRelationsBySubject": {
+      "apps/v1/Deployment/demo/app": [
+        "rel-0002",
+        "rel-0005"
+      ],
+      "core/v1/Secret/demo/app-secret": [
+        "rel-0003",
+        "rel-0006"
+      ],
+      "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret": [
+        "rel-0001",
+        "rel-0004"
+      ]
+    },
+    "outgoingRelationsBySubject": {
+      "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io": [
+        "rel-0001"
+      ],
+      "core/v1/Namespace/_cluster/demo": [
+        "rel-0002",
+        "rel-0003",
+        "rel-0004"
+      ],
+      "core/v1/Secret/demo/app-secret": [
+        "rel-0005"
+      ],
+      "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret": [
+        "rel-0006"
+      ]
+    },
+    "conditionsBySubject": {},
+    "blockingGatesBySubject": {},
+    "requiredBySubject": {},
+    "diagnosticsBySubject": {},
+    "objectsByTag": {
+      "runtime-state": [
+        "apps/v1/Deployment/demo/app",
+        "core/v1/Secret/demo/app-secret"
+      ]
+    },
+    "objectsByNamespace": {
+      "_cluster": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
+        "core/v1/Namespace/_cluster/demo"
+      ],
+      "demo": [
+        "apps/v1/Deployment/demo/app",
+        "core/v1/Secret/demo/app-secret",
+        "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret"
+      ]
+    },
+    "objectsByKind": {
+      "CustomResourceDefinition": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io"
+      ],
+      "Deployment": [
+        "apps/v1/Deployment/demo/app"
+      ],
+      "ExternalSecret": [
+        "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret"
+      ],
+      "Namespace": [
+        "core/v1/Namespace/_cluster/demo"
+      ],
+      "Secret": [
+        "core/v1/Secret/demo/app-secret"
+      ]
+    },
+    "objectsBySourcePath": {
+      "$FIXTURE_ROOT/eso/app.yaml": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
+        "apps/v1/Deployment/demo/app",
+        "core/v1/Namespace/_cluster/demo",
+        "core/v1/Secret/demo/app-secret",
+        "external-secrets.io/v1beta1/ExternalSecret/demo/app-secret"
+      ]
+    }
+  }
+}

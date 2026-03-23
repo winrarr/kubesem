@@ -1,0 +1,889 @@
+{
+  "rootPath": "$FIXTURE_ROOT/kustomize",
+  "summary": {
+    "targetCount": 1,
+    "subjectCount": 5,
+    "objectCount": 4,
+    "relationCount": 5,
+    "conditionCount": 0,
+    "supersessionCount": 0,
+    "planConstraintCount": 4,
+    "gateConstraintCount": 0,
+    "declaredObjectCount": 4,
+    "derivedObjectCount": 0,
+    "edgeCount": 5,
+    "phaseCount": 3,
+    "diagnosticCount": 0,
+    "runtimeDependentObjectCount": 0,
+    "uncertainEdgeCount": 0,
+    "objectsByRenderer": {
+      "kustomize": 4
+    },
+    "objectsByCertainty": {
+      "Certain": 4
+    },
+    "objectsByTag": {},
+    "edgesByKind": {
+      "ApplyBefore": 3,
+      "References": 2
+    },
+    "edgesByReasonCode": {
+      "namespace-membership": 3,
+      "object-reference": 2
+    },
+    "diagnosticsByCode": {},
+    "diagnosticsBySeverity": {}
+  },
+  "subjects": [
+    {
+      "id": "target:path|$FIXTURE_ROOT/kustomize|kustomize",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/kustomize\",\"metadata\":{\"required\":\"true\"},\"preferredMaterializer\":\"kustomize\",\"sourceExtension\":\"builtin.filesystem\",\"sourceObjectKey\":\"\",\"type\":\"path\"}",
+      "kind": "analysis.target.path",
+      "title": "$FIXTURE_ROOT/kustomize",
+      "body": {
+        "locator": "$FIXTURE_ROOT/kustomize",
+        "metadata": {
+          "required": "true"
+        },
+        "preferredMaterializer": "kustomize",
+        "sourceExtension": "builtin.filesystem",
+        "sourceObjectKey": "",
+        "type": "path"
+      },
+      "provenance": {
+        "analyzer": "builtin.filesystem"
+      }
+    },
+    {
+      "id": "apps/v1/Deployment/demo/app",
+      "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Deployment demo/app",
+      "body": {
+        "group": "apps",
+        "kind": "Deployment",
+        "name": "app",
+        "namespace": "demo",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "kustomize",
+          "rootPath": "$FIXTURE_ROOT/kustomize",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/kustomize|kustomize",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "metadata": {
+            "name": "app",
+            "namespace": "demo"
+          },
+          "spec": {
+            "selector": {
+              "matchLabels": {
+                "app": "app"
+              }
+            },
+            "template": {
+              "metadata": {
+                "labels": {
+                  "app": "app"
+                }
+              },
+              "spec": {
+                "containers": [
+                  {
+                    "env": [
+                      {
+                        "name": "PASSWORD",
+                        "valueFrom": {
+                          "secretKeyRef": {
+                            "key": "PASSWORD",
+                            "name": "app-secret-fbt842tmg5"
+                          }
+                        }
+                      }
+                    ],
+                    "envFrom": [
+                      {
+                        "configMapRef": {
+                          "name": "app-config-2hg8t92cgb"
+                        }
+                      }
+                    ],
+                    "image": "nginx:1.25",
+                    "name": "app"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "source": {
+          "documentIndex": 1,
+          "path": "$FIXTURE_ROOT/kustomize/kustomization.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "kustomize",
+        "parents": [
+          "path|$FIXTURE_ROOT/kustomize|kustomize"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/ConfigMap/demo/app-config-2hg8t92cgb",
+      "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "ConfigMap demo/app-config-2hg8t92cgb",
+      "body": {
+        "group": "",
+        "kind": "ConfigMap",
+        "name": "app-config-2hg8t92cgb",
+        "namespace": "demo",
+        "origin": {
+          "generated": {
+            "baseName": "app-config",
+            "disableNameSuffixHash": false
+          },
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "kustomize",
+          "rootPath": "$FIXTURE_ROOT/kustomize",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/kustomize|kustomize",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "data": {
+            "MESSAGE": "hello"
+          },
+          "kind": "ConfigMap",
+          "metadata": {
+            "name": "app-config-2hg8t92cgb",
+            "namespace": "demo"
+          }
+        },
+        "source": {
+          "documentIndex": 2,
+          "path": "$FIXTURE_ROOT/kustomize/kustomization.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "kustomize",
+        "parents": [
+          "path|$FIXTURE_ROOT/kustomize|kustomize"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/Namespace/_cluster/demo",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Namespace demo",
+      "body": {
+        "group": "",
+        "kind": "Namespace",
+        "name": "demo",
+        "namespace": "",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "kustomize",
+          "rootPath": "$FIXTURE_ROOT/kustomize",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/kustomize|kustomize",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "kind": "Namespace",
+          "metadata": {
+            "name": "demo"
+          }
+        },
+        "source": {
+          "documentIndex": 0,
+          "path": "$FIXTURE_ROOT/kustomize/kustomization.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "kustomize",
+        "parents": [
+          "path|$FIXTURE_ROOT/kustomize|kustomize"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/Secret/demo/app-secret-fbt842tmg5",
+      "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Secret demo/app-secret-fbt842tmg5",
+      "body": {
+        "group": "",
+        "kind": "Secret",
+        "name": "app-secret-fbt842tmg5",
+        "namespace": "demo",
+        "origin": {
+          "generated": {
+            "baseName": "app-secret",
+            "disableNameSuffixHash": false
+          },
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "kustomize",
+          "rootPath": "$FIXTURE_ROOT/kustomize",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/kustomize|kustomize",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "data": {
+            "PASSWORD": "czNjcjN0"
+          },
+          "kind": "Secret",
+          "metadata": {
+            "name": "app-secret-fbt842tmg5",
+            "namespace": "demo"
+          },
+          "type": "Opaque"
+        },
+        "source": {
+          "documentIndex": 3,
+          "path": "$FIXTURE_ROOT/kustomize/kustomization.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "kustomize",
+        "parents": [
+          "path|$FIXTURE_ROOT/kustomize|kustomize"
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-0001",
+      "from": {
+        "id": "core/v1/ConfigMap/demo/app-config-2hg8t92cgb",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+      },
+      "kind": "References",
+      "title": "Deployment demo/app references ConfigMap demo/app-config-2hg8t92cgb via spec.containers.envFrom.configMapRef.name",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "refs",
+        "explanation": "Deployment demo/app references ConfigMap demo/app-config-2hg8t92cgb via spec.containers.envFrom.configMapRef.name",
+        "planDependency": true,
+        "reasonCode": "object-reference",
+        "sourceFieldPath": "spec.containers.envFrom.configMapRef.name"
+      },
+      "provenance": {
+        "analyzer": "refs"
+      }
+    },
+    {
+      "id": "rel-0002",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0003",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "core/v1/ConfigMap/demo/app-config-2hg8t92cgb",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource ConfigMap demo/app-config-2hg8t92cgb",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource ConfigMap demo/app-config-2hg8t92cgb",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0004",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "core/v1/Secret/demo/app-secret-fbt842tmg5",
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-secret-fbt842tmg5",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-secret-fbt842tmg5",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0005",
+      "from": {
+        "id": "core/v1/Secret/demo/app-secret-fbt842tmg5",
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+      },
+      "kind": "References",
+      "title": "Deployment demo/app references Secret demo/app-secret-fbt842tmg5 via spec.containers.env.valueFrom.secretKeyRef.name",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "refs",
+        "explanation": "Deployment demo/app references Secret demo/app-secret-fbt842tmg5 via spec.containers.env.valueFrom.secretKeyRef.name",
+        "planDependency": true,
+        "reasonCode": "object-reference",
+        "sourceFieldPath": "spec.containers.env.valueFrom.secretKeyRef.name"
+      },
+      "provenance": {
+        "analyzer": "refs"
+      }
+    }
+  ],
+  "planConstraints": [
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "apps/v1/Deployment/demo/app",
+          "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Deployment demo/app should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "kustomize",
+        "parents": [
+          "apps/v1/Deployment/demo/app|{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/kustomize|kustomize"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/ConfigMap/demo/app-config-2hg8t92cgb",
+          "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "ConfigMap demo/app-config-2hg8t92cgb should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "kustomize",
+        "parents": [
+          "core/v1/ConfigMap/demo/app-config-2hg8t92cgb|{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/kustomize|kustomize"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/Namespace/_cluster/demo",
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Namespace demo should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "kustomize",
+        "parents": [
+          "core/v1/Namespace/_cluster/demo|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/kustomize|kustomize"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/Secret/demo/app-secret-fbt842tmg5",
+          "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Secret demo/app-secret-fbt842tmg5 should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "kustomize",
+        "parents": [
+          "core/v1/Secret/demo/app-secret-fbt842tmg5|{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/kustomize\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/kustomize/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/kustomize|kustomize\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/kustomize|kustomize"
+        ]
+      }
+    }
+  ],
+  "targets": [
+    {
+      "key": "path|$FIXTURE_ROOT/kustomize|kustomize",
+      "type": "path",
+      "locator": "$FIXTURE_ROOT/kustomize",
+      "preferredMaterializer": "kustomize",
+      "sourceExtension": "builtin.filesystem",
+      "metadata": {
+        "required": "true"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "key": "apps/v1/Deployment/demo/app",
+      "presence": "Declared",
+      "apiVersion": "apps/v1",
+      "namespaced": true,
+      "id": {
+        "group": "apps",
+        "version": "v1",
+        "kind": "Deployment",
+        "namespace": "demo",
+        "name": "app"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/kustomize/kustomization.yaml",
+        "documentIndex": 1
+      },
+      "origin": {
+        "renderer": "kustomize",
+        "rootPath": "$FIXTURE_ROOT/kustomize",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/kustomize|kustomize"
+      },
+      "certainty": "Certain",
+      "phase": 3,
+      "raw": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "metadata": {
+          "name": "app",
+          "namespace": "demo"
+        },
+        "spec": {
+          "selector": {
+            "matchLabels": {
+              "app": "app"
+            }
+          },
+          "template": {
+            "metadata": {
+              "labels": {
+                "app": "app"
+              }
+            },
+            "spec": {
+              "containers": [
+                {
+                  "env": [
+                    {
+                      "name": "PASSWORD",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "PASSWORD",
+                          "name": "app-secret-fbt842tmg5"
+                        }
+                      }
+                    }
+                  ],
+                  "envFrom": [
+                    {
+                      "configMapRef": {
+                        "name": "app-config-2hg8t92cgb"
+                      }
+                    }
+                  ],
+                  "image": "nginx:1.25",
+                  "name": "app"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "core/v1/ConfigMap/demo/app-config-2hg8t92cgb",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": true,
+      "id": {
+        "version": "v1",
+        "kind": "ConfigMap",
+        "namespace": "demo",
+        "name": "app-config-2hg8t92cgb"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/kustomize/kustomization.yaml",
+        "documentIndex": 2
+      },
+      "origin": {
+        "renderer": "kustomize",
+        "rootPath": "$FIXTURE_ROOT/kustomize",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/kustomize|kustomize",
+        "generated": {
+          "baseName": "app-config",
+          "disableNameSuffixHash": false
+        }
+      },
+      "certainty": "Certain",
+      "phase": 2,
+      "raw": {
+        "apiVersion": "v1",
+        "data": {
+          "MESSAGE": "hello"
+        },
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "app-config-2hg8t92cgb",
+          "namespace": "demo"
+        }
+      }
+    },
+    {
+      "key": "core/v1/Namespace/_cluster/demo",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": false,
+      "id": {
+        "version": "v1",
+        "kind": "Namespace",
+        "name": "demo"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/kustomize/kustomization.yaml",
+        "documentIndex": 0
+      },
+      "origin": {
+        "renderer": "kustomize",
+        "rootPath": "$FIXTURE_ROOT/kustomize",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/kustomize|kustomize"
+      },
+      "certainty": "Certain",
+      "phase": 1,
+      "raw": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "demo"
+        }
+      }
+    },
+    {
+      "key": "core/v1/Secret/demo/app-secret-fbt842tmg5",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": true,
+      "id": {
+        "version": "v1",
+        "kind": "Secret",
+        "namespace": "demo",
+        "name": "app-secret-fbt842tmg5"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/kustomize/kustomization.yaml",
+        "documentIndex": 3
+      },
+      "origin": {
+        "renderer": "kustomize",
+        "rootPath": "$FIXTURE_ROOT/kustomize",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/kustomize|kustomize",
+        "generated": {
+          "baseName": "app-secret",
+          "disableNameSuffixHash": false
+        }
+      },
+      "certainty": "Certain",
+      "phase": 2,
+      "raw": {
+        "apiVersion": "v1",
+        "data": {
+          "PASSWORD": "czNjcjN0"
+        },
+        "kind": "Secret",
+        "metadata": {
+          "name": "app-secret-fbt842tmg5",
+          "namespace": "demo"
+        },
+        "type": "Opaque"
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "subjectId": "apps/v1/Deployment/demo/app",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "core/v1/ConfigMap/demo/app-config-2hg8t92cgb",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "core/v1/Namespace/_cluster/demo",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "core/v1/Secret/demo/app-secret-fbt842tmg5",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "target:path|$FIXTURE_ROOT/kustomize|kustomize",
+      "subjectKind": "analysis.target.path",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-0001",
+      "from": "core/v1/ConfigMap/demo/app-config-2hg8t92cgb",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "References",
+      "reasonCode": "object-reference",
+      "explanation": "Deployment demo/app references ConfigMap demo/app-config-2hg8t92cgb via spec.containers.envFrom.configMapRef.name",
+      "sourceFieldPath": "spec.containers.envFrom.configMapRef.name",
+      "certainty": "Certain",
+      "contributor": "refs"
+    },
+    {
+      "id": "edge-0002",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0003",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "core/v1/ConfigMap/demo/app-config-2hg8t92cgb",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource ConfigMap demo/app-config-2hg8t92cgb",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0004",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "core/v1/Secret/demo/app-secret-fbt842tmg5",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-secret-fbt842tmg5",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0005",
+      "from": "core/v1/Secret/demo/app-secret-fbt842tmg5",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "References",
+      "reasonCode": "object-reference",
+      "explanation": "Deployment demo/app references Secret demo/app-secret-fbt842tmg5 via spec.containers.env.valueFrom.secretKeyRef.name",
+      "sourceFieldPath": "spec.containers.env.valueFrom.secretKeyRef.name",
+      "certainty": "Certain",
+      "contributor": "refs"
+    }
+  ],
+  "phases": [
+    {
+      "index": 1,
+      "subjectIds": [
+        "core/v1/Namespace/_cluster/demo"
+      ]
+    },
+    {
+      "index": 2,
+      "subjectIds": [
+        "core/v1/ConfigMap/demo/app-config-2hg8t92cgb",
+        "core/v1/Secret/demo/app-secret-fbt842tmg5"
+      ]
+    },
+    {
+      "index": 3,
+      "subjectIds": [
+        "apps/v1/Deployment/demo/app"
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "indexes": {
+    "phaseBySubject": {
+      "apps/v1/Deployment/demo/app": 3,
+      "core/v1/ConfigMap/demo/app-config-2hg8t92cgb": 2,
+      "core/v1/Namespace/_cluster/demo": 1,
+      "core/v1/Secret/demo/app-secret-fbt842tmg5": 2
+    },
+    "targetsBySourceObject": {},
+    "incomingRelationsBySubject": {
+      "apps/v1/Deployment/demo/app": [
+        "rel-0001",
+        "rel-0002",
+        "rel-0005"
+      ],
+      "core/v1/ConfigMap/demo/app-config-2hg8t92cgb": [
+        "rel-0003"
+      ],
+      "core/v1/Secret/demo/app-secret-fbt842tmg5": [
+        "rel-0004"
+      ]
+    },
+    "outgoingRelationsBySubject": {
+      "core/v1/ConfigMap/demo/app-config-2hg8t92cgb": [
+        "rel-0001"
+      ],
+      "core/v1/Namespace/_cluster/demo": [
+        "rel-0002",
+        "rel-0003",
+        "rel-0004"
+      ],
+      "core/v1/Secret/demo/app-secret-fbt842tmg5": [
+        "rel-0005"
+      ]
+    },
+    "conditionsBySubject": {},
+    "blockingGatesBySubject": {},
+    "requiredBySubject": {},
+    "diagnosticsBySubject": {},
+    "objectsByTag": {},
+    "objectsByNamespace": {
+      "_cluster": [
+        "core/v1/Namespace/_cluster/demo"
+      ],
+      "demo": [
+        "apps/v1/Deployment/demo/app",
+        "core/v1/ConfigMap/demo/app-config-2hg8t92cgb",
+        "core/v1/Secret/demo/app-secret-fbt842tmg5"
+      ]
+    },
+    "objectsByKind": {
+      "ConfigMap": [
+        "core/v1/ConfigMap/demo/app-config-2hg8t92cgb"
+      ],
+      "Deployment": [
+        "apps/v1/Deployment/demo/app"
+      ],
+      "Namespace": [
+        "core/v1/Namespace/_cluster/demo"
+      ],
+      "Secret": [
+        "core/v1/Secret/demo/app-secret-fbt842tmg5"
+      ]
+    },
+    "objectsBySourcePath": {
+      "$FIXTURE_ROOT/kustomize/kustomization.yaml": [
+        "apps/v1/Deployment/demo/app",
+        "core/v1/ConfigMap/demo/app-config-2hg8t92cgb",
+        "core/v1/Namespace/_cluster/demo",
+        "core/v1/Secret/demo/app-secret-fbt842tmg5"
+      ]
+    }
+  }
+}

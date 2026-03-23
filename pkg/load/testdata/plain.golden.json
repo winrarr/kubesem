@@ -1,0 +1,932 @@
+{
+  "rootPath": "$FIXTURE_ROOT/plain/app.yaml",
+  "summary": {
+    "targetCount": 1,
+    "subjectCount": 5,
+    "objectCount": 4,
+    "relationCount": 5,
+    "conditionCount": 0,
+    "supersessionCount": 0,
+    "planConstraintCount": 4,
+    "gateConstraintCount": 0,
+    "declaredObjectCount": 4,
+    "derivedObjectCount": 0,
+    "edgeCount": 5,
+    "phaseCount": 3,
+    "diagnosticCount": 1,
+    "runtimeDependentObjectCount": 0,
+    "uncertainEdgeCount": 0,
+    "objectsByRenderer": {
+      "yaml": 4
+    },
+    "objectsByCertainty": {
+      "Certain": 3,
+      "Unknown": 1
+    },
+    "objectsByTag": {
+      "unresolved-reference": 1,
+      "unsatisfied-prerequisite": 1
+    },
+    "edgesByKind": {
+      "ApplyBefore": 3,
+      "References": 2
+    },
+    "edgesByReasonCode": {
+      "namespace-membership": 3,
+      "object-reference": 2
+    },
+    "diagnosticsByCode": {
+      "UnresolvedReference": 1
+    },
+    "diagnosticsBySeverity": {
+      "Warning": 1
+    }
+  },
+  "subjects": [
+    {
+      "id": "target:path|$FIXTURE_ROOT/plain/app.yaml|yaml",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/plain/app.yaml\",\"metadata\":{\"required\":\"true\"},\"preferredMaterializer\":\"yaml\",\"sourceExtension\":\"builtin.filesystem\",\"sourceObjectKey\":\"\",\"type\":\"path\"}",
+      "kind": "analysis.target.path",
+      "title": "$FIXTURE_ROOT/plain/app.yaml",
+      "body": {
+        "locator": "$FIXTURE_ROOT/plain/app.yaml",
+        "metadata": {
+          "required": "true"
+        },
+        "preferredMaterializer": "yaml",
+        "sourceExtension": "builtin.filesystem",
+        "sourceObjectKey": "",
+        "type": "path"
+      },
+      "provenance": {
+        "analyzer": "builtin.filesystem"
+      }
+    },
+    {
+      "id": "apps/v1/Deployment/demo/app",
+      "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Deployment demo/app",
+      "body": {
+        "group": "apps",
+        "kind": "Deployment",
+        "name": "app",
+        "namespace": "demo",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/plain",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/plain/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "metadata": {
+            "name": "app",
+            "namespace": "demo"
+          },
+          "spec": {
+            "selector": {
+              "matchLabels": {
+                "app": "app"
+              }
+            },
+            "template": {
+              "metadata": {
+                "labels": {
+                  "app": "app"
+                }
+              },
+              "spec": {
+                "containers": [
+                  {
+                    "env": [
+                      {
+                        "name": "PASSWORD",
+                        "valueFrom": {
+                          "secretKeyRef": {
+                            "key": "password",
+                            "name": "app-secret"
+                          }
+                        }
+                      }
+                    ],
+                    "envFrom": [
+                      {
+                        "configMapRef": {
+                          "name": "missing-config"
+                        }
+                      }
+                    ],
+                    "image": "nginx:1.25",
+                    "name": "app"
+                  }
+                ],
+                "serviceAccountName": "app"
+              }
+            }
+          }
+        },
+        "source": {
+          "documentIndex": 3,
+          "path": "$FIXTURE_ROOT/plain/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/Namespace/_cluster/demo",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Namespace demo",
+      "body": {
+        "group": "",
+        "kind": "Namespace",
+        "name": "demo",
+        "namespace": "",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/plain",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/plain/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "kind": "Namespace",
+          "metadata": {
+            "name": "demo"
+          }
+        },
+        "source": {
+          "documentIndex": 0,
+          "path": "$FIXTURE_ROOT/plain/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/Secret/demo/app-secret",
+      "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Secret demo/app-secret",
+      "body": {
+        "group": "",
+        "kind": "Secret",
+        "name": "app-secret",
+        "namespace": "demo",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/plain",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/plain/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "kind": "Secret",
+          "metadata": {
+            "name": "app-secret",
+            "namespace": "demo"
+          },
+          "stringData": {
+            "password": "s3cr3t"
+          },
+          "type": "Opaque"
+        },
+        "source": {
+          "documentIndex": 2,
+          "path": "$FIXTURE_ROOT/plain/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/ServiceAccount/demo/app",
+      "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "ServiceAccount demo/app",
+      "body": {
+        "group": "",
+        "kind": "ServiceAccount",
+        "name": "app",
+        "namespace": "demo",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/plain",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/plain/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "kind": "ServiceAccount",
+          "metadata": {
+            "name": "app",
+            "namespace": "demo"
+          }
+        },
+        "source": {
+          "documentIndex": 1,
+          "path": "$FIXTURE_ROOT/plain/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-0001",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0002",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "core/v1/Secret/demo/app-secret",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-secret",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-secret",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0003",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "core/v1/ServiceAccount/demo/app",
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource ServiceAccount demo/app",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource ServiceAccount demo/app",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0004",
+      "from": {
+        "id": "core/v1/Secret/demo/app-secret",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "References",
+      "title": "Deployment demo/app references Secret demo/app-secret via spec.containers.env.valueFrom.secretKeyRef.name",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "refs",
+        "explanation": "Deployment demo/app references Secret demo/app-secret via spec.containers.env.valueFrom.secretKeyRef.name",
+        "planDependency": true,
+        "reasonCode": "object-reference",
+        "sourceFieldPath": "spec.containers.env.valueFrom.secretKeyRef.name"
+      },
+      "provenance": {
+        "analyzer": "refs"
+      }
+    },
+    {
+      "id": "rel-0005",
+      "from": {
+        "id": "core/v1/ServiceAccount/demo/app",
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "References",
+      "title": "Deployment demo/app references ServiceAccount demo/app via spec.serviceAccountName",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "refs",
+        "explanation": "Deployment demo/app references ServiceAccount demo/app via spec.serviceAccountName",
+        "planDependency": true,
+        "reasonCode": "object-reference",
+        "sourceFieldPath": "spec.serviceAccountName"
+      },
+      "provenance": {
+        "analyzer": "refs"
+      }
+    }
+  ],
+  "planConstraints": [
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "apps/v1/Deployment/demo/app",
+          "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Deployment demo/app should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "apps/v1/Deployment/demo/app|{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/Namespace/_cluster/demo",
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Namespace demo should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "core/v1/Namespace/_cluster/demo|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/Secret/demo/app-secret",
+          "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Secret demo/app-secret should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "core/v1/Secret/demo/app-secret|{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/ServiceAccount/demo/app",
+          "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "ServiceAccount demo/app should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "core/v1/ServiceAccount/demo/app|{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/plain\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/plain/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/plain/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+        ]
+      }
+    }
+  ],
+  "targets": [
+    {
+      "key": "path|$FIXTURE_ROOT/plain/app.yaml|yaml",
+      "type": "path",
+      "locator": "$FIXTURE_ROOT/plain/app.yaml",
+      "preferredMaterializer": "yaml",
+      "sourceExtension": "builtin.filesystem",
+      "metadata": {
+        "required": "true"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "key": "apps/v1/Deployment/demo/app",
+      "presence": "Declared",
+      "apiVersion": "apps/v1",
+      "namespaced": true,
+      "id": {
+        "group": "apps",
+        "version": "v1",
+        "kind": "Deployment",
+        "namespace": "demo",
+        "name": "app"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/plain/app.yaml",
+        "documentIndex": 3
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/plain",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+      },
+      "certainty": "Unknown",
+      "phase": 3,
+      "raw": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "metadata": {
+          "name": "app",
+          "namespace": "demo"
+        },
+        "spec": {
+          "selector": {
+            "matchLabels": {
+              "app": "app"
+            }
+          },
+          "template": {
+            "metadata": {
+              "labels": {
+                "app": "app"
+              }
+            },
+            "spec": {
+              "containers": [
+                {
+                  "env": [
+                    {
+                      "name": "PASSWORD",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "password",
+                          "name": "app-secret"
+                        }
+                      }
+                    }
+                  ],
+                  "envFrom": [
+                    {
+                      "configMapRef": {
+                        "name": "missing-config"
+                      }
+                    }
+                  ],
+                  "image": "nginx:1.25",
+                  "name": "app"
+                }
+              ],
+              "serviceAccountName": "app"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "core/v1/Namespace/_cluster/demo",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": false,
+      "id": {
+        "version": "v1",
+        "kind": "Namespace",
+        "name": "demo"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/plain/app.yaml",
+        "documentIndex": 0
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/plain",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 1,
+      "raw": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "demo"
+        }
+      }
+    },
+    {
+      "key": "core/v1/Secret/demo/app-secret",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": true,
+      "id": {
+        "version": "v1",
+        "kind": "Secret",
+        "namespace": "demo",
+        "name": "app-secret"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/plain/app.yaml",
+        "documentIndex": 2
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/plain",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 2,
+      "raw": {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {
+          "name": "app-secret",
+          "namespace": "demo"
+        },
+        "stringData": {
+          "password": "s3cr3t"
+        },
+        "type": "Opaque"
+      }
+    },
+    {
+      "key": "core/v1/ServiceAccount/demo/app",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": true,
+      "id": {
+        "version": "v1",
+        "kind": "ServiceAccount",
+        "namespace": "demo",
+        "name": "app"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/plain/app.yaml",
+        "documentIndex": 1
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/plain",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/plain/app.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 2,
+      "raw": {
+        "apiVersion": "v1",
+        "kind": "ServiceAccount",
+        "metadata": {
+          "name": "app",
+          "namespace": "demo"
+        }
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "subjectId": "apps/v1/Deployment/demo/app",
+      "subjectKind": "k8s.object",
+      "localTags": [
+        "unresolved-reference",
+        "unsatisfied-prerequisite"
+      ],
+      "effectiveTags": [
+        "unresolved-reference",
+        "unsatisfied-prerequisite"
+      ],
+      "certainty": "Unknown",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": true,
+        "phaseTentative": true
+      },
+      "evidence": [
+        {
+          "kind": "Diagnostic",
+          "tag": "unresolved-reference",
+          "summary": "Deployment demo/app: Deployment demo/app references missing ConfigMap \"missing-config\"",
+          "diagnosticCode": "UnresolvedReference",
+          "details": {
+            "fieldPath": "spec.containers.envFrom.configMapRef.name",
+            "target": "core/v1/ConfigMap/demo/missing-config"
+          }
+        },
+        {
+          "kind": "Diagnostic",
+          "tag": "unsatisfied-prerequisite",
+          "summary": "Deployment demo/app: Deployment demo/app references missing ConfigMap \"missing-config\"",
+          "diagnosticCode": "UnresolvedReference",
+          "details": {
+            "fieldPath": "spec.containers.envFrom.configMapRef.name",
+            "target": "core/v1/ConfigMap/demo/missing-config"
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "core/v1/Namespace/_cluster/demo",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "core/v1/Secret/demo/app-secret",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "core/v1/ServiceAccount/demo/app",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "target:path|$FIXTURE_ROOT/plain/app.yaml|yaml",
+      "subjectKind": "analysis.target.path",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-0001",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0002",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "core/v1/Secret/demo/app-secret",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-secret",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0003",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "core/v1/ServiceAccount/demo/app",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource ServiceAccount demo/app",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0004",
+      "from": "core/v1/Secret/demo/app-secret",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "References",
+      "reasonCode": "object-reference",
+      "explanation": "Deployment demo/app references Secret demo/app-secret via spec.containers.env.valueFrom.secretKeyRef.name",
+      "sourceFieldPath": "spec.containers.env.valueFrom.secretKeyRef.name",
+      "certainty": "Certain",
+      "contributor": "refs"
+    },
+    {
+      "id": "edge-0005",
+      "from": "core/v1/ServiceAccount/demo/app",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "References",
+      "reasonCode": "object-reference",
+      "explanation": "Deployment demo/app references ServiceAccount demo/app via spec.serviceAccountName",
+      "sourceFieldPath": "spec.serviceAccountName",
+      "certainty": "Certain",
+      "contributor": "refs"
+    }
+  ],
+  "phases": [
+    {
+      "index": 1,
+      "subjectIds": [
+        "core/v1/Namespace/_cluster/demo"
+      ]
+    },
+    {
+      "index": 2,
+      "subjectIds": [
+        "core/v1/Secret/demo/app-secret",
+        "core/v1/ServiceAccount/demo/app"
+      ]
+    },
+    {
+      "index": 3,
+      "subjectIds": [
+        "apps/v1/Deployment/demo/app"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "diag-0001",
+      "code": "UnresolvedReference",
+      "severity": "Warning",
+      "message": "Deployment demo/app references missing ConfigMap \"missing-config\"",
+      "subjectIds": [
+        "apps/v1/Deployment/demo/app"
+      ],
+      "details": {
+        "fieldPath": "spec.containers.envFrom.configMapRef.name",
+        "target": "core/v1/ConfigMap/demo/missing-config"
+      }
+    }
+  ],
+  "indexes": {
+    "phaseBySubject": {
+      "apps/v1/Deployment/demo/app": 3,
+      "core/v1/Namespace/_cluster/demo": 1,
+      "core/v1/Secret/demo/app-secret": 2,
+      "core/v1/ServiceAccount/demo/app": 2
+    },
+    "targetsBySourceObject": {},
+    "incomingRelationsBySubject": {
+      "apps/v1/Deployment/demo/app": [
+        "rel-0001",
+        "rel-0004",
+        "rel-0005"
+      ],
+      "core/v1/Secret/demo/app-secret": [
+        "rel-0002"
+      ],
+      "core/v1/ServiceAccount/demo/app": [
+        "rel-0003"
+      ]
+    },
+    "outgoingRelationsBySubject": {
+      "core/v1/Namespace/_cluster/demo": [
+        "rel-0001",
+        "rel-0002",
+        "rel-0003"
+      ],
+      "core/v1/Secret/demo/app-secret": [
+        "rel-0004"
+      ],
+      "core/v1/ServiceAccount/demo/app": [
+        "rel-0005"
+      ]
+    },
+    "conditionsBySubject": {},
+    "blockingGatesBySubject": {},
+    "requiredBySubject": {},
+    "diagnosticsBySubject": {
+      "apps/v1/Deployment/demo/app": [
+        "diag-0001"
+      ]
+    },
+    "objectsByTag": {
+      "unresolved-reference": [
+        "apps/v1/Deployment/demo/app"
+      ],
+      "unsatisfied-prerequisite": [
+        "apps/v1/Deployment/demo/app"
+      ]
+    },
+    "objectsByNamespace": {
+      "_cluster": [
+        "core/v1/Namespace/_cluster/demo"
+      ],
+      "demo": [
+        "apps/v1/Deployment/demo/app",
+        "core/v1/Secret/demo/app-secret",
+        "core/v1/ServiceAccount/demo/app"
+      ]
+    },
+    "objectsByKind": {
+      "Deployment": [
+        "apps/v1/Deployment/demo/app"
+      ],
+      "Namespace": [
+        "core/v1/Namespace/_cluster/demo"
+      ],
+      "Secret": [
+        "core/v1/Secret/demo/app-secret"
+      ],
+      "ServiceAccount": [
+        "core/v1/ServiceAccount/demo/app"
+      ]
+    },
+    "objectsBySourcePath": {
+      "$FIXTURE_ROOT/plain/app.yaml": [
+        "apps/v1/Deployment/demo/app",
+        "core/v1/Namespace/_cluster/demo",
+        "core/v1/Secret/demo/app-secret",
+        "core/v1/ServiceAccount/demo/app"
+      ]
+    }
+  }
+}
