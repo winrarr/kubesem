@@ -84,6 +84,11 @@ General rule:
 - build stages create world facts
 - observe stages create diagnostics, hint uses, and assessment seeds
 
+Scheduler note:
+
+- if `build.resolved` emits subjects, relations, or supersessions, the loader restarts from `build.raw`
+- if `build.resolved` emits only conditions, plan constraints, or gate constraints, the loader keeps iterating `build.resolved` on the resolved world until stable
+
 ### Step 3: Model Explicit Assertion Dependencies
 
 For every emitted contribution, decide whether it depends on:
@@ -168,13 +173,10 @@ Advertise the hint in `Describe()` and emit `HintUse` when it affects analysis.
 
 ## Future Boundaries
 
-Do not implement these unless the task explicitly requires them:
+Potential future expansions are tracked in [backlog.md](backlog.md).
 
-- patch claims
-- cluster snapshots
-- full cluster-state simulation
-
-If the controller semantics seem to require one of these, document the need explicitly instead of faking it.
+Do not implement backlog items unless the task explicitly requires them.
+If controller semantics seem to require one, document the need explicitly instead of faking it.
 
 ## Completion Checklist
 

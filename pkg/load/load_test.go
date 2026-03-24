@@ -112,10 +112,10 @@ func TestAnalyzeFluxFixture(t *testing.T) {
 	var apps model.Object
 	var deploymentFound bool
 	for _, obj := range result.Objects {
-		if model.IsFluxKustomization(obj.ID) && obj.ID.Name == "infra" {
+		if isFluxKustomizationObject(obj.ID) && obj.ID.Name == "infra" {
 			infra = obj
 		}
-		if model.IsFluxKustomization(obj.ID) && obj.ID.Name == "apps" {
+		if isFluxKustomizationObject(obj.ID) && obj.ID.Name == "apps" {
 			apps = obj
 		}
 		if obj.ID.Kind == "Deployment" && obj.ID.Namespace == "apps" {
@@ -164,7 +164,7 @@ func TestAnalyzeESOFixture(t *testing.T) {
 	var deployment model.Object
 	for _, obj := range result.Objects {
 		switch {
-		case model.IsExternalSecret(obj.ID):
+		case isExternalSecretObject(obj.ID):
 			externalSecret = obj
 		case obj.ID.Kind == "Secret" && obj.ID.Namespace == "demo" && obj.ID.Name == "app-secret":
 			derivedSecret = obj
@@ -199,6 +199,177 @@ func TestAnalyzeESOFixture(t *testing.T) {
 	deploymentAssessment := assessmentFor(result.Assessments, deployment.Key())
 	if deploymentAssessment.Certainty != model.RuntimeDependent {
 		t.Fatalf("deployment certainty = %s, want %s", deploymentAssessment.Certainty, model.RuntimeDependent)
+	}
+}
+
+func TestAnalyzeCertManagerFixture(t *testing.T) {
+	t.Parallel()
+
+	result, err := Analyze(context.Background(), fixturePath(t, "cert-manager", "app.yaml"), Options{})
+	if err != nil {
+		t.Fatalf("Analyze() error = %v", err)
+	}
+
+	var issuer model.Object
+	var certificate model.Object
+	var derivedSecret model.Object
+	var deployment model.Object
+	for _, obj := range result.Objects {
+		switch {
+		case obj.ID.Group == "cert-manager.io" && obj.ID.Kind == "Issuer":
+			issuer = obj
+		case obj.ID.Group == "cert-manager.io" && obj.ID.Kind == "Certificate":
+			certificate = obj
+		case obj.ID.Kind == "Secret" && obj.ID.Namespace == "demo" && obj.ID.Name == "app-tls":
+			derivedSecret = obj
+		case obj.ID.Kind == "Deployment" && obj.ID.Namespace == "demo":
+			deployment = obj
+		}
+	}
+
+	if issuer.Key() == "" || certificate.Key() == "" || derivedSecret.Key() == "" || deployment.Key() == "" {
+		t.Fatalf("expected issuer, certificate, derived secret, and deployment in result")
+	}
+	if derivedSecret.EffectivePresence() != model.PresenceDerived {
+		t.Fatalf("derived secret presence = %s, want %s", derivedSecret.EffectivePresence(), model.PresenceDerived)
+	}
+	if !hasPlanConstraint(result.World, kernel.PlanConstraintExclude, derivedSecret.Key()) {
+		t.Fatalf("expected exclude plan constraint for derived cert-manager secret")
+	}
+	if !hasEdge(result.Graph, issuer.Key(), certificate.Key(), graph.WaitFor) {
+		t.Fatalf("expected issuer -> certificate wait-for edge")
+	}
+	if !hasEdge(result.Graph, certificate.Key(), derivedSecret.Key(), graph.ApplyBefore) {
+		t.Fatalf("expected certificate -> derived secret edge")
+	}
+	if !hasEdge(result.Graph, derivedSecret.Key(), deployment.Key(), graph.References) {
+		t.Fatalf("expected derived secret -> deployment reference edge")
+	}
+	if !hasCondition(result.World.Conditions, certificate.Key(), kernel.ConditionReady) {
+		t.Fatalf("expected certificate Ready condition")
+	}
+	if !hasGate(result.World.GateConstraints, derivedSecret.Key(), certificate.Key(), kernel.ConditionReady) {
+		t.Fatalf("expected derived secret gate on certificate Ready")
+	}
+
+	deploymentAssessment := assessmentFor(result.Assessments, deployment.Key())
+	if deploymentAssessment.Certainty != model.RuntimeDependent {
+		t.Fatalf("deployment certainty = %s, want %s", deploymentAssessment.Certainty, model.RuntimeDependent)
+	}
+}
+
+func TestAnalyzeArgoCDFixture(t *testing.T) {
+	t.Parallel()
+
+	result, err := Analyze(context.Background(), fixturePath(t, "argocd", "applications.yaml"), Options{
+		Hints: argocdRepoBindingHint(t, "argocd"),
+	})
+	if err != nil {
+		t.Fatalf("Analyze() error = %v", err)
+	}
+
+	var application model.Object
+	var deployment model.Object
+	var configMap model.Object
+	for _, obj := range result.Objects {
+		switch {
+		case isArgoCDApplicationObject(obj.ID):
+			application = obj
+		case obj.ID.Kind == "Deployment" && obj.ID.Namespace == "demo":
+			deployment = obj
+		case obj.ID.Kind == "ConfigMap" && obj.ID.Namespace == "demo":
+			configMap = obj
+		}
+	}
+
+	if application.Key() == "" || deployment.Key() == "" || configMap.Key() == "" {
+		t.Fatalf("expected Argo CD application and managed objects in result")
+	}
+	if got, want := len(result.HintUses), 2; got != want {
+		t.Fatalf("HintUses len = %d, want %d", got, want)
+	}
+	if !hasCondition(result.World.Conditions, application.Key(), kernel.ConditionReady) {
+		t.Fatalf("expected application Ready condition")
+	}
+	if !hasGate(result.World.GateConstraints, deployment.Key(), application.Key(), kernel.ConditionReady) {
+		t.Fatalf("expected deployment gate on application Ready")
+	}
+	if !hasEdge(result.Graph, configMap.Key(), deployment.Key(), graph.References) {
+		t.Fatalf("expected configmap -> deployment reference edge")
+	}
+	if hasDiagnostic(result.Diagnostics, diag.CodeUnresolvedSource) {
+		t.Fatalf("did not expect unresolved source diagnostics with repo binding")
+	}
+}
+
+func TestAnalyzeReportsMissingReferenceKey(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	path := filepath.Join(dir, "app.yaml")
+	manifest := `
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secret
+  namespace: demo
+stringData:
+  password: s3cr3t
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: demo
+spec:
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      containers:
+        - name: app
+          image: nginx
+          env:
+            - name: TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: app-secret
+                  key: token
+`
+	if err := os.WriteFile(path, []byte(manifest), 0o644); err != nil {
+		t.Fatalf("WriteFile() error = %v", err)
+	}
+
+	result, err := Analyze(context.Background(), path, Options{})
+	if err != nil {
+		t.Fatalf("Analyze() error = %v", err)
+	}
+
+	if !hasDiagnostic(result.Diagnostics, diag.CodeMissingReferenceKey) {
+		t.Fatalf("expected missing reference key diagnostic")
+	}
+
+	var deployment model.Object
+	for _, obj := range result.Objects {
+		if obj.ID.Kind == "Deployment" && obj.ID.Namespace == "demo" {
+			deployment = obj
+			break
+		}
+	}
+	if deployment.Key() == "" {
+		t.Fatalf("expected deployment in analysis result")
+	}
+	if assessment := assessmentFor(result.Assessments, deployment.Key()); assessment.Flags.HasUnsatisfiedPrereqs != true {
+		t.Fatalf("expected deployment to have unsatisfied prerequisites, got %#v", assessment)
 	}
 }
 
@@ -247,6 +418,8 @@ metadata:
   name: app-secret
   namespace: demo
 type: Opaque
+stringData:
+  token: present
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -456,6 +629,40 @@ func TestRunAnalysisSupportsResolvedBuildStage(t *testing.T) {
 	}
 }
 
+func TestRunAnalysisDoesNotRestartRawForResolvedOnlyOperationalFacts(t *testing.T) {
+	t.Parallel()
+
+	registry := ext.NewRegistry()
+	analyzer := &resolvedOperationalStageAnalyzer{
+		stages: map[kernel.SnapshotStage]int{},
+	}
+	registry.Register(analyzer)
+
+	state, err := runAnalysis(context.Background(), registry, kernel.Snapshot{
+		InputPath: fixturePath(t, "plain", "app.yaml"),
+		RepoRoot:  fixturePath(t, "plain"),
+	}, ext.AnalyzeOptions{})
+	if err != nil {
+		t.Fatalf("runAnalysis() error = %v", err)
+	}
+
+	if got, want := analyzer.stages[kernel.SnapshotStageBuildRaw], 2; got != want {
+		t.Fatalf("build.raw runs = %d, want %d", got, want)
+	}
+	if got, want := analyzer.stages[kernel.SnapshotStageBuildResolved], 2; got != want {
+		t.Fatalf("build.resolved runs = %d, want %d", got, want)
+	}
+	if !hasCondition(state.world.Conditions, "custom/operational-subject", kernel.ConditionReady) {
+		t.Fatalf("expected resolved-only condition in raw world")
+	}
+	if !hasGate(state.world.GateConstraints, "custom/dependent-subject", "custom/operational-subject", kernel.ConditionReady) {
+		t.Fatalf("expected resolved-only gate in raw world")
+	}
+	if !hasPlanConstraint(state.world, kernel.PlanConstraintMinPhase, "custom/dependent-subject") {
+		t.Fatalf("expected resolved-only plan constraint in raw world")
+	}
+}
+
 func TestAnalyzeReportsUnusedHints(t *testing.T) {
 	t.Parallel()
 
@@ -533,11 +740,11 @@ func TestAnalyzeFluxESOFixture(t *testing.T) {
 	var deployment model.Object
 	for _, obj := range result.Objects {
 		switch {
-		case model.IsFluxKustomization(obj.ID) && obj.ID.Name == "infra":
+		case isFluxKustomizationObject(obj.ID) && obj.ID.Name == "infra":
 			infra = obj
-		case model.IsFluxKustomization(obj.ID) && obj.ID.Name == "apps":
+		case isFluxKustomizationObject(obj.ID) && obj.ID.Name == "apps":
 			apps = obj
-		case model.IsExternalSecret(obj.ID):
+		case isExternalSecretObject(obj.ID):
 			externalSecret = obj
 		case obj.ID.Kind == "Deployment" && obj.ID.Namespace == "apps" && obj.ID.Name == "app":
 			deployment = obj
@@ -666,6 +873,17 @@ func fluxSourceBindingHint(t *testing.T, root string) []ext.Hint {
 	}}
 }
 
+func argocdRepoBindingHint(t *testing.T, root string) []ext.Hint {
+	t.Helper()
+	return []ext.Hint{{
+		Kind: "argocd.repo-binding",
+		Payload: map[string]any{
+			"repoURL":      "https://example.com/platform.git",
+			"artifactRoot": fixturePath(t, root),
+		},
+	}}
+}
+
 func containsString(items []string, target string) bool {
 	for _, item := range items {
 		if item == target {
@@ -673,6 +891,18 @@ func containsString(items []string, target string) bool {
 		}
 	}
 	return false
+}
+
+func isFluxKustomizationObject(id model.ObjectID) bool {
+	return id.Group == "kustomize.toolkit.fluxcd.io" && id.Kind == "Kustomization"
+}
+
+func isExternalSecretObject(id model.ObjectID) bool {
+	return id.Group == "external-secrets.io" && id.Kind == "ExternalSecret"
+}
+
+func isArgoCDApplicationObject(id model.ObjectID) bool {
+	return id.Group == "argoproj.io" && id.Kind == "Application"
 }
 
 type stageTrackingAnalyzer struct {
@@ -740,6 +970,84 @@ func (a *stageTrackingAnalyzer) Run(_ context.Context, snapshot kernel.Snapshot,
 				Subject: kernel.SubjectRef{ID: "custom/dependent-subject"},
 				Requires: []kernel.ConditionRef{{
 					Subject: kernel.SubjectRef{ID: "custom/resolved-subject"},
+					Name:    kernel.ConditionReady,
+				}},
+				Provenance: kernel.Provenance{Analyzer: a.Name()},
+			}},
+		}, nil
+	default:
+		return kernel.Fragment{}, nil
+	}
+}
+
+type resolvedOperationalStageAnalyzer struct {
+	stages map[kernel.SnapshotStage]int
+}
+
+func (a *resolvedOperationalStageAnalyzer) Name() string {
+	return "test.resolved-operational"
+}
+
+func (a *resolvedOperationalStageAnalyzer) Describe() ext.Descriptor {
+	return ext.Descriptor{Name: a.Name()}
+}
+
+func (a *resolvedOperationalStageAnalyzer) Run(_ context.Context, snapshot kernel.Snapshot, _ ext.AnalyzeOptions) (kernel.Fragment, error) {
+	a.stages[snapshot.Stage]++
+
+	switch snapshot.Stage {
+	case kernel.SnapshotStageBuildRaw:
+		return kernel.Fragment{
+			Subjects: []kernel.Subject{
+				ext.SubjectFromTarget(ext.Target{
+					Type:                  ext.TargetTypePath,
+					Locator:               snapshot.InputPath,
+					PreferredMaterializer: "yaml",
+					SourceExtension:       a.Name(),
+					Metadata: map[string]string{
+						"required": "true",
+					},
+				}),
+				{
+					ID:              "custom/operational-subject",
+					Kind:            "custom.subject",
+					PlanParticipant: true,
+					Title:           "operational subject",
+					Provenance:      kernel.Provenance{Analyzer: a.Name()},
+				},
+				{
+					ID:              "custom/dependent-subject",
+					Kind:            "custom.subject",
+					PlanParticipant: true,
+					Title:           "dependent subject",
+					Provenance:      kernel.Provenance{Analyzer: a.Name()},
+				},
+			},
+		}, nil
+	case kernel.SnapshotStageBuildResolved:
+		if hasCondition(snapshot.Conditions, "custom/operational-subject", kernel.ConditionReady) {
+			return kernel.Fragment{}, nil
+		}
+		return kernel.Fragment{
+			Conditions: []kernel.ConditionClaim{{
+				Subject:    kernel.SubjectRef{ID: "custom/operational-subject"},
+				Name:       kernel.ConditionReady,
+				Provenance: kernel.Provenance{Analyzer: a.Name()},
+			}},
+			PlanConstraints: []kernel.PlanConstraint{{
+				Kind: kernel.PlanConstraintMinPhase,
+				Subjects: []kernel.SubjectRef{{
+					ID: "custom/dependent-subject",
+				}},
+				Body: map[string]any{
+					"minPhase": 2,
+				},
+				Provenance: kernel.Provenance{Analyzer: a.Name()},
+			}},
+			GateConstraints: []kernel.GateConstraint{{
+				Subject: kernel.SubjectRef{ID: "custom/dependent-subject"},
+				Requires: []kernel.ConditionRef{{
+					Subject: kernel.SubjectRef{ID: "custom/operational-subject"},
 					Name:    kernel.ConditionReady,
 				}},
 				Provenance: kernel.Provenance{Analyzer: a.Name()},

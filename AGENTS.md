@@ -68,6 +68,9 @@ The analyzer boundary is:
 Internally, analyzers may do whatever they need.
 At the boundary, they should publish deterministic fragments into the shared world.
 
+Analyzer-specific object identity helpers do not belong in shared model/kernel packages.
+If a predicate only exists to recognize objects for a particular analyzer or family of analyzers, keep it next to those analyzers or in an analyzer-scoped helper package.
+
 Do not reintroduce fixed extension buckets such as discovery/materialization/derivation/semantics as core interfaces.
 
 ## Scheduler
@@ -77,9 +80,10 @@ The loader scheduler is explicit:
 1. `build.raw` fixpoint
 2. resolution
 3. `build.resolved`
-4. if step 3 adds world facts, restart from step 1
-5. `observe.raw`
-6. `observe.resolved`
+4. if step 3 adds subjects, relations, or supersessions, restart from step 1
+5. if step 3 adds only conditions, plan constraints, or gate constraints, keep iterating `build.resolved`
+6. `observe.raw`
+7. `observe.resolved`
 
 Build stages are for world facts:
 
@@ -89,6 +93,11 @@ Build stages are for world facts:
 - supersessions
 - plan constraints
 - gate constraints
+
+Not all build facts have the same scheduler impact:
+
+- subjects / relations / supersessions can reopen raw discovery and resolution
+- conditions / plan constraints / gate constraints stay in the resolved-world build fixpoint
 
 Observe stages are for:
 
@@ -134,6 +143,9 @@ Facts are intrinsic and non-propagating, for example:
 - renderer origin
 - provenance links
 - raw manifest fields
+
+Static validation should only treat manifest content as authoritative when that content is actually declared in the repo.
+For example, missing `Secret` or `ConfigMap` keys may be diagnosed against declared objects, but controller-derived objects should remain unknown unless an analyzer can materialize their content concretely.
 
 Assessments are propagated conclusions, for example:
 
@@ -199,6 +211,10 @@ Human-readable output may default to Kubernetes-centric projections where that r
 Condition names are open.
 The shared constants like `Ready` and `Healthy` are conveniences, not a closed enum.
 
+Do not invent missing reference identity fields in analyzers.
+If a source field omits version or namespace, prefer an honest partial reference match over fabricating an exact object ID.
+If effective namespace depends on external controller configuration, prefer analyzer hints over guessing.
+
 ## Configuration And External Analyzers
 
 CLI composition is explicit through `--config`.
@@ -220,6 +236,7 @@ Do not keep historical architecture notes unless they still help explain the cur
 The main documents to keep aligned are:
 
 - `README.md`
+- `docs/backlog.md`
 - `docs/analyzer-semantics.md`
 - `docs/semantic-assessment-model.md`
 - `docs/kernel-lemmas.md`
@@ -264,7 +281,5 @@ If you have to choose, prefer:
 - explanation-preserving raw views over overly simplified operational views
 - deletion over accumulation
 
-Known future extensions to keep in mind, but not to half-implement:
-
-- patch claims for multi-analyzer object mutation
-- cluster snapshots and cluster-state simulation for live/runtime semantics
+Future work belongs in `docs/backlog.md`.
+Do not keep separate future-work lists in current-model documents.

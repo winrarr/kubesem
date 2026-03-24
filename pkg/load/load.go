@@ -104,6 +104,23 @@ type analysisState struct {
 	hintUses        []kernel.HintUse
 }
 
+type buildDelta struct {
+	subjects        bool
+	relations       bool
+	conditions      bool
+	supersessions   bool
+	planConstraints bool
+	gateConstraints bool
+}
+
+func (d buildDelta) any() bool {
+	return d.subjects || d.relations || d.conditions || d.supersessions || d.planConstraints || d.gateConstraints
+}
+
+func (d buildDelta) requiresRawRestart() bool {
+	return d.subjects || d.relations || d.supersessions
+}
+
 func runAnalysis(ctx context.Context, registry *ext.Registry, seed kernel.Snapshot, opts ext.AnalyzeOptions) (analysisState, error) {
 	subjectsByKey := map[string]kernel.Subject{}
 	relationsByKey := map[string]kernel.Relation{}
@@ -227,61 +244,67 @@ func runAnalysis(ctx context.Context, registry *ext.Registry, seed kernel.Snapsh
 		}
 	}
 
-	mergeBuildFragment := func(fragment kernel.Fragment) bool {
-		changed := false
+	mergeBuildFragment := func(fragment kernel.Fragment) buildDelta {
+		delta := buildDelta{}
 		for _, subject := range fragment.Subjects {
 			if addSubject(subject) {
-				changed = true
+				delta.subjects = true
 			}
 		}
 		for _, relation := range fragment.Relations {
 			if addRelation(relation) {
-				changed = true
+				delta.relations = true
 			}
 		}
 		for _, condition := range fragment.Conditions {
 			if addCondition(condition) {
-				changed = true
+				delta.conditions = true
 			}
 		}
 		for _, item := range fragment.Supersessions {
 			if addSupersession(item) {
-				changed = true
+				delta.supersessions = true
 			}
 		}
 		for _, item := range fragment.PlanConstraints {
 			if addPlanConstraint(item) {
-				changed = true
+				delta.planConstraints = true
 			}
 		}
 		for _, item := range fragment.GateConstraints {
 			if addGateConstraint(item) {
-				changed = true
+				delta.gateConstraints = true
 			}
 		}
-		return changed
+		return delta
 	}
 
-	runBuildStage := func(stage kernel.SnapshotStage, world kernel.World) (bool, error) {
-		changed := false
+	runBuildStage := func(stage kernel.SnapshotStage, world kernel.World) (buildDelta, error) {
+		delta := buildDelta{}
 		snapshot := snapshotForWorld(stage, world)
 		for _, analyzer := range registry.Analyzers() {
 			fragment, err := analyzer.Run(ctx, snapshot, opts)
 			if err != nil {
-				return false, fmt.Errorf("%s analyze: %w", analyzer.Name(), err)
+				return buildDelta{}, fmt.Errorf("%s analyze: %w", analyzer.Name(), err)
 			}
-			if mergeBuildFragment(fragment) {
-				changed = true
-			}
+			next := mergeBuildFragment(fragment)
+			delta.subjects = delta.subjects || next.subjects
+			delta.relations = delta.relations || next.relations
+			delta.conditions = delta.conditions || next.conditions
+			delta.supersessions = delta.supersessions || next.supersessions
+			delta.planConstraints = delta.planConstraints || next.planConstraints
+			delta.gateConstraints = delta.gateConstraints || next.gateConstraints
 		}
-		return changed, nil
+		return delta, nil
 	}
 
 	runBuildRawFixpoint := func() error {
 		changed := true
 		for changed {
 			var err error
-			changed, err = runBuildStage(kernel.SnapshotStageBuildRaw, state.world)
+			delta, runErr := runBuildStage(kernel.SnapshotStageBuildRaw, state.world)
+			changed = delta.any()
+			err = runErr
 			if err != nil {
 				return err
 			}
@@ -328,31 +351,39 @@ func runAnalysis(ctx context.Context, registry *ext.Registry, seed kernel.Snapsh
 		return nil
 	}
 
+	appendDiagnostic := func(item diag.Diagnostic) {
+		key := diagnosticKey(item)
+		if _, exists := diagnosticKeys[key]; exists {
+			return
+		}
+		diagnosticKeys[key] = struct{}{}
+		state.diagnostics = append(state.diagnostics, item)
+	}
+
+buildLoop:
 	for {
 		if err := runBuildRawFixpoint(); err != nil {
 			return analysisState{}, err
 		}
 
-		resolvedWorld, resolutionDiagnostics := resolveWorld(state.world)
-		state.resolvedWorld = resolvedWorld
+		for {
+			resolvedWorld, resolutionDiagnostics := resolveWorld(state.world)
+			state.resolvedWorld = resolvedWorld
 
-		buildResolvedChanged, err := runBuildStage(kernel.SnapshotStageBuildResolved, resolvedWorld)
-		if err != nil {
-			return analysisState{}, err
-		}
-		if buildResolvedChanged {
-			continue
-		}
-
-		for _, item := range resolutionDiagnostics {
-			key := diagnosticKey(item)
-			if _, exists := diagnosticKeys[key]; exists {
-				continue
+			delta, err := runBuildStage(kernel.SnapshotStageBuildResolved, resolvedWorld)
+			if err != nil {
+				return analysisState{}, err
 			}
-			diagnosticKeys[key] = struct{}{}
-			state.diagnostics = append(state.diagnostics, item)
+			if !delta.any() {
+				for _, item := range resolutionDiagnostics {
+					appendDiagnostic(item)
+				}
+				break buildLoop
+			}
+			if delta.requiresRawRestart() {
+				continue buildLoop
+			}
 		}
-		break
 	}
 
 	if err := runObserveStage(kernel.SnapshotStageObserveRaw, state.world); err != nil {

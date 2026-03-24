@@ -1,0 +1,1438 @@
+{
+  "rootPath": "$FIXTURE_ROOT/argocd/applications.yaml",
+  "summary": {
+    "targetCount": 4,
+    "subjectCount": 10,
+    "objectCount": 6,
+    "relationCount": 5,
+    "conditionCount": 1,
+    "supersessionCount": 0,
+    "planConstraintCount": 6,
+    "gateConstraintCount": 3,
+    "declaredObjectCount": 6,
+    "derivedObjectCount": 0,
+    "edgeCount": 5,
+    "phaseCount": 5,
+    "diagnosticCount": 0,
+    "runtimeDependentObjectCount": 0,
+    "uncertainEdgeCount": 0,
+    "objectsByRenderer": {
+      "kustomize": 1,
+      "yaml": 5
+    },
+    "objectsByCertainty": {
+      "Certain": 6
+    },
+    "objectsByTag": {},
+    "edgesByKind": {
+      "ApplyBefore": 3,
+      "References": 1,
+      "WaitFor": 1
+    },
+    "edgesByReasonCode": {
+      "crd-prerequisite": 1,
+      "namespace-membership": 3,
+      "object-reference": 1
+    },
+    "diagnosticsByCode": {},
+    "diagnosticsBySeverity": {}
+  },
+  "hints": [
+    {
+      "kind": "argocd.repo-binding",
+      "payload": {
+        "artifactRoot": "$FIXTURE_ROOT/argocd",
+        "repoURL": "https://example.com/platform.git"
+      }
+    }
+  ],
+  "hintUses": [
+    {
+      "hintKey": "argocd.repo-binding|null|{\"artifactRoot\":\"$FIXTURE_ROOT/argocd\",\"repoURL\":\"https://example.com/platform.git\"}|null",
+      "analyzer": "builtin.argocd-application",
+      "summary": "resolved Argo CD source spec.sources[0] for Application argocd/platform",
+      "subjectIds": [
+        "argoproj.io/v1alpha1/Application/argocd/platform"
+      ]
+    },
+    {
+      "hintKey": "argocd.repo-binding|null|{\"artifactRoot\":\"$FIXTURE_ROOT/argocd\",\"repoURL\":\"https://example.com/platform.git\"}|null",
+      "analyzer": "builtin.argocd-application",
+      "summary": "resolved Argo CD source spec.sources[1] for Application argocd/platform",
+      "subjectIds": [
+        "argoproj.io/v1alpha1/Application/argocd/platform"
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "target:path|$FIXTURE_ROOT/argocd/applications.yaml|yaml",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"metadata\":{\"required\":\"true\"},\"preferredMaterializer\":\"yaml\",\"sourceExtension\":\"builtin.filesystem\",\"sourceObjectKey\":\"\",\"type\":\"path\"}",
+      "kind": "analysis.target.path",
+      "title": "$FIXTURE_ROOT/argocd/applications.yaml",
+      "body": {
+        "locator": "$FIXTURE_ROOT/argocd/applications.yaml",
+        "metadata": {
+          "required": "true"
+        },
+        "preferredMaterializer": "yaml",
+        "sourceExtension": "builtin.filesystem",
+        "sourceObjectKey": "",
+        "type": "path"
+      },
+      "provenance": {
+        "analyzer": "builtin.filesystem"
+      }
+    },
+    {
+      "id": "target:path|$FIXTURE_ROOT/argocd/overlay|kustomize",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/argocd/overlay\",\"metadata\":{\"sourceIndex\":\"1\"},\"preferredMaterializer\":\"kustomize\",\"sourceExtension\":\"builtin.argocd-application\",\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"type\":\"path\"}",
+      "kind": "analysis.target.path",
+      "title": "$FIXTURE_ROOT/argocd/overlay",
+      "body": {
+        "locator": "$FIXTURE_ROOT/argocd/overlay",
+        "metadata": {
+          "sourceIndex": "1"
+        },
+        "preferredMaterializer": "kustomize",
+        "sourceExtension": "builtin.argocd-application",
+        "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform",
+        "type": "path"
+      },
+      "provenance": {
+        "analyzer": "builtin.argocd-application"
+      }
+    },
+    {
+      "id": "target:path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/argocd/plain/deployment.yaml\",\"metadata\":{\"sourceIndex\":\"0\"},\"preferredMaterializer\":\"yaml\",\"sourceExtension\":\"builtin.argocd-application\",\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"type\":\"path\"}",
+      "kind": "analysis.target.path",
+      "title": "$FIXTURE_ROOT/argocd/plain/deployment.yaml",
+      "body": {
+        "locator": "$FIXTURE_ROOT/argocd/plain/deployment.yaml",
+        "metadata": {
+          "sourceIndex": "0"
+        },
+        "preferredMaterializer": "yaml",
+        "sourceExtension": "builtin.argocd-application",
+        "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform",
+        "type": "path"
+      },
+      "provenance": {
+        "analyzer": "builtin.argocd-application"
+      }
+    },
+    {
+      "id": "target:path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/argocd/plain/namespace.yaml\",\"metadata\":{\"sourceIndex\":\"0\"},\"preferredMaterializer\":\"yaml\",\"sourceExtension\":\"builtin.argocd-application\",\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"type\":\"path\"}",
+      "kind": "analysis.target.path",
+      "title": "$FIXTURE_ROOT/argocd/plain/namespace.yaml",
+      "body": {
+        "locator": "$FIXTURE_ROOT/argocd/plain/namespace.yaml",
+        "metadata": {
+          "sourceIndex": "0"
+        },
+        "preferredMaterializer": "yaml",
+        "sourceExtension": "builtin.argocd-application",
+        "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform",
+        "type": "path"
+      },
+      "provenance": {
+        "analyzer": "builtin.argocd-application"
+      }
+    },
+    {
+      "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io",
+      "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "CustomResourceDefinition applications.argoproj.io",
+      "body": {
+        "group": "apiextensions.k8s.io",
+        "kind": "CustomResourceDefinition",
+        "name": "applications.argoproj.io",
+        "namespace": "",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/argocd",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "apiextensions.k8s.io/v1",
+          "kind": "CustomResourceDefinition",
+          "metadata": {
+            "name": "applications.argoproj.io"
+          },
+          "spec": {
+            "group": "argoproj.io",
+            "names": {
+              "kind": "Application",
+              "plural": "applications",
+              "singular": "application"
+            },
+            "scope": "Namespaced",
+            "versions": [
+              {
+                "name": "v1alpha1",
+                "schema": {
+                  "openAPIV3Schema": {
+                    "type": "object"
+                  }
+                },
+                "served": true,
+                "storage": true
+              }
+            ]
+          }
+        },
+        "source": {
+          "documentIndex": 1,
+          "path": "$FIXTURE_ROOT/argocd/applications.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "apps/v1/Deployment/demo/app",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/deployment.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Deployment demo/app",
+      "body": {
+        "group": "apps",
+        "kind": "Deployment",
+        "name": "app",
+        "namespace": "demo",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/argocd/plain",
+          "runtimeDependent": false,
+          "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "metadata": {
+            "name": "app",
+            "namespace": "demo"
+          },
+          "spec": {
+            "selector": {
+              "matchLabels": {
+                "app": "app"
+              }
+            },
+            "template": {
+              "metadata": {
+                "labels": {
+                  "app": "app"
+                }
+              },
+              "spec": {
+                "containers": [
+                  {
+                    "envFrom": [
+                      {
+                        "configMapRef": {
+                          "name": "app-config"
+                        }
+                      }
+                    ],
+                    "image": "nginx",
+                    "name": "app"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "source": {
+          "documentIndex": 0,
+          "path": "$FIXTURE_ROOT/argocd/plain/deployment.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml",
+          "argoproj.io/v1alpha1/Application/argocd/platform"
+        ]
+      }
+    },
+    {
+      "id": "argoproj.io/v1alpha1/Application/argocd/platform",
+      "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Application argocd/platform",
+      "body": {
+        "group": "argoproj.io",
+        "kind": "Application",
+        "name": "platform",
+        "namespace": "argocd",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/argocd",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "argoproj.io/v1alpha1",
+          "kind": "Application",
+          "metadata": {
+            "name": "platform",
+            "namespace": "argocd"
+          },
+          "spec": {
+            "destination": {
+              "namespace": "demo",
+              "server": "https://kubernetes.default.svc"
+            },
+            "project": "default",
+            "sources": [
+              {
+                "path": "plain",
+                "repoURL": "https://example.com/platform.git"
+              },
+              {
+                "path": "overlay",
+                "repoURL": "https://example.com/platform.git"
+              }
+            ]
+          }
+        },
+        "source": {
+          "documentIndex": 2,
+          "path": "$FIXTURE_ROOT/argocd/applications.yaml"
+        },
+        "version": "v1alpha1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/ConfigMap/demo/app-config",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/argocd/overlay\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/overlay/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/overlay|kustomize\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "ConfigMap demo/app-config",
+      "body": {
+        "group": "",
+        "kind": "ConfigMap",
+        "name": "app-config",
+        "namespace": "demo",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "kustomize",
+          "rootPath": "$FIXTURE_ROOT/argocd/overlay",
+          "runtimeDependent": false,
+          "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/overlay|kustomize",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "data": {
+            "app.mode": "demo"
+          },
+          "kind": "ConfigMap",
+          "metadata": {
+            "name": "app-config",
+            "namespace": "demo"
+          }
+        },
+        "source": {
+          "documentIndex": 0,
+          "path": "$FIXTURE_ROOT/argocd/overlay/kustomization.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "kustomize",
+        "parents": [
+          "path|$FIXTURE_ROOT/argocd/overlay|kustomize",
+          "argoproj.io/v1alpha1/Application/argocd/platform"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/Namespace/_cluster/argocd",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Namespace argocd",
+      "body": {
+        "group": "",
+        "kind": "Namespace",
+        "name": "argocd",
+        "namespace": "",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/argocd",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "kind": "Namespace",
+          "metadata": {
+            "name": "argocd"
+          }
+        },
+        "source": {
+          "documentIndex": 0,
+          "path": "$FIXTURE_ROOT/argocd/applications.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/Namespace/_cluster/demo",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/namespace.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Namespace demo",
+      "body": {
+        "group": "",
+        "kind": "Namespace",
+        "name": "demo",
+        "namespace": "",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/argocd/plain",
+          "runtimeDependent": false,
+          "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "kind": "Namespace",
+          "metadata": {
+            "name": "demo"
+          }
+        },
+        "source": {
+          "documentIndex": 0,
+          "path": "$FIXTURE_ROOT/argocd/plain/namespace.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml",
+          "argoproj.io/v1alpha1/Application/argocd/platform"
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-0001",
+      "from": {
+        "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io",
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "argoproj.io/v1alpha1/Application/argocd/platform",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "WaitFor",
+      "title": "Application argocd/platform should wait for CRD CustomResourceDefinition applications.argoproj.io to be applied first",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Application argocd/platform should wait for CRD CustomResourceDefinition applications.argoproj.io to be applied first",
+        "planDependency": true,
+        "reasonCode": "crd-prerequisite",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0002",
+      "from": {
+        "id": "core/v1/ConfigMap/demo/app-config",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/argocd/overlay\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/overlay/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/overlay|kustomize\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/deployment.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "References",
+      "title": "Deployment demo/app references ConfigMap demo/app-config via spec.containers.envFrom.configMapRef.name",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "refs",
+        "explanation": "Deployment demo/app references ConfigMap demo/app-config via spec.containers.envFrom.configMapRef.name",
+        "planDependency": true,
+        "reasonCode": "object-reference",
+        "sourceFieldPath": "spec.containers.envFrom.configMapRef.name"
+      },
+      "provenance": {
+        "analyzer": "refs"
+      }
+    },
+    {
+      "id": "rel-0003",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/argocd",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "argoproj.io/v1alpha1/Application/argocd/platform",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"argocd\" should exist before namespaced resource Application argocd/platform",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"argocd\" should exist before namespaced resource Application argocd/platform",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0004",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/namespace.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/deployment.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0005",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/namespace.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "core/v1/ConfigMap/demo/app-config",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/argocd/overlay\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/overlay/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/overlay|kustomize\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource ConfigMap demo/app-config",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource ConfigMap demo/app-config",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "cond-0001",
+      "subject": {
+        "id": "argoproj.io/v1alpha1/Application/argocd/platform",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "name": "Ready",
+      "title": "Application argocd/platform exposes a Ready condition",
+      "body": {
+        "reasonCode": "argocd-application-ready"
+      },
+      "provenance": {
+        "analyzer": "builtin.argocd-application"
+      },
+      "active": true
+    }
+  ],
+  "planConstraints": [
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io",
+          "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "CustomResourceDefinition applications.argoproj.io should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io|{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "apps/v1/Deployment/demo/app",
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/deployment.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Deployment demo/app should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "apps/v1/Deployment/demo/app|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/deployment.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml",
+          "argoproj.io/v1alpha1/Application/argocd/platform"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "argoproj.io/v1alpha1/Application/argocd/platform",
+          "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Application argocd/platform should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "argoproj.io/v1alpha1/Application/argocd/platform|{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/ConfigMap/demo/app-config",
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/argocd/overlay\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/overlay/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/overlay|kustomize\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "ConfigMap demo/app-config should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "kustomize",
+        "parents": [
+          "core/v1/ConfigMap/demo/app-config|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/argocd/overlay\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/overlay/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/overlay|kustomize\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/argocd/overlay|kustomize",
+          "argoproj.io/v1alpha1/Application/argocd/platform"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/Namespace/_cluster/argocd",
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Namespace argocd should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "core/v1/Namespace/_cluster/argocd|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/Namespace/_cluster/demo",
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/namespace.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Namespace demo should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "core/v1/Namespace/_cluster/demo|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/namespace.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml",
+          "argoproj.io/v1alpha1/Application/argocd/platform"
+        ]
+      }
+    }
+  ],
+  "gateConstraints": [
+    {
+      "id": "gate-0001",
+      "subject": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/deployment.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "requires": [
+        {
+          "subject": {
+            "id": "argoproj.io/v1alpha1/Application/argocd/platform",
+            "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}"
+          },
+          "name": "Ready"
+        }
+      ],
+      "title": "Deployment demo/app requires Argo CD Application Application argocd/platform to become Ready",
+      "body": {
+        "reasonCode": "argocd-application-ready"
+      },
+      "provenance": {
+        "analyzer": "builtin.argocd-application"
+      },
+      "active": true
+    },
+    {
+      "id": "gate-0002",
+      "subject": {
+        "id": "core/v1/ConfigMap/demo/app-config",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/argocd/overlay\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/overlay/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/overlay|kustomize\",\"templatePath\":\"\"}"
+      },
+      "requires": [
+        {
+          "subject": {
+            "id": "argoproj.io/v1alpha1/Application/argocd/platform",
+            "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}"
+          },
+          "name": "Ready"
+        }
+      ],
+      "title": "ConfigMap demo/app-config requires Argo CD Application Application argocd/platform to become Ready",
+      "body": {
+        "reasonCode": "argocd-application-ready"
+      },
+      "provenance": {
+        "analyzer": "builtin.argocd-application"
+      },
+      "active": true
+    },
+    {
+      "id": "gate-0003",
+      "subject": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd/plain\",\"runtime\":false,\"sourceObjectKey\":\"argoproj.io/v1alpha1/Application/argocd/platform\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/plain/namespace.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "requires": [
+        {
+          "subject": {
+            "id": "argoproj.io/v1alpha1/Application/argocd/platform",
+            "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/argocd\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/argocd/applications.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/argocd/applications.yaml|yaml\",\"templatePath\":\"\"}"
+          },
+          "name": "Ready"
+        }
+      ],
+      "title": "Namespace demo requires Argo CD Application Application argocd/platform to become Ready",
+      "body": {
+        "reasonCode": "argocd-application-ready"
+      },
+      "provenance": {
+        "analyzer": "builtin.argocd-application"
+      },
+      "active": true
+    }
+  ],
+  "targets": [
+    {
+      "key": "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml",
+      "type": "path",
+      "locator": "$FIXTURE_ROOT/argocd/applications.yaml",
+      "preferredMaterializer": "yaml",
+      "sourceExtension": "builtin.filesystem",
+      "metadata": {
+        "required": "true"
+      }
+    },
+    {
+      "key": "path|$FIXTURE_ROOT/argocd/overlay|kustomize",
+      "type": "path",
+      "locator": "$FIXTURE_ROOT/argocd/overlay",
+      "preferredMaterializer": "kustomize",
+      "sourceExtension": "builtin.argocd-application",
+      "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform",
+      "metadata": {
+        "sourceIndex": "1"
+      }
+    },
+    {
+      "key": "path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml",
+      "type": "path",
+      "locator": "$FIXTURE_ROOT/argocd/plain/deployment.yaml",
+      "preferredMaterializer": "yaml",
+      "sourceExtension": "builtin.argocd-application",
+      "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform",
+      "metadata": {
+        "sourceIndex": "0"
+      }
+    },
+    {
+      "key": "path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml",
+      "type": "path",
+      "locator": "$FIXTURE_ROOT/argocd/plain/namespace.yaml",
+      "preferredMaterializer": "yaml",
+      "sourceExtension": "builtin.argocd-application",
+      "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform",
+      "metadata": {
+        "sourceIndex": "0"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "key": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io",
+      "presence": "Declared",
+      "apiVersion": "apiextensions.k8s.io/v1",
+      "namespaced": false,
+      "id": {
+        "group": "apiextensions.k8s.io",
+        "version": "v1",
+        "kind": "CustomResourceDefinition",
+        "name": "applications.argoproj.io"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/argocd/applications.yaml",
+        "documentIndex": 1
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/argocd",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 1,
+      "raw": {
+        "apiVersion": "apiextensions.k8s.io/v1",
+        "kind": "CustomResourceDefinition",
+        "metadata": {
+          "name": "applications.argoproj.io"
+        },
+        "spec": {
+          "group": "argoproj.io",
+          "names": {
+            "kind": "Application",
+            "plural": "applications",
+            "singular": "application"
+          },
+          "scope": "Namespaced",
+          "versions": [
+            {
+              "name": "v1alpha1",
+              "schema": {
+                "openAPIV3Schema": {
+                  "type": "object"
+                }
+              },
+              "served": true,
+              "storage": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "apps/v1/Deployment/demo/app",
+      "presence": "Declared",
+      "apiVersion": "apps/v1",
+      "namespaced": true,
+      "id": {
+        "group": "apps",
+        "version": "v1",
+        "kind": "Deployment",
+        "namespace": "demo",
+        "name": "app"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/argocd/plain/deployment.yaml",
+        "documentIndex": 0
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/argocd/plain",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml",
+        "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform"
+      },
+      "certainty": "Certain",
+      "phase": 5,
+      "raw": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "metadata": {
+          "name": "app",
+          "namespace": "demo"
+        },
+        "spec": {
+          "selector": {
+            "matchLabels": {
+              "app": "app"
+            }
+          },
+          "template": {
+            "metadata": {
+              "labels": {
+                "app": "app"
+              }
+            },
+            "spec": {
+              "containers": [
+                {
+                  "envFrom": [
+                    {
+                      "configMapRef": {
+                        "name": "app-config"
+                      }
+                    }
+                  ],
+                  "image": "nginx",
+                  "name": "app"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "argoproj.io/v1alpha1/Application/argocd/platform",
+      "presence": "Declared",
+      "apiVersion": "argoproj.io/v1alpha1",
+      "namespaced": true,
+      "id": {
+        "group": "argoproj.io",
+        "version": "v1alpha1",
+        "kind": "Application",
+        "namespace": "argocd",
+        "name": "platform"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/argocd/applications.yaml",
+        "documentIndex": 2
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/argocd",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 2,
+      "raw": {
+        "apiVersion": "argoproj.io/v1alpha1",
+        "kind": "Application",
+        "metadata": {
+          "name": "platform",
+          "namespace": "argocd"
+        },
+        "spec": {
+          "destination": {
+            "namespace": "demo",
+            "server": "https://kubernetes.default.svc"
+          },
+          "project": "default",
+          "sources": [
+            {
+              "path": "plain",
+              "repoURL": "https://example.com/platform.git"
+            },
+            {
+              "path": "overlay",
+              "repoURL": "https://example.com/platform.git"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "core/v1/ConfigMap/demo/app-config",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": true,
+      "id": {
+        "version": "v1",
+        "kind": "ConfigMap",
+        "namespace": "demo",
+        "name": "app-config"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/argocd/overlay/kustomization.yaml",
+        "documentIndex": 0
+      },
+      "origin": {
+        "renderer": "kustomize",
+        "rootPath": "$FIXTURE_ROOT/argocd/overlay",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/overlay|kustomize",
+        "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform"
+      },
+      "certainty": "Certain",
+      "phase": 4,
+      "raw": {
+        "apiVersion": "v1",
+        "data": {
+          "app.mode": "demo"
+        },
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "app-config",
+          "namespace": "demo"
+        }
+      }
+    },
+    {
+      "key": "core/v1/Namespace/_cluster/argocd",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": false,
+      "id": {
+        "version": "v1",
+        "kind": "Namespace",
+        "name": "argocd"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/argocd/applications.yaml",
+        "documentIndex": 0
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/argocd",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/applications.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 1,
+      "raw": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "argocd"
+        }
+      }
+    },
+    {
+      "key": "core/v1/Namespace/_cluster/demo",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": false,
+      "id": {
+        "version": "v1",
+        "kind": "Namespace",
+        "name": "demo"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/argocd/plain/namespace.yaml",
+        "documentIndex": 0
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/argocd/plain",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml",
+        "sourceObjectKey": "argoproj.io/v1alpha1/Application/argocd/platform"
+      },
+      "certainty": "Certain",
+      "phase": 3,
+      "raw": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "demo"
+        }
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "subjectId": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "apps/v1/Deployment/demo/app",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "argoproj.io/v1alpha1/Application/argocd/platform",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "core/v1/ConfigMap/demo/app-config",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "core/v1/Namespace/_cluster/argocd",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "core/v1/Namespace/_cluster/demo",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "target:path|$FIXTURE_ROOT/argocd/applications.yaml|yaml",
+      "subjectKind": "analysis.target.path",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "target:path|$FIXTURE_ROOT/argocd/overlay|kustomize",
+      "subjectKind": "analysis.target.path",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "target:path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml",
+      "subjectKind": "analysis.target.path",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "target:path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml",
+      "subjectKind": "analysis.target.path",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-0001",
+      "from": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io",
+      "to": "argoproj.io/v1alpha1/Application/argocd/platform",
+      "kind": "WaitFor",
+      "reasonCode": "crd-prerequisite",
+      "explanation": "Application argocd/platform should wait for CRD CustomResourceDefinition applications.argoproj.io to be applied first",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0002",
+      "from": "core/v1/ConfigMap/demo/app-config",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "References",
+      "reasonCode": "object-reference",
+      "explanation": "Deployment demo/app references ConfigMap demo/app-config via spec.containers.envFrom.configMapRef.name",
+      "sourceFieldPath": "spec.containers.envFrom.configMapRef.name",
+      "certainty": "Certain",
+      "contributor": "refs"
+    },
+    {
+      "id": "edge-0003",
+      "from": "core/v1/Namespace/_cluster/argocd",
+      "to": "argoproj.io/v1alpha1/Application/argocd/platform",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"argocd\" should exist before namespaced resource Application argocd/platform",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0004",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0005",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "core/v1/ConfigMap/demo/app-config",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource ConfigMap demo/app-config",
+      "certainty": "Certain",
+      "contributor": "core"
+    }
+  ],
+  "phases": [
+    {
+      "index": 1,
+      "subjectIds": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io",
+        "core/v1/Namespace/_cluster/argocd"
+      ]
+    },
+    {
+      "index": 2,
+      "subjectIds": [
+        "argoproj.io/v1alpha1/Application/argocd/platform"
+      ]
+    },
+    {
+      "index": 3,
+      "subjectIds": [
+        "core/v1/Namespace/_cluster/demo"
+      ]
+    },
+    {
+      "index": 4,
+      "subjectIds": [
+        "core/v1/ConfigMap/demo/app-config"
+      ]
+    },
+    {
+      "index": 5,
+      "subjectIds": [
+        "apps/v1/Deployment/demo/app"
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "indexes": {
+    "phaseBySubject": {
+      "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io": 1,
+      "apps/v1/Deployment/demo/app": 5,
+      "argoproj.io/v1alpha1/Application/argocd/platform": 2,
+      "core/v1/ConfigMap/demo/app-config": 4,
+      "core/v1/Namespace/_cluster/argocd": 1,
+      "core/v1/Namespace/_cluster/demo": 3
+    },
+    "targetsBySourceObject": {
+      "argoproj.io/v1alpha1/Application/argocd/platform": [
+        "path|$FIXTURE_ROOT/argocd/overlay|kustomize",
+        "path|$FIXTURE_ROOT/argocd/plain/deployment.yaml|yaml",
+        "path|$FIXTURE_ROOT/argocd/plain/namespace.yaml|yaml"
+      ]
+    },
+    "incomingRelationsBySubject": {
+      "apps/v1/Deployment/demo/app": [
+        "rel-0002",
+        "rel-0004"
+      ],
+      "argoproj.io/v1alpha1/Application/argocd/platform": [
+        "rel-0001",
+        "rel-0003"
+      ],
+      "core/v1/ConfigMap/demo/app-config": [
+        "rel-0005"
+      ]
+    },
+    "outgoingRelationsBySubject": {
+      "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io": [
+        "rel-0001"
+      ],
+      "core/v1/ConfigMap/demo/app-config": [
+        "rel-0002"
+      ],
+      "core/v1/Namespace/_cluster/argocd": [
+        "rel-0003"
+      ],
+      "core/v1/Namespace/_cluster/demo": [
+        "rel-0004",
+        "rel-0005"
+      ]
+    },
+    "conditionsBySubject": {
+      "argoproj.io/v1alpha1/Application/argocd/platform": [
+        "cond-0001"
+      ]
+    },
+    "blockingGatesBySubject": {
+      "apps/v1/Deployment/demo/app": [
+        "gate-0001"
+      ],
+      "core/v1/ConfigMap/demo/app-config": [
+        "gate-0002"
+      ],
+      "core/v1/Namespace/_cluster/demo": [
+        "gate-0003"
+      ]
+    },
+    "requiredBySubject": {
+      "argoproj.io/v1alpha1/Application/argocd/platform": [
+        "gate-0001",
+        "gate-0002",
+        "gate-0003"
+      ]
+    },
+    "diagnosticsBySubject": {},
+    "objectsByTag": {},
+    "objectsByNamespace": {
+      "_cluster": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io",
+        "core/v1/Namespace/_cluster/argocd",
+        "core/v1/Namespace/_cluster/demo"
+      ],
+      "argocd": [
+        "argoproj.io/v1alpha1/Application/argocd/platform"
+      ],
+      "demo": [
+        "apps/v1/Deployment/demo/app",
+        "core/v1/ConfigMap/demo/app-config"
+      ]
+    },
+    "objectsByKind": {
+      "Application": [
+        "argoproj.io/v1alpha1/Application/argocd/platform"
+      ],
+      "ConfigMap": [
+        "core/v1/ConfigMap/demo/app-config"
+      ],
+      "CustomResourceDefinition": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io"
+      ],
+      "Deployment": [
+        "apps/v1/Deployment/demo/app"
+      ],
+      "Namespace": [
+        "core/v1/Namespace/_cluster/argocd",
+        "core/v1/Namespace/_cluster/demo"
+      ]
+    },
+    "objectsBySourcePath": {
+      "$FIXTURE_ROOT/argocd/applications.yaml": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/applications.argoproj.io",
+        "argoproj.io/v1alpha1/Application/argocd/platform",
+        "core/v1/Namespace/_cluster/argocd"
+      ],
+      "$FIXTURE_ROOT/argocd/overlay/kustomization.yaml": [
+        "core/v1/ConfigMap/demo/app-config"
+      ],
+      "$FIXTURE_ROOT/argocd/plain/deployment.yaml": [
+        "apps/v1/Deployment/demo/app"
+      ],
+      "$FIXTURE_ROOT/argocd/plain/namespace.yaml": [
+        "core/v1/Namespace/_cluster/demo"
+      ]
+    }
+  }
+}

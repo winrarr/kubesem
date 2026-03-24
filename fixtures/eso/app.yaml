@@ -17,10 +17,35 @@ spec:
         openAPIV3Schema:
           type: object
 ---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: secretstores.external-secrets.io
+spec:
+  group: external-secrets.io
+  scope: Namespaced
+  names:
+    plural: secretstores
+    singular: secretstore
+    kind: SecretStore
+  versions:
+    - name: v1beta1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+---
 apiVersion: v1
 kind: Namespace
 metadata:
   name: demo
+---
+apiVersion: external-secrets.io/v1beta1
+kind: SecretStore
+metadata:
+  name: demo
+  namespace: demo
 ---
 apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret

@@ -155,11 +155,3 @@ func splitAPIVersion(apiVersion string) (string, string) {
 	}
 	return parts[0], parts[1]
 }
-
-func IsFluxKustomization(id ObjectID) bool {
-	return id.Group == "kustomize.toolkit.fluxcd.io" && id.Kind == "Kustomization"
-}
-
-func IsExternalSecret(id ObjectID) bool {
-	return id.Group == "external-secrets.io" && id.Kind == "ExternalSecret"
-}

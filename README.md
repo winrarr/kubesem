@@ -74,7 +74,9 @@ This repository currently includes built-in analyzers for:
 - Helm materialization
 - native Kubernetes dependency semantics
 - Flux `Kustomization` path/ordering semantics
+- Argo CD `Application` repo-bound source discovery and managed-object gating
 - a narrow ESO `ExternalSecret -> Secret` example
+- cert-manager `Certificate -> Secret` issuance semantics
 - Kubernetes object supersession resolution
 
 Built-ins are deterministic and local by default.
@@ -122,6 +124,7 @@ External analyzers speak the stdin/stdout contract in `pkg/analyzerprotocol`.
 
 ## Design Notes
 
+- [docs/backlog.md](docs/backlog.md)
 - [docs/analyzer-semantics.md](docs/analyzer-semantics.md)
 - [docs/semantic-assessment-model.md](docs/semantic-assessment-model.md)
 - [docs/kernel-lemmas.md](docs/kernel-lemmas.md)

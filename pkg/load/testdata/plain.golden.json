@@ -692,7 +692,7 @@
         {
           "kind": "Diagnostic",
           "tag": "unresolved-reference",
-          "summary": "Deployment demo/app: Deployment demo/app references missing ConfigMap \"missing-config\"",
+          "summary": "Deployment demo/app: Deployment demo/app references missing ConfigMap demo/missing-config via spec.containers.envFrom.configMapRef.name",
           "diagnosticCode": "UnresolvedReference",
           "details": {
             "fieldPath": "spec.containers.envFrom.configMapRef.name",
@@ -702,7 +702,7 @@
         {
           "kind": "Diagnostic",
           "tag": "unsatisfied-prerequisite",
-          "summary": "Deployment demo/app: Deployment demo/app references missing ConfigMap \"missing-config\"",
+          "summary": "Deployment demo/app: Deployment demo/app references missing ConfigMap demo/missing-config via spec.containers.envFrom.configMapRef.name",
           "diagnosticCode": "UnresolvedReference",
           "details": {
             "fieldPath": "spec.containers.envFrom.configMapRef.name",
@@ -836,7 +836,7 @@
       "id": "diag-0001",
       "code": "UnresolvedReference",
       "severity": "Warning",
-      "message": "Deployment demo/app references missing ConfigMap \"missing-config\"",
+      "message": "Deployment demo/app references missing ConfigMap demo/missing-config via spec.containers.envFrom.configMapRef.name",
       "subjectIds": [
         "apps/v1/Deployment/demo/app"
       ],

@@ -14,6 +14,12 @@ Then the build scheduler:
 
 reaches a fixpoint after finitely many iterations.
 
+`build.resolved` may itself have a local fixpoint for resolved-only facts such as:
+
+- conditions
+- plan constraints
+- gate constraints
+
 Finite-grounded means an analyzer emits facts from a bounded space determined by:
 
 - input paths

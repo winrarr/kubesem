@@ -39,6 +39,8 @@ func (FluxKustomizationExtension) Run(_ context.Context, snapshot kernel.Snapsho
 	targets := make([]kernel.Subject, 0)
 	diagnostics := make([]diag.Diagnostic, 0)
 	relations := make([]kernel.Relation, 0)
+	conditions := make([]kernel.ConditionClaim, 0)
+	gates := make([]kernel.GateConstraint, 0)
 	hintUses := make([]kernel.HintUse, 0)
 
 	bindings := fluxSourceBindings(snapshot.Hints)
@@ -46,19 +48,75 @@ func (FluxKustomizationExtension) Run(_ context.Context, snapshot kernel.Snapsho
 	managedBySource := make(map[string][]model.Object)
 	for _, obj := range objects {
 		objectsByKey[obj.Key()] = obj
+		if isFluxSource(obj.ID) || isFluxKustomization(obj.ID) {
+			conditions = append(conditions, fluxReadyCondition(obj))
+		}
 		if obj.Origin.SourceObjectKey != "" {
 			managedBySource[obj.Origin.SourceObjectKey] = append(managedBySource[obj.Origin.SourceObjectKey], obj)
 		}
 	}
 
 	for _, obj := range objects {
-		if !model.IsFluxKustomization(obj.ID) {
+		if !isFluxKustomization(obj.ID) {
 			continue
 		}
 
-		path := fluxSpecPath(obj.Raw)
-		if path == "" {
-			continue
+		for _, ref := range fluxConfigRefs(obj) {
+			target, ok := objectsByKey[ref.Target.Key()]
+			if !ok {
+				diagnostics = append(diagnostics, diag.Diagnostic{
+					Code:       diag.CodeUnresolvedReference,
+					Severity:   diag.Warning,
+					Message:    fmt.Sprintf("%s references missing %s via %s", obj.ID.ShortRef(), ref.Target.ShortRef(), ref.FieldPath),
+					SubjectIDs: []string{obj.Key()},
+					Details: map[string]string{
+						"fieldPath": ref.FieldPath,
+						"target":    ref.Target.Key(),
+					},
+				})
+				continue
+			}
+			relations = append(relations, ext.MustRelation(graph.Edge{
+				From:            target.Key(),
+				FromAssertionID: target.AssertionID,
+				To:              obj.Key(),
+				ToAssertionID:   obj.AssertionID,
+				Kind:            graph.References,
+				ReasonCode:      ref.ReasonCode,
+				Explanation:     fmt.Sprintf("%s references %s via %s", obj.ID.ShortRef(), target.ID.ShortRef(), ref.FieldPath),
+				SourceFieldPath: ref.FieldPath,
+				Certainty:       model.Certain,
+				Contributor:     "flux",
+			}))
+		}
+
+		for _, ref := range fluxHealthCheckRefs(obj) {
+			target, ok := objectsByKey[ref.Target.Key()]
+			if !ok {
+				diagnostics = append(diagnostics, diag.Diagnostic{
+					Code:       diag.CodeUnresolvedReference,
+					Severity:   diag.Warning,
+					Message:    fmt.Sprintf("%s references missing health check target %s via %s", obj.ID.ShortRef(), ref.Target.ShortRef(), ref.FieldPath),
+					SubjectIDs: []string{obj.Key()},
+					Details: map[string]string{
+						"fieldPath": ref.FieldPath,
+						"target":    ref.Target.Key(),
+					},
+				})
+				continue
+			}
+			relations = append(relations, ext.MustRelation(graph.Edge{
+				From:            target.Key(),
+				FromAssertionID: target.AssertionID,
+				To:              obj.Key(),
+				ToAssertionID:   obj.AssertionID,
+				Kind:            graph.WaitFor,
+				ReasonCode:      "flux-health-check",
+				Explanation:     fmt.Sprintf("%s waits on health check target %s via %s", obj.ID.ShortRef(), target.ID.ShortRef(), ref.FieldPath),
+				SourceFieldPath: ref.FieldPath,
+				Certainty:       model.Certain,
+				Contributor:     "flux",
+			}))
 		}
 
 		sourceRef, ok := fluxSourceRef(obj)
@@ -73,6 +131,42 @@ func (FluxKustomizationExtension) Run(_ context.Context, snapshot kernel.Snapsho
 				},
 			})
 			continue
+		}
+
+		if source, ok := objectsByKey[sourceRef.Key()]; ok {
+			relations = append(relations, ext.MustRelation(graph.Edge{
+				From:            source.Key(),
+				FromAssertionID: source.AssertionID,
+				To:              obj.Key(),
+				ToAssertionID:   obj.AssertionID,
+				Kind:            graph.References,
+				ReasonCode:      "flux-source-ref",
+				Explanation:     fmt.Sprintf("%s references Flux source %s via spec.sourceRef", obj.ID.ShortRef(), source.ID.ShortRef()),
+				SourceFieldPath: "spec.sourceRef",
+				Certainty:       model.Certain,
+				Contributor:     "flux",
+			}))
+			gates = append(gates, kernel.GateConstraint{
+				Subject: kernel.SubjectRef{
+					ID:          obj.Key(),
+					AssertionID: obj.AssertionID,
+				},
+				Requires: []kernel.ConditionRef{{
+					Subject: kernel.SubjectRef{
+						ID:          source.Key(),
+						AssertionID: source.AssertionID,
+					},
+					Name: kernel.ConditionReady,
+				}},
+				Title: fmt.Sprintf("%s requires Flux source %s to become Ready", obj.ID.ShortRef(), source.ID.ShortRef()),
+				Body: map[string]any{
+					"reasonCode":      "flux-source-ready",
+					"sourceFieldPath": "spec.sourceRef",
+				},
+				Provenance: kernel.Provenance{
+					Analyzer: "builtin.flux-kustomization",
+				},
+			})
 		}
 
 		artifactRoot, ok := bindings[sourceRef.Key()]
@@ -91,16 +185,36 @@ func (FluxKustomizationExtension) Run(_ context.Context, snapshot kernel.Snapsho
 			continue
 		}
 
-		targetPath := filepath.Clean(filepath.Join(artifactRoot, path))
-		targets = append(targets, ext.MustTargetSubject(newPathTarget(targetPath, preferredMaterializerForPath(targetPath), "builtin.flux-kustomization", obj.Key(), nil)))
-		hintUses = append(hintUses, kernel.HintUse{
-			HintKey:  bindingHintKey(snapshot.Hints, sourceRef.Key()),
-			Analyzer: "builtin.flux-kustomization",
-			Summary:  fmt.Sprintf("resolved Flux source %s for %s", sourceRef.ShortRef(), obj.ID.ShortRef()),
-			SubjectIDs: []string{
-				obj.Key(),
-			},
-		})
+		path := fluxSpecPath(obj.Raw)
+		if path != "" {
+			discoveredTargets, err := sourceTargetsForBoundPath(artifactRoot, path, "builtin.flux-kustomization", obj.Key(), nil)
+			if err != nil {
+				diagnostics = append(diagnostics, diag.Diagnostic{
+					Code:       diag.CodeUnresolvedSource,
+					Severity:   diag.Warning,
+					Message:    fmt.Sprintf("%s resolves Flux source %s, but spec.path %q could not be materialized locally", obj.ID.ShortRef(), sourceRef.ShortRef(), path),
+					SubjectIDs: []string{obj.Key()},
+					Details: map[string]string{
+						"fieldPath": "spec.path",
+						"source":    sourceRef.Key(),
+						"path":      path,
+						"error":     err.Error(),
+					},
+				})
+			} else {
+				for _, target := range discoveredTargets {
+					targets = append(targets, ext.MustTargetSubject(target))
+				}
+				hintUses = append(hintUses, kernel.HintUse{
+					HintKey:  bindingHintKey(snapshot.Hints, sourceRef.Key()),
+					Analyzer: "builtin.flux-kustomization",
+					Summary:  fmt.Sprintf("resolved Flux source %s for %s", sourceRef.ShortRef(), obj.ID.ShortRef()),
+					SubjectIDs: []string{
+						obj.Key(),
+					},
+				})
+			}
+		}
 
 		for _, dep := range fluxDependsOn(obj) {
 			targetID := model.ObjectID{
@@ -124,6 +238,27 @@ func (FluxKustomizationExtension) Run(_ context.Context, snapshot kernel.Snapsho
 					Certainty:       model.Certain,
 					Contributor:     "flux",
 				}))
+				gates = append(gates, kernel.GateConstraint{
+					Subject: kernel.SubjectRef{
+						ID:          obj.Key(),
+						AssertionID: obj.AssertionID,
+					},
+					Requires: []kernel.ConditionRef{{
+						Subject: kernel.SubjectRef{
+							ID:          target.Key(),
+							AssertionID: target.AssertionID,
+						},
+						Name: kernel.ConditionReady,
+					}},
+					Title: fmt.Sprintf("%s requires Flux Kustomization %s to become Ready", obj.ID.ShortRef(), target.ID.ShortRef()),
+					Body: map[string]any{
+						"reasonCode":      "flux-depends-on-ready",
+						"sourceFieldPath": "spec.dependsOn",
+					},
+					Provenance: kernel.Provenance{
+						Analyzer: "builtin.flux-kustomization",
+					},
+				})
 				for _, upstream := range managedBySource[target.Key()] {
 					for _, downstream := range managedBySource[obj.Key()] {
 						relations = append(relations, ext.MustRelation(graph.Edge{
@@ -154,18 +289,65 @@ func (FluxKustomizationExtension) Run(_ context.Context, snapshot kernel.Snapsho
 				},
 			})
 		}
+
+		for _, managed := range managedBySource[obj.Key()] {
+			if managed.Key() == obj.Key() {
+				continue
+			}
+			gates = append(gates, kernel.GateConstraint{
+				Subject: kernel.SubjectRef{
+					ID:          managed.Key(),
+					AssertionID: managed.AssertionID,
+				},
+				Requires: []kernel.ConditionRef{{
+					Subject: kernel.SubjectRef{
+						ID:          obj.Key(),
+						AssertionID: obj.AssertionID,
+					},
+					Name: kernel.ConditionReady,
+				}},
+				Title: fmt.Sprintf("%s requires Flux Kustomization %s to become Ready", managed.ID.ShortRef(), obj.ID.ShortRef()),
+				Body: map[string]any{
+					"reasonCode": "flux-kustomization-ready",
+				},
+				Provenance: kernel.Provenance{
+					Analyzer: "builtin.flux-kustomization",
+				},
+			})
+		}
 	}
 
 	kernel.StableSortSubjects(targets)
 	kernel.StableSortRelations(relations)
+	kernel.StableSortConditions(conditions)
+	kernel.StableSortGateConstraints(gates)
 	diag.StableSort(diagnostics)
 	kernel.StableSortHintUses(hintUses)
 	return kernel.Fragment{
-		Subjects:    targets,
-		Relations:   relations,
-		Diagnostics: diagnostics,
-		HintUses:    hintUses,
+		Subjects:        targets,
+		Relations:       relations,
+		Conditions:      conditions,
+		GateConstraints: gates,
+		Diagnostics:     diagnostics,
+		HintUses:        hintUses,
 	}, nil
+}
+
+func fluxReadyCondition(obj model.Object) kernel.ConditionClaim {
+	return kernel.ConditionClaim{
+		Subject: kernel.SubjectRef{
+			ID:          obj.Key(),
+			AssertionID: obj.AssertionID,
+		},
+		Name:  kernel.ConditionReady,
+		Title: fmt.Sprintf("%s exposes a Ready condition", obj.ID.ShortRef()),
+		Body: map[string]any{
+			"reasonCode": "flux-ready-condition",
+		},
+		Provenance: kernel.Provenance{
+			Analyzer: "builtin.flux-kustomization",
+		},
+	}
 }
 
 func fluxSpecPath(raw map[string]any) string {
@@ -223,6 +405,92 @@ func fluxDependsOn(obj model.Object) []model.NamespacedName {
 		})
 	}
 	return dependsOn
+}
+
+type fluxReference struct {
+	Target     model.ObjectID
+	FieldPath  string
+	ReasonCode string
+}
+
+func fluxConfigRefs(obj model.Object) []fluxReference {
+	spec, _ := obj.Raw["spec"].(map[string]any)
+	refs := make([]fluxReference, 0, 4)
+
+	if name := nestedStringValue(spec, "decryption", "secretRef", "name"); name != "" && obj.ID.Namespace != "" {
+		refs = append(refs, fluxReference{
+			Target:     model.ObjectID{Version: "v1", Kind: "Secret", Namespace: obj.ID.Namespace, Name: name},
+			FieldPath:  "spec.decryption.secretRef.name",
+			ReasonCode: "flux-decryption-secret",
+		})
+	}
+	if name := nestedStringValue(spec, "kubeConfig", "secretRef", "name"); name != "" && obj.ID.Namespace != "" {
+		refs = append(refs, fluxReference{
+			Target:     model.ObjectID{Version: "v1", Kind: "Secret", Namespace: obj.ID.Namespace, Name: name},
+			FieldPath:  "spec.kubeConfig.secretRef.name",
+			ReasonCode: "flux-kubeconfig-secret",
+		})
+	}
+
+	postBuild, _ := spec["postBuild"].(map[string]any)
+	substituteFromRaw, _ := postBuild["substituteFrom"].([]any)
+	for _, item := range substituteFromRaw {
+		entry, _ := item.(map[string]any)
+		kind, _ := entry["kind"].(string)
+		name, _ := entry["name"].(string)
+		if name == "" || obj.ID.Namespace == "" {
+			continue
+		}
+		version := "v1"
+		targetKind := kind
+		switch kind {
+		case "Secret", "ConfigMap":
+		default:
+			continue
+		}
+		refs = append(refs, fluxReference{
+			Target:     model.ObjectID{Version: version, Kind: targetKind, Namespace: obj.ID.Namespace, Name: name},
+			FieldPath:  "spec.postBuild.substituteFrom",
+			ReasonCode: "flux-postbuild-substitute-from",
+		})
+	}
+
+	return refs
+}
+
+func fluxHealthCheckRefs(obj model.Object) []fluxReference {
+	spec, _ := obj.Raw["spec"].(map[string]any)
+	healthChecksRaw, _ := spec["healthChecks"].([]any)
+	refs := make([]fluxReference, 0, len(healthChecksRaw))
+	for _, item := range healthChecksRaw {
+		entry, _ := item.(map[string]any)
+		apiVersion, _ := entry["apiVersion"].(string)
+		kind, _ := entry["kind"].(string)
+		name, _ := entry["name"].(string)
+		if kind == "" || name == "" {
+			continue
+		}
+		group, version := splitAPIVersion(apiVersion)
+		if version == "" {
+			continue
+		}
+		namespace, _ := entry["namespace"].(string)
+		if namespace == "" && obj.ID.Namespace != "" {
+			namespace = obj.ID.Namespace
+		}
+		refs = append(refs, fluxReference{
+			Target: model.ObjectID{
+				Group:     group,
+				Version:   version,
+				Kind:      kind,
+				Namespace: namespace,
+				Name:      name,
+			},
+			FieldPath:  "spec.healthChecks",
+			ReasonCode: "flux-health-check",
+		})
+	}
+	return refs
 }
 
 func fluxSourceBindings(hints []ext.Hint) map[string]string {

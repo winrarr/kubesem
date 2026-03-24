@@ -75,7 +75,8 @@ So the full build scheduler is:
 1. raw fixpoint
 2. resolution
 3. resolved build pass
-4. if anything changed, repeat from step 1
+4. if `build.resolved` adds subjects, relations, or supersessions, repeat from step 1
+5. if `build.resolved` adds only conditions, plan constraints, or gate constraints, stay in `build.resolved` until that resolved-world fixpoint is stable
 
 This continues until both the raw build and resolved build stages are stable.
 
@@ -348,42 +349,12 @@ This is enough for many static approximations of systems like:
 
 ## Where The Current Model Stops Being Enough
 
-Two future kernel expansions are likely.
+Potential future expansions are tracked in [backlog.md](backlog.md).
 
-### Patch Claims
+Current rule:
 
-Patch claims are not implemented yet.
-
-They are the future answer when multiple analyzers need to independently contribute changes to the same subject without one analyzer computing the final subject alone.
-
-The likely shape is:
-
-- target subject
-- patch language or patch payload
-- precedence or composition rule
-- conflict diagnostics
-
-Do not fake this by silently merging unrelated analyzer outputs into one subject claim.
-
-### Cluster Snapshots And Simulation
-
-A cluster snapshot model is not implemented yet.
-
-The idea is:
-
-- model a point-in-time cluster state as additional kernel subjects or a parallel world input
-- let analyzers reason over repo state plus cluster state together
-
-That would help with runtime-driven controllers and policies such as:
-
-- Kyverno `mutateExisting`
-- KEDA scale targets
-- Karpenter node claims
-- other controllers whose semantics depend on pre-existing cluster objects
-
-A full cluster-state simulation is a larger future investigation.
-
-It should be treated as an expansion of the current kernel, not a separate replacement architecture.
+- describe the current kernel here
+- move speculative future work to the backlog
 
 ## Built-In Analyzers
 
@@ -396,6 +367,8 @@ The default registry currently includes:
 - `builtin.corek8s`
 - `builtin.flux-kustomization`
 - `builtin.eso`
+- `builtin.cert-manager`
+- `builtin.argocd-application`
 - `builtin.k8s-resolution`
 
 These analyzers are examples of what the kernel can express.

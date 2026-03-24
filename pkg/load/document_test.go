@@ -18,12 +18,14 @@ func TestAnalyzeDocumentGolden(t *testing.T) {
 	t.Parallel()
 
 	cases := map[string][]string{
-		"plain":     {"plain", "app.yaml"},
-		"kustomize": {"kustomize"},
-		"helm":      {"helm"},
-		"flux":      {"flux", "flux-system", "kustomizations.yaml"},
-		"eso":       {"eso", "app.yaml"},
-		"flux-eso":  {"flux-eso", "flux-system", "kustomizations.yaml"},
+		"plain":        {"plain", "app.yaml"},
+		"kustomize":    {"kustomize"},
+		"helm":         {"helm"},
+		"flux":         {"flux", "flux-system", "kustomizations.yaml"},
+		"eso":          {"eso", "app.yaml"},
+		"flux-eso":     {"flux-eso", "flux-system", "kustomizations.yaml"},
+		"cert-manager": {"cert-manager", "app.yaml"},
+		"argocd":       {"argocd", "applications.yaml"},
 	}
 
 	for name, parts := range cases {
@@ -44,6 +46,14 @@ func TestAnalyzeDocumentGolden(t *testing.T) {
 					Payload: map[string]any{
 						"sourceKey":    "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform",
 						"artifactRoot": fixturePath(t, "flux-eso"),
+					},
+				}}
+			case "argocd":
+				opts.Hints = []ext.Hint{{
+					Kind: "argocd.repo-binding",
+					Payload: map[string]any{
+						"repoURL":      "https://example.com/platform.git",
+						"artifactRoot": fixturePath(t, "argocd"),
 					},
 				}}
 			}

@@ -267,6 +267,37 @@ func seedDiagnosticAssessment(item diag.Diagnostic, states map[string]*assessmen
 			addLocalTag(state, model.TagUnresolvedReference, diagnosticEvidence(item, model.TagUnresolvedReference, summary))
 			addLocalTag(state, model.TagUnsatisfiedPrerequisite, diagnosticEvidence(item, model.TagUnsatisfiedPrerequisite, summary))
 		}
+	case diag.CodeMissingReferenceKey:
+		subjectIDs := item.SubjectIDs
+		if consumer := item.Details["consumer"]; consumer != "" {
+			subjectIDs = []string{consumer}
+		} else if len(subjectIDs) > 1 {
+			subjectIDs = subjectIDs[:1]
+		}
+		for _, subjectID := range subjectIDs {
+			state := states[subjectID]
+			if state == nil {
+				continue
+			}
+			summary := diagnosticSummary(item, subjectByID[subjectID])
+			addLocalTag(state, model.TagUnresolvedReference, diagnosticEvidence(item, model.TagUnresolvedReference, summary))
+			addLocalTag(state, model.TagUnsatisfiedPrerequisite, diagnosticEvidence(item, model.TagUnsatisfiedPrerequisite, summary))
+		}
+	case diag.CodeAmbiguousReference:
+		subjectIDs := item.SubjectIDs
+		if consumer := item.Details["consumer"]; consumer != "" {
+			subjectIDs = []string{consumer}
+		} else if len(subjectIDs) > 1 {
+			subjectIDs = subjectIDs[:1]
+		}
+		for _, subjectID := range subjectIDs {
+			state := states[subjectID]
+			if state == nil {
+				continue
+			}
+			summary := diagnosticSummary(item, subjectByID[subjectID])
+			addLocalTag(state, model.TagAmbiguousReference, diagnosticEvidence(item, model.TagAmbiguousReference, summary))
+		}
 	}
 }
 

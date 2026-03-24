@@ -118,6 +118,43 @@ func TestBuildAssessmentsPropagatesUnsatisfiedPrerequisites(t *testing.T) {
 	}
 }
 
+func TestBuildAssessmentsTreatsMissingReferenceKeyAsUnsatisfiedPrerequisite(t *testing.T) {
+	t.Parallel()
+
+	secret := assessmentObject("", "v1", "Secret", "demo", "app-secret")
+	deployment := assessmentObject("apps", "v1", "Deployment", "demo", "app")
+
+	world := worldForAssessments(secret, deployment)
+	world.Relations = append(world.Relations, ext.MustRelation(graph.Edge{
+		From:       secret.Key(),
+		To:         deployment.Key(),
+		Kind:       graph.References,
+		ReasonCode: "object-reference",
+		Certainty:  model.Certain,
+	}))
+
+	assessments := BuildAssessments(world, plan.Plan{}, []diag.Diagnostic{{
+		Code:       diag.CodeMissingReferenceKey,
+		Severity:   diag.Warning,
+		Message:    "Deployment demo/app references Secret demo/app-secret but required key token is not present",
+		SubjectIDs: []string{secret.Key(), deployment.Key()},
+		Details: map[string]string{
+			"consumer": deployment.Key(),
+		},
+	}}, nil)
+	byObject := assessmentsBySubjectID(assessments)
+
+	if !hasTag(byObject[deployment.Key()].LocalTags, model.TagUnresolvedReference) {
+		t.Fatalf("expected unresolved-reference tag on deployment, got %#v", byObject[deployment.Key()])
+	}
+	if !hasTag(byObject[deployment.Key()].LocalTags, model.TagUnsatisfiedPrerequisite) {
+		t.Fatalf("expected unsatisfied prerequisite tag on deployment, got %#v", byObject[deployment.Key()])
+	}
+	if hasTag(byObject[secret.Key()].LocalTags, model.TagUnresolvedReference) {
+		t.Fatalf("did not expect unresolved-reference tag on referenced secret, got %#v", byObject[secret.Key()])
+	}
+}
+
 func TestBuildAssessmentsIgnoresSeedForInactiveAssertion(t *testing.T) {
 	t.Parallel()
 

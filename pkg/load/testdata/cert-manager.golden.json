@@ -1,0 +1,1623 @@
+{
+  "rootPath": "$FIXTURE_ROOT/cert-manager/app.yaml",
+  "summary": {
+    "targetCount": 1,
+    "subjectCount": 8,
+    "objectCount": 7,
+    "relationCount": 9,
+    "conditionCount": 2,
+    "supersessionCount": 0,
+    "planConstraintCount": 8,
+    "gateConstraintCount": 2,
+    "declaredObjectCount": 6,
+    "derivedObjectCount": 1,
+    "edgeCount": 9,
+    "phaseCount": 4,
+    "diagnosticCount": 0,
+    "runtimeDependentObjectCount": 2,
+    "uncertainEdgeCount": 0,
+    "objectsByRenderer": {
+      "cert-manager": 1,
+      "yaml": 6
+    },
+    "objectsByCertainty": {
+      "Certain": 5,
+      "RuntimeDependent": 2
+    },
+    "objectsByTag": {
+      "runtime-state": 2
+    },
+    "edgesByKind": {
+      "ApplyBefore": 5,
+      "References": 1,
+      "WaitFor": 3
+    },
+    "edgesByReasonCode": {
+      "cert-manager-issuer": 1,
+      "cert-manager-secret-target": 1,
+      "crd-prerequisite": 2,
+      "namespace-membership": 4,
+      "object-reference": 1
+    },
+    "diagnosticsByCode": {},
+    "diagnosticsBySeverity": {}
+  },
+  "subjects": [
+    {
+      "id": "target:path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"metadata\":{\"required\":\"true\"},\"preferredMaterializer\":\"yaml\",\"sourceExtension\":\"builtin.filesystem\",\"sourceObjectKey\":\"\",\"type\":\"path\"}",
+      "kind": "analysis.target.path",
+      "title": "$FIXTURE_ROOT/cert-manager/app.yaml",
+      "body": {
+        "locator": "$FIXTURE_ROOT/cert-manager/app.yaml",
+        "metadata": {
+          "required": "true"
+        },
+        "preferredMaterializer": "yaml",
+        "sourceExtension": "builtin.filesystem",
+        "sourceObjectKey": "",
+        "type": "path"
+      },
+      "provenance": {
+        "analyzer": "builtin.filesystem"
+      }
+    },
+    {
+      "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io",
+      "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "CustomResourceDefinition certificates.cert-manager.io",
+      "body": {
+        "group": "apiextensions.k8s.io",
+        "kind": "CustomResourceDefinition",
+        "name": "certificates.cert-manager.io",
+        "namespace": "",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/cert-manager",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "apiextensions.k8s.io/v1",
+          "kind": "CustomResourceDefinition",
+          "metadata": {
+            "name": "certificates.cert-manager.io"
+          },
+          "spec": {
+            "group": "cert-manager.io",
+            "names": {
+              "kind": "Certificate",
+              "plural": "certificates",
+              "singular": "certificate"
+            },
+            "scope": "Namespaced",
+            "versions": [
+              {
+                "name": "v1",
+                "schema": {
+                  "openAPIV3Schema": {
+                    "type": "object"
+                  }
+                },
+                "served": true,
+                "storage": true
+              }
+            ]
+          }
+        },
+        "source": {
+          "documentIndex": 2,
+          "path": "$FIXTURE_ROOT/cert-manager/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io",
+      "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "CustomResourceDefinition issuers.cert-manager.io",
+      "body": {
+        "group": "apiextensions.k8s.io",
+        "kind": "CustomResourceDefinition",
+        "name": "issuers.cert-manager.io",
+        "namespace": "",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/cert-manager",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "apiextensions.k8s.io/v1",
+          "kind": "CustomResourceDefinition",
+          "metadata": {
+            "name": "issuers.cert-manager.io"
+          },
+          "spec": {
+            "group": "cert-manager.io",
+            "names": {
+              "kind": "Issuer",
+              "plural": "issuers",
+              "singular": "issuer"
+            },
+            "scope": "Namespaced",
+            "versions": [
+              {
+                "name": "v1",
+                "schema": {
+                  "openAPIV3Schema": {
+                    "type": "object"
+                  }
+                },
+                "served": true,
+                "storage": true
+              }
+            ]
+          }
+        },
+        "source": {
+          "documentIndex": 1,
+          "path": "$FIXTURE_ROOT/cert-manager/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "apps/v1/Deployment/demo/app",
+      "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Deployment demo/app",
+      "body": {
+        "group": "apps",
+        "kind": "Deployment",
+        "name": "app",
+        "namespace": "demo",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/cert-manager",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "metadata": {
+            "name": "app",
+            "namespace": "demo"
+          },
+          "spec": {
+            "selector": {
+              "matchLabels": {
+                "app": "app"
+              }
+            },
+            "template": {
+              "metadata": {
+                "labels": {
+                  "app": "app"
+                }
+              },
+              "spec": {
+                "containers": [
+                  {
+                    "image": "nginx",
+                    "name": "app",
+                    "volumeMounts": [
+                      {
+                        "mountPath": "/tls",
+                        "name": "tls",
+                        "readOnly": true
+                      }
+                    ]
+                  }
+                ],
+                "volumes": [
+                  {
+                    "name": "tls",
+                    "secret": {
+                      "secretName": "app-tls"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "source": {
+          "documentIndex": 5,
+          "path": "$FIXTURE_ROOT/cert-manager/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "cert-manager.io/v1/Certificate/demo/app-tls",
+      "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Certificate demo/app-tls",
+      "body": {
+        "group": "cert-manager.io",
+        "kind": "Certificate",
+        "name": "app-tls",
+        "namespace": "demo",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/cert-manager",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "cert-manager.io/v1",
+          "kind": "Certificate",
+          "metadata": {
+            "name": "app-tls",
+            "namespace": "demo"
+          },
+          "spec": {
+            "dnsNames": [
+              "app.example.com"
+            ],
+            "issuerRef": {
+              "name": "selfsigned"
+            },
+            "secretName": "app-tls"
+          }
+        },
+        "source": {
+          "documentIndex": 4,
+          "path": "$FIXTURE_ROOT/cert-manager/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "cert-manager.io/v1/Issuer/demo/selfsigned",
+      "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Issuer demo/selfsigned",
+      "body": {
+        "group": "cert-manager.io",
+        "kind": "Issuer",
+        "name": "selfsigned",
+        "namespace": "demo",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/cert-manager",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "cert-manager.io/v1",
+          "kind": "Issuer",
+          "metadata": {
+            "name": "selfsigned",
+            "namespace": "demo"
+          },
+          "spec": {
+            "selfSigned": {}
+          }
+        },
+        "source": {
+          "documentIndex": 3,
+          "path": "$FIXTURE_ROOT/cert-manager/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/Namespace/_cluster/demo",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "Namespace demo",
+      "body": {
+        "group": "",
+        "kind": "Namespace",
+        "name": "demo",
+        "namespace": "",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/cert-manager",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "kind": "Namespace",
+          "metadata": {
+            "name": "demo"
+          }
+        },
+        "source": {
+          "documentIndex": 0,
+          "path": "$FIXTURE_ROOT/cert-manager/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "id": "core/v1/Secret/demo/app-tls",
+      "assertionId": "{\"documentIndex\":4,\"presence\":\"Derived\",\"renderer\":\"cert-manager\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"cert-manager.io/v1/Certificate/demo/app-tls\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Derived",
+      "title": "Secret demo/app-tls",
+      "body": {
+        "group": "",
+        "kind": "Secret",
+        "name": "app-tls",
+        "namespace": "demo",
+        "origin": {
+          "metadata": {
+            "controller": "cert-manager"
+          },
+          "phaseHint": 1,
+          "renderer": "cert-manager",
+          "rootPath": "$FIXTURE_ROOT/cert-manager",
+          "runtimeDependent": false,
+          "sourceObjectKey": "cert-manager.io/v1/Certificate/demo/app-tls",
+          "sourceTargetKey": "",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "kind": "Secret",
+          "metadata": {
+            "name": "app-tls",
+            "namespace": "demo"
+          },
+          "type": "kubernetes.io/tls"
+        },
+        "source": {
+          "documentIndex": 4,
+          "path": "$FIXTURE_ROOT/cert-manager/app.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "cert-manager",
+        "parents": [
+          "cert-manager.io/v1/Certificate/demo/app-tls"
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-0001",
+      "from": {
+        "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io",
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "cert-manager.io/v1/Certificate/demo/app-tls",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "WaitFor",
+      "title": "Certificate demo/app-tls should wait for CRD CustomResourceDefinition certificates.cert-manager.io to be applied first",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Certificate demo/app-tls should wait for CRD CustomResourceDefinition certificates.cert-manager.io to be applied first",
+        "planDependency": true,
+        "reasonCode": "crd-prerequisite",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0002",
+      "from": {
+        "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io",
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "cert-manager.io/v1/Issuer/demo/selfsigned",
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "WaitFor",
+      "title": "Issuer demo/selfsigned should wait for CRD CustomResourceDefinition issuers.cert-manager.io to be applied first",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Issuer demo/selfsigned should wait for CRD CustomResourceDefinition issuers.cert-manager.io to be applied first",
+        "planDependency": true,
+        "reasonCode": "crd-prerequisite",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0003",
+      "from": {
+        "id": "cert-manager.io/v1/Certificate/demo/app-tls",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "core/v1/Secret/demo/app-tls",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Derived\",\"renderer\":\"cert-manager\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"cert-manager.io/v1/Certificate/demo/app-tls\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Certificate demo/app-tls should exist before cert-manager can materialize Secret demo/app-tls",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "cert-manager",
+        "explanation": "Certificate demo/app-tls should exist before cert-manager can materialize Secret demo/app-tls",
+        "planDependency": true,
+        "reasonCode": "cert-manager-secret-target",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "cert-manager"
+      }
+    },
+    {
+      "id": "rel-0004",
+      "from": {
+        "id": "cert-manager.io/v1/Issuer/demo/selfsigned",
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "cert-manager.io/v1/Certificate/demo/app-tls",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "WaitFor",
+      "title": "Certificate demo/app-tls waits on cert-manager issuer Issuer demo/selfsigned",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "cert-manager",
+        "explanation": "Certificate demo/app-tls waits on cert-manager issuer Issuer demo/selfsigned",
+        "planDependency": true,
+        "reasonCode": "cert-manager-issuer",
+        "sourceFieldPath": "spec.issuerRef"
+      },
+      "provenance": {
+        "analyzer": "cert-manager"
+      }
+    },
+    {
+      "id": "rel-0005",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0006",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "cert-manager.io/v1/Certificate/demo/app-tls",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource Certificate demo/app-tls",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource Certificate demo/app-tls",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0007",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "cert-manager.io/v1/Issuer/demo/selfsigned",
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource Issuer demo/selfsigned",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource Issuer demo/selfsigned",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0008",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/demo",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "core/v1/Secret/demo/app-tls",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Derived\",\"renderer\":\"cert-manager\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"cert-manager.io/v1/Certificate/demo/app-tls\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-tls",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-tls",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0009",
+      "from": {
+        "id": "core/v1/Secret/demo/app-tls",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Derived\",\"renderer\":\"cert-manager\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"cert-manager.io/v1/Certificate/demo/app-tls\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "apps/v1/Deployment/demo/app",
+        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "References",
+      "title": "Deployment demo/app references Secret demo/app-tls via spec.volumes.secret.secretName",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "refs",
+        "explanation": "Deployment demo/app references Secret demo/app-tls via spec.volumes.secret.secretName",
+        "planDependency": true,
+        "reasonCode": "object-reference",
+        "sourceFieldPath": "spec.volumes.secret.secretName"
+      },
+      "provenance": {
+        "analyzer": "refs"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "cond-0001",
+      "subject": {
+        "id": "cert-manager.io/v1/Certificate/demo/app-tls",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "name": "Ready",
+      "title": "Certificate demo/app-tls exposes a Ready condition",
+      "body": {
+        "reasonCode": "cert-manager-ready-condition"
+      },
+      "provenance": {
+        "analyzer": "builtin.cert-manager"
+      },
+      "active": true
+    },
+    {
+      "id": "cond-0002",
+      "subject": {
+        "id": "cert-manager.io/v1/Issuer/demo/selfsigned",
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "name": "Ready",
+      "title": "Issuer demo/selfsigned exposes a Ready condition",
+      "body": {
+        "reasonCode": "cert-manager-ready-condition"
+      },
+      "provenance": {
+        "analyzer": "builtin.cert-manager"
+      },
+      "active": true
+    }
+  ],
+  "planConstraints": [
+    {
+      "kind": "Exclude",
+      "subjects": [
+        {
+          "id": "core/v1/Secret/demo/app-tls",
+          "assertionId": "{\"documentIndex\":4,\"presence\":\"Derived\",\"renderer\":\"cert-manager\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"cert-manager.io/v1/Certificate/demo/app-tls\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Secret demo/app-tls is modeled for semantics but should not appear in the apply plan",
+      "provenance": {
+        "analyzer": "cert-manager",
+        "parents": [
+          "core/v1/Secret/demo/app-tls|{\"documentIndex\":4,\"presence\":\"Derived\",\"renderer\":\"cert-manager\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"cert-manager.io/v1/Certificate/demo/app-tls\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}",
+          "cert-manager.io/v1/Certificate/demo/app-tls"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io",
+          "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "CustomResourceDefinition certificates.cert-manager.io should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io|{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io",
+          "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "CustomResourceDefinition issuers.cert-manager.io should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io|{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "apps/v1/Deployment/demo/app",
+          "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Deployment demo/app should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "apps/v1/Deployment/demo/app|{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "cert-manager.io/v1/Certificate/demo/app-tls",
+          "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Certificate demo/app-tls should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "cert-manager.io/v1/Certificate/demo/app-tls|{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "cert-manager.io/v1/Issuer/demo/selfsigned",
+          "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Issuer demo/selfsigned should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "cert-manager.io/v1/Issuer/demo/selfsigned|{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/Namespace/_cluster/demo",
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Namespace demo should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "core/v1/Namespace/_cluster/demo|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
+          "id": "core/v1/Secret/demo/app-tls",
+          "assertionId": "{\"documentIndex\":4,\"presence\":\"Derived\",\"renderer\":\"cert-manager\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"cert-manager.io/v1/Certificate/demo/app-tls\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "Secret demo/app-tls should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "cert-manager",
+        "parents": [
+          "core/v1/Secret/demo/app-tls|{\"documentIndex\":4,\"presence\":\"Derived\",\"renderer\":\"cert-manager\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"cert-manager.io/v1/Certificate/demo/app-tls\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}",
+          "cert-manager.io/v1/Certificate/demo/app-tls"
+        ]
+      }
+    }
+  ],
+  "gateConstraints": [
+    {
+      "id": "gate-0001",
+      "subject": {
+        "id": "cert-manager.io/v1/Certificate/demo/app-tls",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "requires": [
+        {
+          "subject": {
+            "id": "cert-manager.io/v1/Issuer/demo/selfsigned",
+            "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+          },
+          "name": "Ready"
+        }
+      ],
+      "title": "Certificate demo/app-tls requires issuer Issuer demo/selfsigned to become Ready",
+      "body": {
+        "reasonCode": "cert-manager-issuer-ready",
+        "sourceFieldPath": "spec.issuerRef"
+      },
+      "provenance": {
+        "analyzer": "builtin.cert-manager"
+      },
+      "active": true
+    },
+    {
+      "id": "gate-0002",
+      "subject": {
+        "id": "core/v1/Secret/demo/app-tls",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Derived\",\"renderer\":\"cert-manager\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"cert-manager.io/v1/Certificate/demo/app-tls\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"\",\"templatePath\":\"\"}"
+      },
+      "requires": [
+        {
+          "subject": {
+            "id": "cert-manager.io/v1/Certificate/demo/app-tls",
+            "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/cert-manager\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/cert-manager/app.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml\",\"templatePath\":\"\"}"
+          },
+          "name": "Ready"
+        }
+      ],
+      "title": "Secret demo/app-tls requires certificate Certificate demo/app-tls to become Ready",
+      "body": {
+        "reasonCode": "cert-manager-certificate-ready"
+      },
+      "provenance": {
+        "analyzer": "builtin.cert-manager"
+      },
+      "active": true
+    }
+  ],
+  "targets": [
+    {
+      "key": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml",
+      "type": "path",
+      "locator": "$FIXTURE_ROOT/cert-manager/app.yaml",
+      "preferredMaterializer": "yaml",
+      "sourceExtension": "builtin.filesystem",
+      "metadata": {
+        "required": "true"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "key": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io",
+      "presence": "Declared",
+      "apiVersion": "apiextensions.k8s.io/v1",
+      "namespaced": false,
+      "id": {
+        "group": "apiextensions.k8s.io",
+        "version": "v1",
+        "kind": "CustomResourceDefinition",
+        "name": "certificates.cert-manager.io"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/cert-manager/app.yaml",
+        "documentIndex": 2
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/cert-manager",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 1,
+      "raw": {
+        "apiVersion": "apiextensions.k8s.io/v1",
+        "kind": "CustomResourceDefinition",
+        "metadata": {
+          "name": "certificates.cert-manager.io"
+        },
+        "spec": {
+          "group": "cert-manager.io",
+          "names": {
+            "kind": "Certificate",
+            "plural": "certificates",
+            "singular": "certificate"
+          },
+          "scope": "Namespaced",
+          "versions": [
+            {
+              "name": "v1",
+              "schema": {
+                "openAPIV3Schema": {
+                  "type": "object"
+                }
+              },
+              "served": true,
+              "storage": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io",
+      "presence": "Declared",
+      "apiVersion": "apiextensions.k8s.io/v1",
+      "namespaced": false,
+      "id": {
+        "group": "apiextensions.k8s.io",
+        "version": "v1",
+        "kind": "CustomResourceDefinition",
+        "name": "issuers.cert-manager.io"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/cert-manager/app.yaml",
+        "documentIndex": 1
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/cert-manager",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 1,
+      "raw": {
+        "apiVersion": "apiextensions.k8s.io/v1",
+        "kind": "CustomResourceDefinition",
+        "metadata": {
+          "name": "issuers.cert-manager.io"
+        },
+        "spec": {
+          "group": "cert-manager.io",
+          "names": {
+            "kind": "Issuer",
+            "plural": "issuers",
+            "singular": "issuer"
+          },
+          "scope": "Namespaced",
+          "versions": [
+            {
+              "name": "v1",
+              "schema": {
+                "openAPIV3Schema": {
+                  "type": "object"
+                }
+              },
+              "served": true,
+              "storage": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "apps/v1/Deployment/demo/app",
+      "presence": "Declared",
+      "apiVersion": "apps/v1",
+      "namespaced": true,
+      "id": {
+        "group": "apps",
+        "version": "v1",
+        "kind": "Deployment",
+        "namespace": "demo",
+        "name": "app"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/cert-manager/app.yaml",
+        "documentIndex": 5
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/cert-manager",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+      },
+      "certainty": "RuntimeDependent",
+      "phase": 4,
+      "raw": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "metadata": {
+          "name": "app",
+          "namespace": "demo"
+        },
+        "spec": {
+          "selector": {
+            "matchLabels": {
+              "app": "app"
+            }
+          },
+          "template": {
+            "metadata": {
+              "labels": {
+                "app": "app"
+              }
+            },
+            "spec": {
+              "containers": [
+                {
+                  "image": "nginx",
+                  "name": "app",
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/tls",
+                      "name": "tls",
+                      "readOnly": true
+                    }
+                  ]
+                }
+              ],
+              "volumes": [
+                {
+                  "name": "tls",
+                  "secret": {
+                    "secretName": "app-tls"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "cert-manager.io/v1/Certificate/demo/app-tls",
+      "presence": "Declared",
+      "apiVersion": "cert-manager.io/v1",
+      "namespaced": true,
+      "id": {
+        "group": "cert-manager.io",
+        "version": "v1",
+        "kind": "Certificate",
+        "namespace": "demo",
+        "name": "app-tls"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/cert-manager/app.yaml",
+        "documentIndex": 4
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/cert-manager",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 3,
+      "raw": {
+        "apiVersion": "cert-manager.io/v1",
+        "kind": "Certificate",
+        "metadata": {
+          "name": "app-tls",
+          "namespace": "demo"
+        },
+        "spec": {
+          "dnsNames": [
+            "app.example.com"
+          ],
+          "issuerRef": {
+            "name": "selfsigned"
+          },
+          "secretName": "app-tls"
+        }
+      }
+    },
+    {
+      "key": "cert-manager.io/v1/Issuer/demo/selfsigned",
+      "presence": "Declared",
+      "apiVersion": "cert-manager.io/v1",
+      "namespaced": true,
+      "id": {
+        "group": "cert-manager.io",
+        "version": "v1",
+        "kind": "Issuer",
+        "namespace": "demo",
+        "name": "selfsigned"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/cert-manager/app.yaml",
+        "documentIndex": 3
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/cert-manager",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 2,
+      "raw": {
+        "apiVersion": "cert-manager.io/v1",
+        "kind": "Issuer",
+        "metadata": {
+          "name": "selfsigned",
+          "namespace": "demo"
+        },
+        "spec": {
+          "selfSigned": {}
+        }
+      }
+    },
+    {
+      "key": "core/v1/Namespace/_cluster/demo",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": false,
+      "id": {
+        "version": "v1",
+        "kind": "Namespace",
+        "name": "demo"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/cert-manager/app.yaml",
+        "documentIndex": 0
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/cert-manager",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 1,
+      "raw": {
+        "apiVersion": "v1",
+        "kind": "Namespace",
+        "metadata": {
+          "name": "demo"
+        }
+      }
+    },
+    {
+      "key": "core/v1/Secret/demo/app-tls",
+      "presence": "Derived",
+      "apiVersion": "v1",
+      "namespaced": true,
+      "id": {
+        "version": "v1",
+        "kind": "Secret",
+        "namespace": "demo",
+        "name": "app-tls"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/cert-manager/app.yaml",
+        "documentIndex": 4
+      },
+      "origin": {
+        "renderer": "cert-manager",
+        "rootPath": "$FIXTURE_ROOT/cert-manager",
+        "phaseHint": 1,
+        "sourceObjectKey": "cert-manager.io/v1/Certificate/demo/app-tls",
+        "metadata": {
+          "controller": "cert-manager"
+        }
+      },
+      "certainty": "RuntimeDependent",
+      "phase": 0,
+      "raw": {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": {
+          "name": "app-tls",
+          "namespace": "demo"
+        },
+        "type": "kubernetes.io/tls"
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "subjectId": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "apps/v1/Deployment/demo/app",
+      "subjectKind": "k8s.object",
+      "effectiveTags": [
+        "runtime-state"
+      ],
+      "certainty": "RuntimeDependent",
+      "flags": {
+        "runtimeDependent": true,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      },
+      "propagations": [
+        {
+          "tag": "runtime-state",
+          "fromSubjectId": "core/v1/Secret/demo/app-tls",
+          "relationKind": "References",
+          "relationCode": "object-reference",
+          "sourceFieldPath": "spec.volumes.secret.secretName",
+          "summary": "runtime-state propagated from core/v1/Secret/demo/app-tls via References (spec.volumes.secret.secretName)"
+        }
+      ]
+    },
+    {
+      "subjectId": "cert-manager.io/v1/Certificate/demo/app-tls",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "cert-manager.io/v1/Issuer/demo/selfsigned",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "core/v1/Namespace/_cluster/demo",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
+      "subjectId": "core/v1/Secret/demo/app-tls",
+      "subjectKind": "k8s.object",
+      "localTags": [
+        "runtime-state"
+      ],
+      "effectiveTags": [
+        "runtime-state"
+      ],
+      "certainty": "RuntimeDependent",
+      "flags": {
+        "runtimeDependent": true,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      },
+      "evidence": [
+        {
+          "kind": "Extension",
+          "tag": "runtime-state",
+          "summary": "cert-manager may create Secret demo/app-tls at runtime from Certificate demo/app-tls",
+          "fromSubjectId": "cert-manager.io/v1/Certificate/demo/app-tls",
+          "details": {
+            "extension": "cert-manager"
+          }
+        }
+      ]
+    },
+    {
+      "subjectId": "target:path|$FIXTURE_ROOT/cert-manager/app.yaml|yaml",
+      "subjectKind": "analysis.target.path",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-0001",
+      "from": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io",
+      "to": "cert-manager.io/v1/Certificate/demo/app-tls",
+      "kind": "WaitFor",
+      "reasonCode": "crd-prerequisite",
+      "explanation": "Certificate demo/app-tls should wait for CRD CustomResourceDefinition certificates.cert-manager.io to be applied first",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0002",
+      "from": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io",
+      "to": "cert-manager.io/v1/Issuer/demo/selfsigned",
+      "kind": "WaitFor",
+      "reasonCode": "crd-prerequisite",
+      "explanation": "Issuer demo/selfsigned should wait for CRD CustomResourceDefinition issuers.cert-manager.io to be applied first",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0003",
+      "from": "cert-manager.io/v1/Certificate/demo/app-tls",
+      "to": "core/v1/Secret/demo/app-tls",
+      "kind": "ApplyBefore",
+      "reasonCode": "cert-manager-secret-target",
+      "explanation": "Certificate demo/app-tls should exist before cert-manager can materialize Secret demo/app-tls",
+      "certainty": "Certain",
+      "contributor": "cert-manager"
+    },
+    {
+      "id": "edge-0004",
+      "from": "cert-manager.io/v1/Issuer/demo/selfsigned",
+      "to": "cert-manager.io/v1/Certificate/demo/app-tls",
+      "kind": "WaitFor",
+      "reasonCode": "cert-manager-issuer",
+      "explanation": "Certificate demo/app-tls waits on cert-manager issuer Issuer demo/selfsigned",
+      "sourceFieldPath": "spec.issuerRef",
+      "certainty": "Certain",
+      "contributor": "cert-manager"
+    },
+    {
+      "id": "edge-0005",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource Deployment demo/app",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0006",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "cert-manager.io/v1/Certificate/demo/app-tls",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource Certificate demo/app-tls",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0007",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "cert-manager.io/v1/Issuer/demo/selfsigned",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource Issuer demo/selfsigned",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0008",
+      "from": "core/v1/Namespace/_cluster/demo",
+      "to": "core/v1/Secret/demo/app-tls",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"demo\" should exist before namespaced resource Secret demo/app-tls",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0009",
+      "from": "core/v1/Secret/demo/app-tls",
+      "to": "apps/v1/Deployment/demo/app",
+      "kind": "References",
+      "reasonCode": "object-reference",
+      "explanation": "Deployment demo/app references Secret demo/app-tls via spec.volumes.secret.secretName",
+      "sourceFieldPath": "spec.volumes.secret.secretName",
+      "certainty": "Certain",
+      "contributor": "refs"
+    }
+  ],
+  "phases": [
+    {
+      "index": 1,
+      "subjectIds": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io",
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io",
+        "core/v1/Namespace/_cluster/demo"
+      ]
+    },
+    {
+      "index": 2,
+      "subjectIds": [
+        "cert-manager.io/v1/Issuer/demo/selfsigned"
+      ]
+    },
+    {
+      "index": 3,
+      "subjectIds": [
+        "cert-manager.io/v1/Certificate/demo/app-tls"
+      ]
+    },
+    {
+      "index": 4,
+      "subjectIds": [
+        "apps/v1/Deployment/demo/app"
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "indexes": {
+    "phaseBySubject": {
+      "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io": 1,
+      "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io": 1,
+      "apps/v1/Deployment/demo/app": 4,
+      "cert-manager.io/v1/Certificate/demo/app-tls": 3,
+      "cert-manager.io/v1/Issuer/demo/selfsigned": 2,
+      "core/v1/Namespace/_cluster/demo": 1
+    },
+    "targetsBySourceObject": {},
+    "incomingRelationsBySubject": {
+      "apps/v1/Deployment/demo/app": [
+        "rel-0005",
+        "rel-0009"
+      ],
+      "cert-manager.io/v1/Certificate/demo/app-tls": [
+        "rel-0001",
+        "rel-0004",
+        "rel-0006"
+      ],
+      "cert-manager.io/v1/Issuer/demo/selfsigned": [
+        "rel-0002",
+        "rel-0007"
+      ],
+      "core/v1/Secret/demo/app-tls": [
+        "rel-0003",
+        "rel-0008"
+      ]
+    },
+    "outgoingRelationsBySubject": {
+      "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io": [
+        "rel-0001"
+      ],
+      "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io": [
+        "rel-0002"
+      ],
+      "cert-manager.io/v1/Certificate/demo/app-tls": [
+        "rel-0003"
+      ],
+      "cert-manager.io/v1/Issuer/demo/selfsigned": [
+        "rel-0004"
+      ],
+      "core/v1/Namespace/_cluster/demo": [
+        "rel-0005",
+        "rel-0006",
+        "rel-0007",
+        "rel-0008"
+      ],
+      "core/v1/Secret/demo/app-tls": [
+        "rel-0009"
+      ]
+    },
+    "conditionsBySubject": {
+      "cert-manager.io/v1/Certificate/demo/app-tls": [
+        "cond-0001"
+      ],
+      "cert-manager.io/v1/Issuer/demo/selfsigned": [
+        "cond-0002"
+      ]
+    },
+    "blockingGatesBySubject": {
+      "cert-manager.io/v1/Certificate/demo/app-tls": [
+        "gate-0001"
+      ],
+      "core/v1/Secret/demo/app-tls": [
+        "gate-0002"
+      ]
+    },
+    "requiredBySubject": {
+      "cert-manager.io/v1/Certificate/demo/app-tls": [
+        "gate-0002"
+      ],
+      "cert-manager.io/v1/Issuer/demo/selfsigned": [
+        "gate-0001"
+      ]
+    },
+    "diagnosticsBySubject": {},
+    "objectsByTag": {
+      "runtime-state": [
+        "apps/v1/Deployment/demo/app",
+        "core/v1/Secret/demo/app-tls"
+      ]
+    },
+    "objectsByNamespace": {
+      "_cluster": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io",
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io",
+        "core/v1/Namespace/_cluster/demo"
+      ],
+      "demo": [
+        "apps/v1/Deployment/demo/app",
+        "cert-manager.io/v1/Certificate/demo/app-tls",
+        "cert-manager.io/v1/Issuer/demo/selfsigned",
+        "core/v1/Secret/demo/app-tls"
+      ]
+    },
+    "objectsByKind": {
+      "Certificate": [
+        "cert-manager.io/v1/Certificate/demo/app-tls"
+      ],
+      "CustomResourceDefinition": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io",
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io"
+      ],
+      "Deployment": [
+        "apps/v1/Deployment/demo/app"
+      ],
+      "Issuer": [
+        "cert-manager.io/v1/Issuer/demo/selfsigned"
+      ],
+      "Namespace": [
+        "core/v1/Namespace/_cluster/demo"
+      ],
+      "Secret": [
+        "core/v1/Secret/demo/app-tls"
+      ]
+    },
+    "objectsBySourcePath": {
+      "$FIXTURE_ROOT/cert-manager/app.yaml": [
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/certificates.cert-manager.io",
+        "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/issuers.cert-manager.io",
+        "apps/v1/Deployment/demo/app",
+        "cert-manager.io/v1/Certificate/demo/app-tls",
+        "cert-manager.io/v1/Issuer/demo/selfsigned",
+        "core/v1/Namespace/_cluster/demo",
+        "core/v1/Secret/demo/app-tls"
+      ]
+    }
+  }
+}

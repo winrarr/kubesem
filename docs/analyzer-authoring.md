@@ -35,6 +35,11 @@ Use:
 - build stages for world facts
 - observe stages for diagnostics, hint uses, and assessment seeds
 
+Scheduler note:
+
+- new subjects / relations / supersessions from `build.resolved` restart `build.raw`
+- new conditions / plan constraints / gate constraints from `build.resolved` stay inside the resolved-world fixpoint
+
 ## Modeling Checklist
 
 Before implementation, define:

@@ -3,6 +3,7 @@ package builtin
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"kubelens/pkg/diag"
 	"kubelens/pkg/ext"
@@ -113,8 +114,9 @@ func (CoreKubernetesSemantics) Run(_ context.Context, snapshot kernel.Snapshot, 
 		}
 
 		for _, ref := range refs.Extract(obj) {
-			target, ok := index[ref.Target.Key()]
-			if ok {
+			targets := resolveReferenceTargets(ref, index, objects)
+			if len(targets) == 1 {
+				target := targets[0]
 				fragment.Relations = append(fragment.Relations, ext.MustRelation(graph.Edge{
 					From:            target.Key(),
 					FromAssertionID: target.AssertionID,
@@ -127,11 +129,60 @@ func (CoreKubernetesSemantics) Run(_ context.Context, snapshot kernel.Snapshot, 
 					Certainty:       model.Certain,
 					Contributor:     "refs",
 				}))
+				if missingKeys := missingReferenceKeys(target, ref); len(missingKeys) > 0 && !ref.Optional {
+					fragment.Diagnostics = append(fragment.Diagnostics, diag.Diagnostic{
+						Code:       diag.CodeMissingReferenceKey,
+						Severity:   diag.Warning,
+						Message:    fmt.Sprintf("%s references %s via %s, but required key %s is not present", obj.ID.ShortRef(), target.ID.ShortRef(), ref.FieldPath, joinQuoted(missingKeys)),
+						SubjectIDs: []string{obj.Key(), target.Key()},
+						Details: map[string]string{
+							"consumer":    obj.Key(),
+							"fieldPath":   ref.FieldPath,
+							"target":      target.Key(),
+							"missingKeys": strings.Join(missingKeys, ","),
+						},
+					})
+				}
+				continue
+			}
+			if len(targets) > 1 {
+				diagnosticSubjects := []string{obj.Key()}
+				for _, target := range targets {
+					fragment.Relations = append(fragment.Relations, ext.MustRelation(graph.Edge{
+						From:            target.Key(),
+						FromAssertionID: target.AssertionID,
+						To:              obj.Key(),
+						ToAssertionID:   obj.AssertionID,
+						Kind:            graph.UncertainDependency,
+						ReasonCode:      "ambiguous-reference",
+						Explanation:     fmt.Sprintf("%s may reference %s via %s", obj.ID.ShortRef(), target.ID.ShortRef(), ref.FieldPath),
+						SourceFieldPath: ref.FieldPath,
+						Certainty:       model.Unknown,
+						Contributor:     "refs",
+					}))
+					diagnosticSubjects = append(diagnosticSubjects, target.Key())
+				}
+				fragment.Diagnostics = append(fragment.Diagnostics, diag.Diagnostic{
+					Code:       diag.CodeAmbiguousReference,
+					Severity:   diag.Warning,
+					Message:    fmt.Sprintf("%s references multiple matching candidates for %s via %s", obj.ID.ShortRef(), ref.Target.Kind, ref.FieldPath),
+					SubjectIDs: diagnosticSubjects,
+					Details: map[string]string{
+						"consumer":     obj.Key(),
+						"fieldPath":    ref.FieldPath,
+						"target":       ref.TargetSelectorString(),
+						"matchCount":   fmt.Sprintf("%d", len(targets)),
+						"partialMatch": "true",
+					},
+				})
+				continue
+			}
+			if ref.Optional {
 				continue
 			}
 
 			ambiguousTargets := generatedByBase[generatedKey(ref.Target.Kind, ref.Target.Namespace, ref.Target.Name)]
-			if len(ambiguousTargets) > 0 && (ref.Kind == refs.KindSecret || ref.Kind == refs.KindConfigMap) {
+			if ref.ExactTarget() && len(ambiguousTargets) > 0 && (ref.Kind == refs.KindSecret || ref.Kind == refs.KindConfigMap) {
 				diagObjects := []string{obj.Key()}
 				for _, targetObj := range ambiguousTargets {
 					fragment.Relations = append(fragment.Relations, ext.MustRelation(graph.Edge{
@@ -167,11 +218,11 @@ func (CoreKubernetesSemantics) Run(_ context.Context, snapshot kernel.Snapshot, 
 			fragment.Diagnostics = append(fragment.Diagnostics, diag.Diagnostic{
 				Code:       diag.CodeUnresolvedReference,
 				Severity:   diag.Warning,
-				Message:    fmt.Sprintf("%s references missing %s %q", obj.ID.ShortRef(), ref.Target.Kind, ref.Target.Name),
+				Message:    fmt.Sprintf("%s references missing %s via %s", obj.ID.ShortRef(), referenceTargetLabel(ref), ref.FieldPath),
 				SubjectIDs: []string{obj.Key()},
 				Details: map[string]string{
 					"fieldPath": ref.FieldPath,
-					"target":    ref.Target.Key(),
+					"target":    ref.TargetSelectorString(),
 				},
 			})
 		}
@@ -180,6 +231,31 @@ func (CoreKubernetesSemantics) Run(_ context.Context, snapshot kernel.Snapshot, 
 	kernel.StableSortRelations(fragment.Relations)
 	diag.StableSort(fragment.Diagnostics)
 	return fragment, nil
+}
+
+func resolveReferenceTargets(ref refs.Reference, index map[string]model.Object, objects []model.Object) []model.Object {
+	if ref.ExactTarget() {
+		if target, ok := index[ref.Target.Key()]; ok {
+			return []model.Object{target}
+		}
+		return nil
+	}
+
+	matches := make([]model.Object, 0)
+	for _, obj := range objects {
+		if ref.Matches(obj.ID) {
+			matches = append(matches, obj)
+		}
+	}
+	model.StableSort(matches)
+	return matches
+}
+
+func referenceTargetLabel(ref refs.Reference) string {
+	if ref.MatchAnyVersion || ref.MatchAnyNamespace {
+		return ref.TargetSelectorString()
+	}
+	return ref.Target.ShortRef()
 }
 
 func generatedKey(kind, namespace, baseName string) string {
@@ -222,6 +298,7 @@ func builtinAPIGroup(group string) bool {
 		"node.k8s.io",
 		"policy",
 		"rbac.authorization.k8s.io",
+		"resource.k8s.io",
 		"scheduling.k8s.io",
 		"storage.k8s.io":
 		return true
@@ -239,4 +316,56 @@ func crdTypeKey(obj model.Object) string {
 		return ""
 	}
 	return group + "/" + kind
+}
+
+func missingReferenceKeys(target model.Object, ref refs.Reference) []string {
+	if len(ref.Keys) == 0 {
+		return nil
+	}
+	if target.EffectivePresence() != model.PresenceDeclared {
+		return nil
+	}
+
+	available := map[string]struct{}{}
+	switch target.ID.Kind {
+	case "Secret":
+		addMapKeys(available, nestedStringMap(target.Raw, "data"))
+		addMapKeys(available, nestedStringMap(target.Raw, "stringData"))
+	case "ConfigMap":
+		addMapKeys(available, nestedStringMap(target.Raw, "data"))
+		addMapKeys(available, nestedStringMap(target.Raw, "binaryData"))
+	default:
+		return nil
+	}
+
+	missing := make([]string, 0)
+	for _, key := range ref.Keys {
+		if _, ok := available[key]; ok {
+			continue
+		}
+		missing = append(missing, key)
+	}
+	return missing
+}
+
+func nestedStringMap(raw map[string]any, key string) map[string]any {
+	values, _ := raw[key].(map[string]any)
+	return values
+}
+
+func addMapKeys(dst map[string]struct{}, values map[string]any) {
+	for key := range values {
+		dst[key] = struct{}{}
+	}
+}
+
+func joinQuoted(items []string) string {
+	if len(items) == 1 {
+		return fmt.Sprintf("%q", items[0])
+	}
+	quoted := make([]string, 0, len(items))
+	for _, item := range items {
+		quoted = append(quoted, fmt.Sprintf("%q", item))
+	}
+	return strings.Join(quoted, ", ")
 }
