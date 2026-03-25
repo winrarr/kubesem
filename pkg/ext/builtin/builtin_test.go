@@ -359,6 +359,43 @@ func TestFluxKustomizationExtensionAddsConfigAndHealthCheckRelations(t *testing.
 	}
 }
 
+func TestFluxKustomizationExtensionSkipsDiagnosticsForOptionalMissingPostBuildSource(t *testing.T) {
+	t.Parallel()
+
+	root := fixturePath(t, "flux")
+	kustomization := fluxObject("apps", "./apps", nil)
+	source := fluxSourceObject("platform")
+	kustomization.Raw["spec"].(map[string]any)["postBuild"] = map[string]any{
+		"substituteFrom": []any{
+			map[string]any{
+				"kind":     "ConfigMap",
+				"name":     "optional-vars",
+				"optional": true,
+			},
+		},
+	}
+
+	fragment, err := FluxKustomizationExtension{}.Run(context.Background(), kernel.Snapshot{
+		Hints: []kernel.Hint{{
+			Kind: "flux.source-binding",
+			Payload: map[string]any{
+				"sourceKey":    source.Key(),
+				"artifactRoot": root,
+			},
+		}},
+		Subjects: []kernel.Subject{
+			ext.MustObjectSubject(kustomization),
+			ext.MustObjectSubject(source),
+		},
+	}, ext.AnalyzeOptions{})
+	if err != nil {
+		t.Fatalf("Run() error = %v", err)
+	}
+	if len(fragment.Diagnostics) != 0 {
+		t.Fatalf("expected no diagnostics for optional substituteFrom source, got %#v", fragment.Diagnostics)
+	}
+}
+
 func TestKubernetesObjectResolutionSupersedesDerivedAssertion(t *testing.T) {
 	t.Parallel()
 

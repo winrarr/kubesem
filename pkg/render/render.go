@@ -18,6 +18,7 @@ import (
 	"helm.sh/helm/v3/pkg/engine"
 	k8syaml "k8s.io/apimachinery/pkg/util/yaml"
 	"sigs.k8s.io/kustomize/api/krusty"
+	kusttypes "sigs.k8s.io/kustomize/api/types"
 	"sigs.k8s.io/kustomize/kyaml/filesys"
 	"sigs.k8s.io/yaml"
 
@@ -42,6 +43,13 @@ type Request struct {
 type Result struct {
 	Objects     []model.Object    `json:"objects" yaml:"objects"`
 	Diagnostics []diag.Diagnostic `json:"diagnostics,omitempty" yaml:"diagnostics,omitempty"`
+}
+
+type ManifestBuild struct {
+	Data       []byte
+	SourcePath string
+	RootPath   string
+	generators kustomizationMetadata
 }
 
 var lookupPattern = regexp.MustCompile(`\blookup\b`)
@@ -89,17 +97,16 @@ func RenderPath(ctx context.Context, req Request) (Result, error) {
 }
 
 func RenderYAMLFile(path string) (Result, error) {
-	absPath, err := filepath.Abs(path)
+	build, err := ReadYAMLBuild(path)
 	if err != nil {
 		return Result{}, err
 	}
 
-	data, err := os.ReadFile(absPath)
-	if err != nil {
-		return Result{}, err
-	}
-
-	objects, err := parseObjects(data, absPath, originForYAML(absPath))
+	objects, err := build.ParseObjects(model.Origin{
+		Renderer:  string(KindYAML),
+		RootPath:  build.RootPath,
+		PhaseHint: 1,
+	})
 	if err != nil {
 		return Result{}, err
 	}
@@ -109,52 +116,78 @@ func RenderYAMLFile(path string) (Result, error) {
 }
 
 func RenderKustomize(_ context.Context, path string) (Result, error) {
-	absPath, err := filepath.Abs(path)
+	build, err := BuildKustomize(path)
 	if err != nil {
 		return Result{}, err
 	}
 
-	kustomizationPath, ok := findKustomizationFile(absPath)
-	if !ok {
-		return Result{}, fmt.Errorf("no kustomization file found in %q", absPath)
-	}
-
-	generators, err := readGeneratorMetadata(kustomizationPath)
-	if err != nil {
-		return Result{}, err
-	}
-
-	fs := filesys.MakeFsOnDisk()
-	k := krusty.MakeKustomizer(krusty.MakeDefaultOptions())
-	resMap, err := k.Run(fs, absPath)
-	if err != nil {
-		return Result{}, err
-	}
-
-	data, err := resMap.AsYaml()
-	if err != nil {
-		return Result{}, err
-	}
-
-	objects, err := parseObjects(data, kustomizationPath, func(docIndex int, raw map[string]any) model.Object {
-		return baseObject(raw, model.SourceRef{
-			Path:          kustomizationPath,
-			DocumentIndex: docIndex,
-		}, model.Origin{
-			Renderer:  string(KindKustomize),
-			RootPath:  absPath,
-			PhaseHint: 1,
-		})
+	objects, err := build.ParseObjects(model.Origin{
+		Renderer:  string(KindKustomize),
+		RootPath:  build.RootPath,
+		PhaseHint: 1,
 	})
 	if err != nil {
 		return Result{}, err
 	}
-	for idx := range objects {
-		attachGeneratorInfo(&objects[idx], generators)
-	}
 
 	model.StableSort(objects)
 	return Result{Objects: objects}, nil
+}
+
+func ReadYAMLBuild(path string) (ManifestBuild, error) {
+	absPath, err := filepath.Abs(path)
+	if err != nil {
+		return ManifestBuild{}, err
+	}
+
+	data, err := os.ReadFile(absPath)
+	if err != nil {
+		return ManifestBuild{}, err
+	}
+
+	return ManifestBuild{
+		Data:       data,
+		SourcePath: absPath,
+		RootPath:   filepath.Dir(absPath),
+	}, nil
+}
+
+func BuildKustomize(path string) (ManifestBuild, error) {
+	absPath, err := filepath.Abs(path)
+	if err != nil {
+		return ManifestBuild{}, err
+	}
+
+	kustomizationPath, ok := findKustomizationFile(absPath)
+	if !ok {
+		return ManifestBuild{}, fmt.Errorf("no kustomization file found in %q", absPath)
+	}
+
+	generators, err := readGeneratorMetadata(kustomizationPath)
+	if err != nil {
+		return ManifestBuild{}, err
+	}
+
+	fs := filesys.MakeFsOnDisk()
+	opts := krusty.MakeDefaultOptions()
+	opts.LoadRestrictions = kusttypes.LoadRestrictionsNone
+	k := krusty.MakeKustomizer(opts)
+	resMap, err := k.Run(fs, absPath)
+	if err != nil {
+		return ManifestBuild{}, err
+	}
+
+	data, err := resMap.AsYaml()
+	if err != nil {
+		return ManifestBuild{}, err
+	}
+
+	return ManifestBuild{
+		Data:       data,
+		SourcePath: kustomizationPath,
+		RootPath:   absPath,
+		generators: generators,
+	}, nil
 }
 
 func RenderHelmChart(_ context.Context, path string, valuesFiles []string) (Result, error) {
@@ -254,6 +287,22 @@ func RenderHelmChart(_ context.Context, path string, valuesFiles []string) (Resu
 	return result, nil
 }
 
+func (build ManifestBuild) ParseObjects(origin model.Origin) ([]model.Object, error) {
+	objects, err := parseObjects(build.Data, build.SourcePath, func(docIndex int, raw map[string]any) model.Object {
+		return baseObject(raw, model.SourceRef{
+			Path:          build.SourcePath,
+			DocumentIndex: docIndex,
+		}, origin)
+	})
+	if err != nil {
+		return nil, err
+	}
+	for idx := range objects {
+		attachGeneratorInfo(&objects[idx], build.generators)
+	}
+	return objects, nil
+}
+
 func parseObjects(data []byte, sourcePath string, makeObject func(docIndex int, raw map[string]any) model.Object) ([]model.Object, error) {
 	decoder := k8syaml.NewYAMLOrJSONDecoder(bytes.NewReader(data), 4096)
 	objects := make([]model.Object, 0)
@@ -297,19 +346,6 @@ func populateObjectID(obj *model.Object) error {
 	}
 	obj.ID = id
 	return nil
-}
-
-func originForYAML(path string) func(int, map[string]any) model.Object {
-	return func(docIndex int, raw map[string]any) model.Object {
-		return baseObject(raw, model.SourceRef{
-			Path:          path,
-			DocumentIndex: docIndex,
-		}, model.Origin{
-			Renderer:  string(KindYAML),
-			RootPath:  filepath.Dir(path),
-			PhaseHint: 1,
-		})
-	}
 }
 
 type generatorEntry struct {

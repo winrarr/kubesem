@@ -110,7 +110,8 @@ func TestAnalyzeFluxFixture(t *testing.T) {
 
 	var infra model.Object
 	var apps model.Object
-	var deploymentFound bool
+	var deployment model.Object
+	var serviceAccount model.Object
 	for _, obj := range result.Objects {
 		if isFluxKustomizationObject(obj.ID) && obj.ID.Name == "infra" {
 			infra = obj
@@ -119,17 +120,35 @@ func TestAnalyzeFluxFixture(t *testing.T) {
 			apps = obj
 		}
 		if obj.ID.Kind == "Deployment" && obj.ID.Namespace == "apps" {
-			deploymentFound = true
+			deployment = obj
+		}
+		if obj.ID.Kind == "ServiceAccount" && obj.ID.Namespace == "apps" && obj.ID.Name == "app" {
+			serviceAccount = obj
 		}
 	}
 	if infra.Key() == "" || apps.Key() == "" {
 		t.Fatalf("expected Flux Kustomization objects in result")
 	}
-	if !deploymentFound {
+	if deployment.Key() == "" {
 		t.Fatalf("expected apps deployment to be rendered from Flux path")
 	}
 	if !hasEdge(result.Graph, infra.Key(), apps.Key(), graph.ApplyBefore) {
 		t.Fatalf("expected Flux dependsOn ordering edge")
+	}
+	if serviceAccount.Key() == "" {
+		t.Fatalf("expected apps service account to be rendered from Flux path")
+	}
+	if got, want := nestedString(deployment.Raw, "spec", "template", "spec", "serviceAccountName"), "app"; got != want {
+		t.Fatalf("serviceAccountName = %q, want %q", got, want)
+	}
+	if got, want := deploymentImage(deployment), "nginx:1.25"; got != want {
+		t.Fatalf("deployment image = %q, want %q", got, want)
+	}
+	if !hasEdge(result.Graph, serviceAccount.Key(), deployment.Key(), graph.References) {
+		t.Fatalf("expected Flux-substituted serviceAccount reference edge")
+	}
+	if hasDiagnostic(result.Diagnostics, diag.CodeMissingSubstitutionVar) {
+		t.Fatalf("did not expect missing substitution diagnostics for flux fixture")
 	}
 }
 
@@ -891,6 +910,32 @@ func containsString(items []string, target string) bool {
 		}
 	}
 	return false
+}
+
+func nestedString(raw map[string]any, path ...string) string {
+	current := raw
+	for _, part := range path[:len(path)-1] {
+		next, _ := current[part].(map[string]any)
+		current = next
+		if current == nil {
+			return ""
+		}
+	}
+	value, _ := current[path[len(path)-1]].(string)
+	return value
+}
+
+func deploymentImage(obj model.Object) string {
+	spec, _ := obj.Raw["spec"].(map[string]any)
+	template, _ := spec["template"].(map[string]any)
+	podSpec, _ := template["spec"].(map[string]any)
+	containers, _ := podSpec["containers"].([]any)
+	if len(containers) == 0 {
+		return ""
+	}
+	container, _ := containers[0].(map[string]any)
+	image, _ := container["image"].(string)
+	return image
 }
 
 func isFluxKustomizationObject(id model.ObjectID) bool {

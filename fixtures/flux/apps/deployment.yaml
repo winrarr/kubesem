@@ -11,10 +11,10 @@ spec:
       labels:
         app: app
     spec:
-      serviceAccountName: app
+      serviceAccountName: ${APP_SERVICE_ACCOUNT}
       containers:
         - name: app
-          image: nginx:1.25
+          image: nginx:${IMAGE_TAG}
           envFrom:
             - configMapRef:
                 name: app-config

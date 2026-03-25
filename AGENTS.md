@@ -226,6 +226,9 @@ Change that contract directly when needed; do not layer version-negotiation mach
 Keeping analyzers in `pkg/ext/builtin` is still the intended way to prototype analyzer interactions locally.
 External analyzers are for packaging and independent execution, not a requirement for analyzer independence.
 
+Kustomize materialization should mirror controller-friendly repo layouts.
+Use `LoadRestrictionsNone` in the renderer instead of assuming all patch and resource files stay below the overlay root.
+
 ## Documentation Policy
 
 Keep docs current and concise.
@@ -259,10 +262,10 @@ Prefer tests that lock down semantic behavior, not just implementation details.
 - `pkg/kernel`: generic semantic world types
 - `pkg/ext`: analyzer interfaces, registry, generic/Kubernetes projections, external-analyzer wrapper
 - `pkg/ext/analyzertemplate`: copyable analyzer skeleton and tests
-- `pkg/ext/builtin`: built-in analyzers
+- `pkg/ext/builtin`: built-in analyzers and controller-owned materializers; controller-specific post-render semantics such as Flux `postBuild` substitution belong here
 - `pkg/load`: analyzer orchestration, world resolution, result/document building
 - `pkg/model`: normalized object types and assessment domain
-- `pkg/render`: shared rendering helpers
+- `pkg/render`: shared generic rendering helpers; do not move controller-specific post-render behavior here
 - `pkg/refs`: native Kubernetes reference extraction
 - `pkg/graph`: object-edge projection and finalization
 - `pkg/plan`: phase planning over the resolved world

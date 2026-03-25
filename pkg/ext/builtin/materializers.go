@@ -111,6 +111,9 @@ func materializeTargets(snapshot kernel.Snapshot, materializer string, renderFun
 			continue
 		}
 		objects, diagnostics, err := renderFunc(target)
+		for _, item := range diagnostics {
+			fragment.Diagnostics = append(fragment.Diagnostics, item)
+		}
 		if err != nil {
 			if target.Metadata["required"] == "true" {
 				return kernel.Fragment{}, err
@@ -127,9 +130,6 @@ func materializeTargets(snapshot kernel.Snapshot, materializer string, renderFun
 		for _, obj := range objects {
 			fragment.Subjects = append(fragment.Subjects, ext.MustObjectSubject(obj))
 			fragment.PlanConstraints = append(fragment.PlanConstraints, ext.PlanConstraintsFromObject(obj)...)
-		}
-		for _, item := range diagnostics {
-			fragment.Diagnostics = append(fragment.Diagnostics, item)
 		}
 	}
 	kernel.StableSortPlanConstraints(fragment.PlanConstraints)

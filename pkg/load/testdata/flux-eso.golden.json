@@ -17,8 +17,8 @@
     "runtimeDependentObjectCount": 2,
     "uncertainEdgeCount": 0,
     "objectsByRenderer": {
+      "builtin.flux-kustomization": 6,
       "eso": 1,
-      "kustomize": 6,
       "yaml": 6
     },
     "objectsByCertainty": {
@@ -75,13 +75,13 @@
   ],
   "subjects": [
     {
-      "id": "target:path|$FIXTURE_ROOT/flux-eso/apps|kustomize",
-      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/flux-eso/apps\",\"metadata\":null,\"preferredMaterializer\":\"kustomize\",\"sourceExtension\":\"builtin.flux-kustomization\",\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"type\":\"path\"}",
+      "id": "target:path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/flux-eso/apps\",\"metadata\":null,\"preferredMaterializer\":\"builtin.flux-kustomization-materializer\",\"sourceExtension\":\"builtin.flux-kustomization\",\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"type\":\"path\"}",
       "kind": "analysis.target.path",
       "title": "$FIXTURE_ROOT/flux-eso/apps",
       "body": {
         "locator": "$FIXTURE_ROOT/flux-eso/apps",
-        "preferredMaterializer": "kustomize",
+        "preferredMaterializer": "builtin.flux-kustomization-materializer",
         "sourceExtension": "builtin.flux-kustomization",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
         "type": "path"
@@ -110,13 +110,13 @@
       }
     },
     {
-      "id": "target:path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
-      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/flux-eso/infra\",\"metadata\":null,\"preferredMaterializer\":\"kustomize\",\"sourceExtension\":\"builtin.flux-kustomization\",\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"type\":\"path\"}",
+      "id": "target:path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/flux-eso/infra\",\"metadata\":null,\"preferredMaterializer\":\"builtin.flux-kustomization-materializer\",\"sourceExtension\":\"builtin.flux-kustomization\",\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"type\":\"path\"}",
       "kind": "analysis.target.path",
       "title": "$FIXTURE_ROOT/flux-eso/infra",
       "body": {
         "locator": "$FIXTURE_ROOT/flux-eso/infra",
-        "preferredMaterializer": "kustomize",
+        "preferredMaterializer": "builtin.flux-kustomization-materializer",
         "sourceExtension": "builtin.flux-kustomization",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
         "type": "path"
@@ -127,7 +127,7 @@
     },
     {
       "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
-      "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -140,11 +140,11 @@
         "origin": {
           "metadata": null,
           "phaseHint": 1,
-          "renderer": "kustomize",
+          "renderer": "builtin.flux-kustomization",
           "rootPath": "$FIXTURE_ROOT/flux-eso/infra",
           "runtimeDependent": false,
           "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "templatePath": ""
         },
         "raw": {
@@ -182,9 +182,9 @@
         "version": "v1"
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
@@ -317,7 +317,7 @@
     },
     {
       "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/secretstores.external-secrets.io",
-      "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -330,11 +330,11 @@
         "origin": {
           "metadata": null,
           "phaseHint": 1,
-          "renderer": "kustomize",
+          "renderer": "builtin.flux-kustomization",
           "rootPath": "$FIXTURE_ROOT/flux-eso/infra",
           "runtimeDependent": false,
           "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "templatePath": ""
         },
         "raw": {
@@ -372,16 +372,16 @@
         "version": "v1"
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
     },
     {
       "id": "apps/v1/Deployment/apps/app",
-      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|kustomize\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -394,11 +394,11 @@
         "origin": {
           "metadata": null,
           "phaseHint": 1,
-          "renderer": "kustomize",
+          "renderer": "builtin.flux-kustomization",
           "rootPath": "$FIXTURE_ROOT/flux-eso/apps",
           "runtimeDependent": false,
           "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/apps|kustomize",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer",
           "templatePath": ""
         },
         "raw": {
@@ -449,16 +449,16 @@
         "version": "v1"
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "path|$FIXTURE_ROOT/flux-eso/apps|kustomize",
+          "path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
         ]
       }
     },
     {
       "id": "core/v1/Namespace/_cluster/apps",
-      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -471,11 +471,11 @@
         "origin": {
           "metadata": null,
           "phaseHint": 1,
-          "renderer": "kustomize",
+          "renderer": "builtin.flux-kustomization",
           "rootPath": "$FIXTURE_ROOT/flux-eso/infra",
           "runtimeDependent": false,
           "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "templatePath": ""
         },
         "raw": {
@@ -492,9 +492,9 @@
         "version": "v1"
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
@@ -588,7 +588,7 @@
     },
     {
       "id": "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret",
-      "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -601,11 +601,11 @@
         "origin": {
           "metadata": null,
           "phaseHint": 1,
-          "renderer": "kustomize",
+          "renderer": "builtin.flux-kustomization",
           "rootPath": "$FIXTURE_ROOT/flux-eso/infra",
           "runtimeDependent": false,
           "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "templatePath": ""
         },
         "raw": {
@@ -642,16 +642,16 @@
         "version": "v1beta1"
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
     },
     {
       "id": "external-secrets.io/v1beta1/SecretStore/apps/apps",
-      "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -664,11 +664,11 @@
         "origin": {
           "metadata": null,
           "phaseHint": 1,
-          "renderer": "kustomize",
+          "renderer": "builtin.flux-kustomization",
           "rootPath": "$FIXTURE_ROOT/flux-eso/infra",
           "runtimeDependent": false,
           "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "templatePath": ""
         },
         "raw": {
@@ -686,9 +686,9 @@
         "version": "v1beta1"
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
@@ -851,11 +851,11 @@
       "id": "rel-0001",
       "from": {
         "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
-        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "CustomResourceDefinition externalsecrets.external-secrets.io should be applied before Deployment apps/app because their source Flux Kustomizations are ordered by spec.dependsOn",
@@ -875,11 +875,11 @@
       "id": "rel-0002",
       "from": {
         "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
-        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "WaitFor",
       "title": "ExternalSecret apps/app-secret should wait for CRD CustomResourceDefinition externalsecrets.external-secrets.io to be applied first",
@@ -971,11 +971,11 @@
       "id": "rel-0006",
       "from": {
         "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/secretstores.external-secrets.io",
-        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "CustomResourceDefinition secretstores.external-secrets.io should be applied before Deployment apps/app because their source Flux Kustomizations are ordered by spec.dependsOn",
@@ -995,11 +995,11 @@
       "id": "rel-0007",
       "from": {
         "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/secretstores.external-secrets.io",
-        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "external-secrets.io/v1beta1/SecretStore/apps/apps",
-        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "WaitFor",
       "title": "SecretStore apps/apps should wait for CRD CustomResourceDefinition secretstores.external-secrets.io to be applied first",
@@ -1019,11 +1019,11 @@
       "id": "rel-0008",
       "from": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace \"apps\" should exist before namespaced resource Deployment apps/app",
@@ -1043,11 +1043,11 @@
       "id": "rel-0009",
       "from": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace apps should be applied before Deployment apps/app because their source Flux Kustomizations are ordered by spec.dependsOn",
@@ -1067,7 +1067,7 @@
       "id": "rel-0010",
       "from": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "core/v1/Secret/apps/app-secret",
@@ -1091,11 +1091,11 @@
       "id": "rel-0011",
       "from": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace \"apps\" should exist before namespaced resource ExternalSecret apps/app-secret",
@@ -1115,11 +1115,11 @@
       "id": "rel-0012",
       "from": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "external-secrets.io/v1beta1/SecretStore/apps/apps",
-        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace \"apps\" should exist before namespaced resource SecretStore apps/apps",
@@ -1215,7 +1215,7 @@
       },
       "to": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "References",
       "title": "Deployment apps/app references Secret apps/app-secret via spec.containers.env.valueFrom.secretKeyRef.name",
@@ -1235,11 +1235,11 @@
       "id": "rel-0017",
       "from": {
         "id": "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "ExternalSecret apps/app-secret should be applied before Deployment apps/app because their source Flux Kustomizations are ordered by spec.dependsOn",
@@ -1259,7 +1259,7 @@
       "id": "rel-0018",
       "from": {
         "id": "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "core/v1/Secret/apps/app-secret",
@@ -1285,11 +1285,11 @@
       "id": "rel-0019",
       "from": {
         "id": "external-secrets.io/v1beta1/SecretStore/apps/apps",
-        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "SecretStore apps/apps should be applied before Deployment apps/app because their source Flux Kustomizations are ordered by spec.dependsOn",
@@ -1309,11 +1309,11 @@
       "id": "rel-0020",
       "from": {
         "id": "external-secrets.io/v1beta1/SecretStore/apps/apps",
-        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "WaitFor",
       "title": "ExternalSecret apps/app-secret waits on ESO store SecretStore apps/apps via spec.secretStoreRef",
@@ -1407,7 +1407,7 @@
       "id": "cond-0001",
       "subject": {
         "id": "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "name": "Ready",
       "title": "ExternalSecret apps/app-secret exposes a Ready condition",
@@ -1423,7 +1423,7 @@
       "id": "cond-0002",
       "subject": {
         "id": "external-secrets.io/v1beta1/SecretStore/apps/apps",
-        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "name": "Ready",
       "title": "SecretStore apps/apps exposes a Ready condition",
@@ -1507,7 +1507,7 @@
       "subjects": [
         {
           "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
-          "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
         }
       ],
       "title": "CustomResourceDefinition externalsecrets.external-secrets.io should not be scheduled before phase 1",
@@ -1515,10 +1515,10 @@
         "minPhase": 1
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io|{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}",
-          "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io|{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
@@ -1568,7 +1568,7 @@
       "subjects": [
         {
           "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/secretstores.external-secrets.io",
-          "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
         }
       ],
       "title": "CustomResourceDefinition secretstores.external-secrets.io should not be scheduled before phase 1",
@@ -1576,10 +1576,10 @@
         "minPhase": 1
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/secretstores.external-secrets.io|{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}",
-          "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/secretstores.external-secrets.io|{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
@@ -1589,7 +1589,7 @@
       "subjects": [
         {
           "id": "apps/v1/Deployment/apps/app",
-          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|kustomize\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
         }
       ],
       "title": "Deployment apps/app should not be scheduled before phase 1",
@@ -1597,10 +1597,10 @@
         "minPhase": 1
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "apps/v1/Deployment/apps/app|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|kustomize\",\"templatePath\":\"\"}",
-          "path|$FIXTURE_ROOT/flux-eso/apps|kustomize",
+          "apps/v1/Deployment/apps/app|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
         ]
       }
@@ -1610,7 +1610,7 @@
       "subjects": [
         {
           "id": "core/v1/Namespace/_cluster/apps",
-          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
         }
       ],
       "title": "Namespace apps should not be scheduled before phase 1",
@@ -1618,10 +1618,10 @@
         "minPhase": 1
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "core/v1/Namespace/_cluster/apps|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}",
-          "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "core/v1/Namespace/_cluster/apps|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
@@ -1671,7 +1671,7 @@
       "subjects": [
         {
           "id": "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret",
-          "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
         }
       ],
       "title": "ExternalSecret apps/app-secret should not be scheduled before phase 1",
@@ -1679,10 +1679,10 @@
         "minPhase": 1
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret|{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}",
-          "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret|{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
@@ -1692,7 +1692,7 @@
       "subjects": [
         {
           "id": "external-secrets.io/v1beta1/SecretStore/apps/apps",
-          "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
         }
       ],
       "title": "SecretStore apps/apps should not be scheduled before phase 1",
@@ -1700,10 +1700,10 @@
         "minPhase": 1
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "external-secrets.io/v1beta1/SecretStore/apps/apps|{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}",
-          "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+          "external-secrets.io/v1beta1/SecretStore/apps/apps|{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
@@ -1774,7 +1774,7 @@
       "id": "gate-0001",
       "subject": {
         "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/externalsecrets.external-secrets.io",
-        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
@@ -1798,7 +1798,7 @@
       "id": "gate-0002",
       "subject": {
         "id": "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/secretstores.external-secrets.io",
-        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
@@ -1822,7 +1822,7 @@
       "id": "gate-0003",
       "subject": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
@@ -1846,7 +1846,7 @@
       "id": "gate-0004",
       "subject": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
@@ -1876,7 +1876,7 @@
         {
           "subject": {
             "id": "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret",
-            "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+            "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
           },
           "name": "Ready"
         }
@@ -1894,13 +1894,13 @@
       "id": "gate-0006",
       "subject": {
         "id": "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
           "subject": {
             "id": "external-secrets.io/v1beta1/SecretStore/apps/apps",
-            "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+            "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
           },
           "name": "Ready"
         }
@@ -1919,7 +1919,7 @@
       "id": "gate-0007",
       "subject": {
         "id": "external-secrets.io/v1beta1/ExternalSecret/apps/app-secret",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
@@ -1943,7 +1943,7 @@
       "id": "gate-0008",
       "subject": {
         "id": "external-secrets.io/v1beta1/SecretStore/apps/apps",
-        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux-eso/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux-eso/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
@@ -2041,10 +2041,10 @@
   ],
   "targets": [
     {
-      "key": "path|$FIXTURE_ROOT/flux-eso/apps|kustomize",
+      "key": "path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer",
       "type": "path",
       "locator": "$FIXTURE_ROOT/flux-eso/apps",
-      "preferredMaterializer": "kustomize",
+      "preferredMaterializer": "builtin.flux-kustomization-materializer",
       "sourceExtension": "builtin.flux-kustomization",
       "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
     },
@@ -2059,10 +2059,10 @@
       }
     },
     {
-      "key": "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+      "key": "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
       "type": "path",
       "locator": "$FIXTURE_ROOT/flux-eso/infra",
-      "preferredMaterializer": "kustomize",
+      "preferredMaterializer": "builtin.flux-kustomization-materializer",
       "sourceExtension": "builtin.flux-kustomization",
       "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
     }
@@ -2084,10 +2084,10 @@
         "documentIndex": 1
       },
       "origin": {
-        "renderer": "kustomize",
+        "renderer": "builtin.flux-kustomization",
         "rootPath": "$FIXTURE_ROOT/flux-eso/infra",
         "phaseHint": 1,
-        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
       },
       "certainty": "Certain",
@@ -2241,10 +2241,10 @@
         "documentIndex": 2
       },
       "origin": {
-        "renderer": "kustomize",
+        "renderer": "builtin.flux-kustomization",
         "rootPath": "$FIXTURE_ROOT/flux-eso/infra",
         "phaseHint": 1,
-        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
       },
       "certainty": "Certain",
@@ -2295,10 +2295,10 @@
         "documentIndex": 0
       },
       "origin": {
-        "renderer": "kustomize",
+        "renderer": "builtin.flux-kustomization",
         "rootPath": "$FIXTURE_ROOT/flux-eso/apps",
         "phaseHint": 1,
-        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/apps|kustomize",
+        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
       },
       "certainty": "RuntimeDependent",
@@ -2360,10 +2360,10 @@
         "documentIndex": 0
       },
       "origin": {
-        "renderer": "kustomize",
+        "renderer": "builtin.flux-kustomization",
         "rootPath": "$FIXTURE_ROOT/flux-eso/infra",
         "phaseHint": 1,
-        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
       },
       "certainty": "Certain",
@@ -2459,10 +2459,10 @@
         "documentIndex": 4
       },
       "origin": {
-        "renderer": "kustomize",
+        "renderer": "builtin.flux-kustomization",
         "rootPath": "$FIXTURE_ROOT/flux-eso/infra",
         "phaseHint": 1,
-        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
       },
       "certainty": "Certain",
@@ -2512,10 +2512,10 @@
         "documentIndex": 3
       },
       "origin": {
-        "renderer": "kustomize",
+        "renderer": "builtin.flux-kustomization",
         "rootPath": "$FIXTURE_ROOT/flux-eso/infra",
         "phaseHint": 1,
-        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+        "sourceTargetKey": "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
       },
       "certainty": "Certain",
@@ -2827,7 +2827,7 @@
       }
     },
     {
-      "subjectId": "target:path|$FIXTURE_ROOT/flux-eso/apps|kustomize",
+      "subjectId": "target:path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer",
       "subjectKind": "analysis.target.path",
       "certainty": "Certain",
       "flags": {
@@ -2849,7 +2849,7 @@
       }
     },
     {
-      "subjectId": "target:path|$FIXTURE_ROOT/flux-eso/infra|kustomize",
+      "subjectId": "target:path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer",
       "subjectKind": "analysis.target.path",
       "certainty": "Certain",
       "flags": {
@@ -3169,10 +3169,10 @@
     },
     "targetsBySourceObject": {
       "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps": [
-        "path|$FIXTURE_ROOT/flux-eso/apps|kustomize"
+        "path|$FIXTURE_ROOT/flux-eso/apps|builtin.flux-kustomization-materializer"
       ],
       "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra": [
-        "path|$FIXTURE_ROOT/flux-eso/infra|kustomize"
+        "path|$FIXTURE_ROOT/flux-eso/infra|builtin.flux-kustomization-materializer"
       ]
     },
     "incomingRelationsBySubject": {

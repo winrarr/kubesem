@@ -2,39 +2,40 @@
   "rootPath": "$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml",
   "summary": {
     "targetCount": 3,
-    "subjectCount": 13,
-    "objectCount": 10,
-    "relationCount": 17,
+    "subjectCount": 14,
+    "objectCount": 11,
+    "relationCount": 19,
     "conditionCount": 3,
     "supersessionCount": 0,
-    "planConstraintCount": 10,
+    "planConstraintCount": 11,
     "gateConstraintCount": 7,
-    "declaredObjectCount": 10,
+    "declaredObjectCount": 11,
     "derivedObjectCount": 0,
-    "edgeCount": 17,
+    "edgeCount": 19,
     "phaseCount": 6,
     "diagnosticCount": 0,
     "runtimeDependentObjectCount": 0,
     "uncertainEdgeCount": 0,
     "objectsByRenderer": {
-      "kustomize": 4,
-      "yaml": 6
+      "builtin.flux-kustomization": 4,
+      "yaml": 7
     },
     "objectsByCertainty": {
-      "Certain": 10
+      "Certain": 11
     },
     "objectsByTag": {},
     "edgesByKind": {
-      "ApplyBefore": 10,
-      "References": 4,
+      "ApplyBefore": 11,
+      "References": 5,
       "WaitFor": 3
     },
     "edgesByReasonCode": {
       "crd-prerequisite": 3,
       "flux-depends-on": 1,
       "flux-managed-dependency": 3,
+      "flux-postbuild-substitute-from": 1,
       "flux-source-ref": 2,
-      "namespace-membership": 6,
+      "namespace-membership": 7,
       "object-reference": 2
     },
     "diagnosticsByCode": {},
@@ -69,13 +70,13 @@
   ],
   "subjects": [
     {
-      "id": "target:path|$FIXTURE_ROOT/flux/apps|kustomize",
-      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/flux/apps\",\"metadata\":null,\"preferredMaterializer\":\"kustomize\",\"sourceExtension\":\"builtin.flux-kustomization\",\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"type\":\"path\"}",
+      "id": "target:path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/flux/apps\",\"metadata\":null,\"preferredMaterializer\":\"builtin.flux-kustomization-materializer\",\"sourceExtension\":\"builtin.flux-kustomization\",\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"type\":\"path\"}",
       "kind": "analysis.target.path",
       "title": "$FIXTURE_ROOT/flux/apps",
       "body": {
         "locator": "$FIXTURE_ROOT/flux/apps",
-        "preferredMaterializer": "kustomize",
+        "preferredMaterializer": "builtin.flux-kustomization-materializer",
         "sourceExtension": "builtin.flux-kustomization",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
         "type": "path"
@@ -104,13 +105,13 @@
       }
     },
     {
-      "id": "target:path|$FIXTURE_ROOT/flux/infra|kustomize",
-      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/flux/infra\",\"metadata\":null,\"preferredMaterializer\":\"kustomize\",\"sourceExtension\":\"builtin.flux-kustomization\",\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"type\":\"path\"}",
+      "id": "target:path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer",
+      "assertionId": "{\"locator\":\"$FIXTURE_ROOT/flux/infra\",\"metadata\":null,\"preferredMaterializer\":\"builtin.flux-kustomization-materializer\",\"sourceExtension\":\"builtin.flux-kustomization\",\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"type\":\"path\"}",
       "kind": "analysis.target.path",
       "title": "$FIXTURE_ROOT/flux/infra",
       "body": {
         "locator": "$FIXTURE_ROOT/flux/infra",
-        "preferredMaterializer": "kustomize",
+        "preferredMaterializer": "builtin.flux-kustomization-materializer",
         "sourceExtension": "builtin.flux-kustomization",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
         "type": "path"
@@ -247,7 +248,7 @@
     },
     {
       "id": "apps/v1/Deployment/apps/app",
-      "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -260,11 +261,11 @@
         "origin": {
           "metadata": null,
           "phaseHint": 1,
-          "renderer": "kustomize",
+          "renderer": "builtin.flux-kustomization",
           "rootPath": "$FIXTURE_ROOT/flux/apps",
           "runtimeDependent": false,
           "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-          "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|kustomize",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
           "templatePath": ""
         },
         "raw": {
@@ -312,16 +313,16 @@
         "version": "v1"
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "path|$FIXTURE_ROOT/flux/apps|kustomize",
+          "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
         ]
       }
     },
     {
       "id": "core/v1/ConfigMap/apps/app-config-2hg8t92cgb",
-      "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -338,11 +339,11 @@
           },
           "metadata": null,
           "phaseHint": 1,
-          "renderer": "kustomize",
+          "renderer": "builtin.flux-kustomization",
           "rootPath": "$FIXTURE_ROOT/flux/apps",
           "runtimeDependent": false,
           "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-          "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|kustomize",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
           "templatePath": ""
         },
         "raw": {
@@ -363,16 +364,62 @@
         "version": "v1"
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "path|$FIXTURE_ROOT/flux/apps|kustomize",
+          "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
         ]
       }
     },
     {
+      "id": "core/v1/ConfigMap/flux-system/app-vars",
+      "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}",
+      "kind": "k8s.object",
+      "presence": "Declared",
+      "planParticipant": true,
+      "title": "ConfigMap flux-system/app-vars",
+      "body": {
+        "group": "",
+        "kind": "ConfigMap",
+        "name": "app-vars",
+        "namespace": "flux-system",
+        "origin": {
+          "metadata": null,
+          "phaseHint": 1,
+          "renderer": "yaml",
+          "rootPath": "$FIXTURE_ROOT/flux/flux-system",
+          "runtimeDependent": false,
+          "sourceObjectKey": "",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml",
+          "templatePath": ""
+        },
+        "raw": {
+          "apiVersion": "v1",
+          "data": {
+            "APP_SERVICE_ACCOUNT": "app"
+          },
+          "kind": "ConfigMap",
+          "metadata": {
+            "name": "app-vars",
+            "namespace": "flux-system"
+          }
+        },
+        "source": {
+          "documentIndex": 4,
+          "path": "$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml"
+        },
+        "version": "v1"
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml"
+        ]
+      }
+    },
+    {
       "id": "core/v1/Namespace/_cluster/apps",
-      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|kustomize\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -385,11 +432,11 @@
         "origin": {
           "metadata": null,
           "phaseHint": 1,
-          "renderer": "kustomize",
+          "renderer": "builtin.flux-kustomization",
           "rootPath": "$FIXTURE_ROOT/flux/infra",
           "runtimeDependent": false,
           "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-          "sourceTargetKey": "path|$FIXTURE_ROOT/flux/infra|kustomize",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer",
           "templatePath": ""
         },
         "raw": {
@@ -406,9 +453,9 @@
         "version": "v1"
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "path|$FIXTURE_ROOT/flux/infra|kustomize",
+          "path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
@@ -457,7 +504,7 @@
     },
     {
       "id": "core/v1/ServiceAccount/apps/app",
-      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -470,11 +517,11 @@
         "origin": {
           "metadata": null,
           "phaseHint": 1,
-          "renderer": "kustomize",
+          "renderer": "builtin.flux-kustomization",
           "rootPath": "$FIXTURE_ROOT/flux/apps",
           "runtimeDependent": false,
           "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-          "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|kustomize",
+          "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
           "templatePath": ""
         },
         "raw": {
@@ -492,16 +539,16 @@
         "version": "v1"
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "path|$FIXTURE_ROOT/flux/apps|kustomize",
+          "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
         ]
       }
     },
     {
       "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-      "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -536,6 +583,17 @@
             ],
             "interval": "10m",
             "path": "./apps",
+            "postBuild": {
+              "substitute": {
+                "IMAGE_TAG": "1.25"
+              },
+              "substituteFrom": [
+                {
+                  "kind": "ConfigMap",
+                  "name": "app-vars"
+                }
+              ]
+            },
             "sourceRef": {
               "kind": "GitRepository",
               "name": "platform"
@@ -543,7 +601,7 @@
           }
         },
         "source": {
-          "documentIndex": 5,
+          "documentIndex": 6,
           "path": "$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml"
         },
         "version": "v1"
@@ -557,7 +615,7 @@
     },
     {
       "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-      "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}",
+      "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}",
       "kind": "k8s.object",
       "presence": "Declared",
       "planParticipant": true,
@@ -594,7 +652,7 @@
           }
         },
         "source": {
-          "documentIndex": 4,
+          "documentIndex": 5,
           "path": "$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml"
         },
         "version": "v1"
@@ -687,7 +745,7 @@
       },
       "to": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "kind": "WaitFor",
       "title": "Kustomization flux-system/apps should wait for CRD CustomResourceDefinition kustomizations.kustomize.toolkit.fluxcd.io to be applied first",
@@ -711,7 +769,7 @@
       },
       "to": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "kind": "WaitFor",
       "title": "Kustomization flux-system/infra should wait for CRD CustomResourceDefinition kustomizations.kustomize.toolkit.fluxcd.io to be applied first",
@@ -731,11 +789,11 @@
       "id": "rel-0004",
       "from": {
         "id": "core/v1/ConfigMap/apps/app-config-2hg8t92cgb",
-        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "References",
       "title": "Deployment apps/app references ConfigMap apps/app-config-2hg8t92cgb via spec.containers.envFrom.configMapRef.name",
@@ -754,12 +812,36 @@
     {
       "id": "rel-0005",
       "from": {
+        "id": "core/v1/ConfigMap/flux-system/app-vars",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
+        "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "References",
+      "title": "Kustomization flux-system/apps references ConfigMap flux-system/app-vars via spec.postBuild.substituteFrom",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "flux",
+        "explanation": "Kustomization flux-system/apps references ConfigMap flux-system/app-vars via spec.postBuild.substituteFrom",
+        "planDependency": true,
+        "reasonCode": "flux-postbuild-substitute-from",
+        "sourceFieldPath": "spec.postBuild.substituteFrom"
+      },
+      "provenance": {
+        "analyzer": "flux"
+      }
+    },
+    {
+      "id": "rel-0006",
+      "from": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace \"apps\" should exist before namespaced resource Deployment apps/app",
@@ -776,14 +858,14 @@
       }
     },
     {
-      "id": "rel-0006",
+      "id": "rel-0007",
       "from": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace apps should be applied before Deployment apps/app because their source Flux Kustomizations are ordered by spec.dependsOn",
@@ -800,14 +882,14 @@
       }
     },
     {
-      "id": "rel-0007",
+      "id": "rel-0008",
       "from": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "core/v1/ConfigMap/apps/app-config-2hg8t92cgb",
-        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace \"apps\" should exist before namespaced resource ConfigMap apps/app-config-2hg8t92cgb",
@@ -824,14 +906,14 @@
       }
     },
     {
-      "id": "rel-0008",
+      "id": "rel-0009",
       "from": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "core/v1/ConfigMap/apps/app-config-2hg8t92cgb",
-        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace apps should be applied before ConfigMap apps/app-config-2hg8t92cgb because their source Flux Kustomizations are ordered by spec.dependsOn",
@@ -848,14 +930,14 @@
       }
     },
     {
-      "id": "rel-0009",
+      "id": "rel-0010",
       "from": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "core/v1/ServiceAccount/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace \"apps\" should exist before namespaced resource ServiceAccount apps/app",
@@ -872,14 +954,14 @@
       }
     },
     {
-      "id": "rel-0010",
+      "id": "rel-0011",
       "from": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "core/v1/ServiceAccount/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace apps should be applied before ServiceAccount apps/app because their source Flux Kustomizations are ordered by spec.dependsOn",
@@ -896,14 +978,38 @@
       }
     },
     {
-      "id": "rel-0011",
+      "id": "rel-0012",
+      "from": {
+        "id": "core/v1/Namespace/_cluster/flux-system",
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "to": {
+        "id": "core/v1/ConfigMap/flux-system/app-vars",
+        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+      },
+      "kind": "ApplyBefore",
+      "title": "Namespace \"flux-system\" should exist before namespaced resource ConfigMap flux-system/app-vars",
+      "body": {
+        "certainty": "Certain",
+        "contributor": "core",
+        "explanation": "Namespace \"flux-system\" should exist before namespaced resource ConfigMap flux-system/app-vars",
+        "planDependency": true,
+        "reasonCode": "namespace-membership",
+        "sourceFieldPath": ""
+      },
+      "provenance": {
+        "analyzer": "core"
+      }
+    },
+    {
+      "id": "rel-0013",
       "from": {
         "id": "core/v1/Namespace/_cluster/flux-system",
         "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace \"flux-system\" should exist before namespaced resource Kustomization flux-system/apps",
@@ -920,14 +1026,14 @@
       }
     },
     {
-      "id": "rel-0012",
+      "id": "rel-0014",
       "from": {
         "id": "core/v1/Namespace/_cluster/flux-system",
         "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Namespace \"flux-system\" should exist before namespaced resource Kustomization flux-system/infra",
@@ -944,7 +1050,7 @@
       }
     },
     {
-      "id": "rel-0013",
+      "id": "rel-0015",
       "from": {
         "id": "core/v1/Namespace/_cluster/flux-system",
         "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
@@ -968,14 +1074,14 @@
       }
     },
     {
-      "id": "rel-0014",
+      "id": "rel-0016",
       "from": {
         "id": "core/v1/ServiceAccount/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "kind": "References",
       "title": "Deployment apps/app references ServiceAccount apps/app via spec.serviceAccountName",
@@ -992,14 +1098,14 @@
       }
     },
     {
-      "id": "rel-0015",
+      "id": "rel-0017",
       "from": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "kind": "ApplyBefore",
       "title": "Kustomization flux-system/apps depends on Flux Kustomization Kustomization flux-system/infra via spec.dependsOn",
@@ -1016,14 +1122,14 @@
       }
     },
     {
-      "id": "rel-0016",
+      "id": "rel-0018",
       "from": {
         "id": "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform",
         "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "kind": "References",
       "title": "Kustomization flux-system/apps references Flux source GitRepository flux-system/platform via spec.sourceRef",
@@ -1040,14 +1146,14 @@
       }
     },
     {
-      "id": "rel-0017",
+      "id": "rel-0019",
       "from": {
         "id": "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform",
         "assertionId": "{\"documentIndex\":3,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "to": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "kind": "References",
       "title": "Kustomization flux-system/infra references Flux source GitRepository flux-system/platform via spec.sourceRef",
@@ -1069,7 +1175,7 @@
       "id": "cond-0001",
       "subject": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "name": "Ready",
       "title": "Kustomization flux-system/apps exposes a Ready condition",
@@ -1085,7 +1191,7 @@
       "id": "cond-0002",
       "subject": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "name": "Ready",
       "title": "Kustomization flux-system/infra exposes a Ready condition",
@@ -1160,7 +1266,7 @@
       "subjects": [
         {
           "id": "apps/v1/Deployment/apps/app",
-          "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
         }
       ],
       "title": "Deployment apps/app should not be scheduled before phase 1",
@@ -1168,10 +1274,10 @@
         "minPhase": 1
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "apps/v1/Deployment/apps/app|{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}",
-          "path|$FIXTURE_ROOT/flux/apps|kustomize",
+          "apps/v1/Deployment/apps/app|{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
         ]
       }
@@ -1181,7 +1287,7 @@
       "subjects": [
         {
           "id": "core/v1/ConfigMap/apps/app-config-2hg8t92cgb",
-          "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
         }
       ],
       "title": "ConfigMap apps/app-config-2hg8t92cgb should not be scheduled before phase 1",
@@ -1189,10 +1295,10 @@
         "minPhase": 1
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "core/v1/ConfigMap/apps/app-config-2hg8t92cgb|{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}",
-          "path|$FIXTURE_ROOT/flux/apps|kustomize",
+          "core/v1/ConfigMap/apps/app-config-2hg8t92cgb|{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
         ]
       }
@@ -1201,8 +1307,28 @@
       "kind": "MinPhase",
       "subjects": [
         {
+          "id": "core/v1/ConfigMap/flux-system/app-vars",
+          "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        }
+      ],
+      "title": "ConfigMap flux-system/app-vars should not be scheduled before phase 1",
+      "body": {
+        "minPhase": 1
+      },
+      "provenance": {
+        "analyzer": "yaml",
+        "parents": [
+          "core/v1/ConfigMap/flux-system/app-vars|{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml"
+        ]
+      }
+    },
+    {
+      "kind": "MinPhase",
+      "subjects": [
+        {
           "id": "core/v1/Namespace/_cluster/apps",
-          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|kustomize\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
         }
       ],
       "title": "Namespace apps should not be scheduled before phase 1",
@@ -1210,10 +1336,10 @@
         "minPhase": 1
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "core/v1/Namespace/_cluster/apps|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|kustomize\",\"templatePath\":\"\"}",
-          "path|$FIXTURE_ROOT/flux/infra|kustomize",
+          "core/v1/Namespace/_cluster/apps|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
         ]
       }
@@ -1243,7 +1369,7 @@
       "subjects": [
         {
           "id": "core/v1/ServiceAccount/apps/app",
-          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
         }
       ],
       "title": "ServiceAccount apps/app should not be scheduled before phase 1",
@@ -1251,10 +1377,10 @@
         "minPhase": 1
       },
       "provenance": {
-        "analyzer": "kustomize",
+        "analyzer": "builtin.flux-kustomization",
         "parents": [
-          "core/v1/ServiceAccount/apps/app|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}",
-          "path|$FIXTURE_ROOT/flux/apps|kustomize",
+          "core/v1/ServiceAccount/apps/app|{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}",
+          "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
           "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
         ]
       }
@@ -1264,7 +1390,7 @@
       "subjects": [
         {
           "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-          "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
         }
       ],
       "title": "Kustomization flux-system/apps should not be scheduled before phase 1",
@@ -1274,7 +1400,7 @@
       "provenance": {
         "analyzer": "yaml",
         "parents": [
-          "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps|{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}",
+          "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps|{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}",
           "path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml"
         ]
       }
@@ -1284,7 +1410,7 @@
       "subjects": [
         {
           "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-          "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+          "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
         }
       ],
       "title": "Kustomization flux-system/infra should not be scheduled before phase 1",
@@ -1294,7 +1420,7 @@
       "provenance": {
         "analyzer": "yaml",
         "parents": [
-          "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra|{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}",
+          "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra|{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}",
           "path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml"
         ]
       }
@@ -1325,13 +1451,13 @@
       "id": "gate-0001",
       "subject": {
         "id": "apps/v1/Deployment/apps/app",
-        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":1,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
           "subject": {
             "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-            "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+            "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
           },
           "name": "Ready"
         }
@@ -1349,13 +1475,13 @@
       "id": "gate-0002",
       "subject": {
         "id": "core/v1/ConfigMap/apps/app-config-2hg8t92cgb",
-        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":2,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
           "subject": {
             "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-            "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+            "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
           },
           "name": "Ready"
         }
@@ -1373,13 +1499,13 @@
       "id": "gate-0003",
       "subject": {
         "id": "core/v1/Namespace/_cluster/apps",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/infra\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra\",\"sourcePath\":\"$FIXTURE_ROOT/flux/infra/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
           "subject": {
             "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-            "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+            "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
           },
           "name": "Ready"
         }
@@ -1397,13 +1523,13 @@
       "id": "gate-0004",
       "subject": {
         "id": "core/v1/ServiceAccount/apps/app",
-        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"kustomize\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|kustomize\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":0,\"presence\":\"Declared\",\"renderer\":\"builtin.flux-kustomization\",\"rootPath\":\"$FIXTURE_ROOT/flux/apps\",\"runtime\":false,\"sourceObjectKey\":\"kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps\",\"sourcePath\":\"$FIXTURE_ROOT/flux/apps/kustomization.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
           "subject": {
             "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-            "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+            "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
           },
           "name": "Ready"
         }
@@ -1421,13 +1547,13 @@
       "id": "gate-0005",
       "subject": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
           "subject": {
             "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-            "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+            "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
           },
           "name": "Ready"
         }
@@ -1446,7 +1572,7 @@
       "id": "gate-0006",
       "subject": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
-        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":6,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
@@ -1471,7 +1597,7 @@
       "id": "gate-0007",
       "subject": {
         "id": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
-        "assertionId": "{\"documentIndex\":4,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
+        "assertionId": "{\"documentIndex\":5,\"presence\":\"Declared\",\"renderer\":\"yaml\",\"rootPath\":\"$FIXTURE_ROOT/flux/flux-system\",\"runtime\":false,\"sourceObjectKey\":\"\",\"sourcePath\":\"$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml\",\"sourceTargetKey\":\"path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml\",\"templatePath\":\"\"}"
       },
       "requires": [
         {
@@ -1495,10 +1621,10 @@
   ],
   "targets": [
     {
-      "key": "path|$FIXTURE_ROOT/flux/apps|kustomize",
+      "key": "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
       "type": "path",
       "locator": "$FIXTURE_ROOT/flux/apps",
-      "preferredMaterializer": "kustomize",
+      "preferredMaterializer": "builtin.flux-kustomization-materializer",
       "sourceExtension": "builtin.flux-kustomization",
       "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
     },
@@ -1513,10 +1639,10 @@
       }
     },
     {
-      "key": "path|$FIXTURE_ROOT/flux/infra|kustomize",
+      "key": "path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer",
       "type": "path",
       "locator": "$FIXTURE_ROOT/flux/infra",
-      "preferredMaterializer": "kustomize",
+      "preferredMaterializer": "builtin.flux-kustomization-materializer",
       "sourceExtension": "builtin.flux-kustomization",
       "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
     }
@@ -1643,10 +1769,10 @@
         "documentIndex": 1
       },
       "origin": {
-        "renderer": "kustomize",
+        "renderer": "builtin.flux-kustomization",
         "rootPath": "$FIXTURE_ROOT/flux/apps",
         "phaseHint": 1,
-        "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|kustomize",
+        "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
       },
       "certainty": "Certain",
@@ -1706,10 +1832,10 @@
         "documentIndex": 2
       },
       "origin": {
-        "renderer": "kustomize",
+        "renderer": "builtin.flux-kustomization",
         "rootPath": "$FIXTURE_ROOT/flux/apps",
         "phaseHint": 1,
-        "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|kustomize",
+        "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
         "generated": {
           "baseName": "app-config",
@@ -1731,6 +1857,41 @@
       }
     },
     {
+      "key": "core/v1/ConfigMap/flux-system/app-vars",
+      "presence": "Declared",
+      "apiVersion": "v1",
+      "namespaced": true,
+      "id": {
+        "version": "v1",
+        "kind": "ConfigMap",
+        "namespace": "flux-system",
+        "name": "app-vars"
+      },
+      "source": {
+        "path": "$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml",
+        "documentIndex": 4
+      },
+      "origin": {
+        "renderer": "yaml",
+        "rootPath": "$FIXTURE_ROOT/flux/flux-system",
+        "phaseHint": 1,
+        "sourceTargetKey": "path|$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml|yaml"
+      },
+      "certainty": "Certain",
+      "phase": 2,
+      "raw": {
+        "apiVersion": "v1",
+        "data": {
+          "APP_SERVICE_ACCOUNT": "app"
+        },
+        "kind": "ConfigMap",
+        "metadata": {
+          "name": "app-vars",
+          "namespace": "flux-system"
+        }
+      }
+    },
+    {
       "key": "core/v1/Namespace/_cluster/apps",
       "presence": "Declared",
       "apiVersion": "v1",
@@ -1745,10 +1906,10 @@
         "documentIndex": 0
       },
       "origin": {
-        "renderer": "kustomize",
+        "renderer": "builtin.flux-kustomization",
         "rootPath": "$FIXTURE_ROOT/flux/infra",
         "phaseHint": 1,
-        "sourceTargetKey": "path|$FIXTURE_ROOT/flux/infra|kustomize",
+        "sourceTargetKey": "path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra"
       },
       "certainty": "Certain",
@@ -1807,10 +1968,10 @@
         "documentIndex": 0
       },
       "origin": {
-        "renderer": "kustomize",
+        "renderer": "builtin.flux-kustomization",
         "rootPath": "$FIXTURE_ROOT/flux/apps",
         "phaseHint": 1,
-        "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|kustomize",
+        "sourceTargetKey": "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
         "sourceObjectKey": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps"
       },
       "certainty": "Certain",
@@ -1838,7 +1999,7 @@
       },
       "source": {
         "path": "$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml",
-        "documentIndex": 5
+        "documentIndex": 6
       },
       "origin": {
         "renderer": "yaml",
@@ -1863,6 +2024,17 @@
           ],
           "interval": "10m",
           "path": "./apps",
+          "postBuild": {
+            "substitute": {
+              "IMAGE_TAG": "1.25"
+            },
+            "substituteFrom": [
+              {
+                "kind": "ConfigMap",
+                "name": "app-vars"
+              }
+            ]
+          },
           "sourceRef": {
             "kind": "GitRepository",
             "name": "platform"
@@ -1884,7 +2056,7 @@
       },
       "source": {
         "path": "$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml",
-        "documentIndex": 4
+        "documentIndex": 5
       },
       "origin": {
         "renderer": "yaml",
@@ -1995,6 +2167,17 @@
       }
     },
     {
+      "subjectId": "core/v1/ConfigMap/flux-system/app-vars",
+      "subjectKind": "k8s.object",
+      "certainty": "Certain",
+      "flags": {
+        "runtimeDependent": false,
+        "hasAmbiguousDependency": false,
+        "hasUnsatisfiedPrereqs": false,
+        "phaseTentative": false
+      }
+    },
+    {
       "subjectId": "core/v1/Namespace/_cluster/apps",
       "subjectKind": "k8s.object",
       "certainty": "Certain",
@@ -2061,7 +2244,7 @@
       }
     },
     {
-      "subjectId": "target:path|$FIXTURE_ROOT/flux/apps|kustomize",
+      "subjectId": "target:path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer",
       "subjectKind": "analysis.target.path",
       "certainty": "Certain",
       "flags": {
@@ -2083,7 +2266,7 @@
       }
     },
     {
-      "subjectId": "target:path|$FIXTURE_ROOT/flux/infra|kustomize",
+      "subjectId": "target:path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer",
       "subjectKind": "analysis.target.path",
       "certainty": "Certain",
       "flags": {
@@ -2138,6 +2321,17 @@
     },
     {
       "id": "edge-0005",
+      "from": "core/v1/ConfigMap/flux-system/app-vars",
+      "to": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
+      "kind": "References",
+      "reasonCode": "flux-postbuild-substitute-from",
+      "explanation": "Kustomization flux-system/apps references ConfigMap flux-system/app-vars via spec.postBuild.substituteFrom",
+      "sourceFieldPath": "spec.postBuild.substituteFrom",
+      "certainty": "Certain",
+      "contributor": "flux"
+    },
+    {
+      "id": "edge-0006",
       "from": "core/v1/Namespace/_cluster/apps",
       "to": "apps/v1/Deployment/apps/app",
       "kind": "ApplyBefore",
@@ -2148,7 +2342,7 @@
       "contributor": "flux"
     },
     {
-      "id": "edge-0006",
+      "id": "edge-0007",
       "from": "core/v1/Namespace/_cluster/apps",
       "to": "apps/v1/Deployment/apps/app",
       "kind": "ApplyBefore",
@@ -2158,7 +2352,7 @@
       "contributor": "core"
     },
     {
-      "id": "edge-0007",
+      "id": "edge-0008",
       "from": "core/v1/Namespace/_cluster/apps",
       "to": "core/v1/ConfigMap/apps/app-config-2hg8t92cgb",
       "kind": "ApplyBefore",
@@ -2169,7 +2363,7 @@
       "contributor": "flux"
     },
     {
-      "id": "edge-0008",
+      "id": "edge-0009",
       "from": "core/v1/Namespace/_cluster/apps",
       "to": "core/v1/ConfigMap/apps/app-config-2hg8t92cgb",
       "kind": "ApplyBefore",
@@ -2179,7 +2373,7 @@
       "contributor": "core"
     },
     {
-      "id": "edge-0009",
+      "id": "edge-0010",
       "from": "core/v1/Namespace/_cluster/apps",
       "to": "core/v1/ServiceAccount/apps/app",
       "kind": "ApplyBefore",
@@ -2190,7 +2384,7 @@
       "contributor": "flux"
     },
     {
-      "id": "edge-0010",
+      "id": "edge-0011",
       "from": "core/v1/Namespace/_cluster/apps",
       "to": "core/v1/ServiceAccount/apps/app",
       "kind": "ApplyBefore",
@@ -2200,7 +2394,17 @@
       "contributor": "core"
     },
     {
-      "id": "edge-0011",
+      "id": "edge-0012",
+      "from": "core/v1/Namespace/_cluster/flux-system",
+      "to": "core/v1/ConfigMap/flux-system/app-vars",
+      "kind": "ApplyBefore",
+      "reasonCode": "namespace-membership",
+      "explanation": "Namespace \"flux-system\" should exist before namespaced resource ConfigMap flux-system/app-vars",
+      "certainty": "Certain",
+      "contributor": "core"
+    },
+    {
+      "id": "edge-0013",
       "from": "core/v1/Namespace/_cluster/flux-system",
       "to": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
       "kind": "ApplyBefore",
@@ -2210,7 +2414,7 @@
       "contributor": "core"
     },
     {
-      "id": "edge-0012",
+      "id": "edge-0014",
       "from": "core/v1/Namespace/_cluster/flux-system",
       "to": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
       "kind": "ApplyBefore",
@@ -2220,7 +2424,7 @@
       "contributor": "core"
     },
     {
-      "id": "edge-0013",
+      "id": "edge-0015",
       "from": "core/v1/Namespace/_cluster/flux-system",
       "to": "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform",
       "kind": "ApplyBefore",
@@ -2230,7 +2434,7 @@
       "contributor": "core"
     },
     {
-      "id": "edge-0014",
+      "id": "edge-0016",
       "from": "core/v1/ServiceAccount/apps/app",
       "to": "apps/v1/Deployment/apps/app",
       "kind": "References",
@@ -2241,7 +2445,7 @@
       "contributor": "refs"
     },
     {
-      "id": "edge-0015",
+      "id": "edge-0017",
       "from": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
       "to": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
       "kind": "ApplyBefore",
@@ -2252,7 +2456,7 @@
       "contributor": "flux"
     },
     {
-      "id": "edge-0016",
+      "id": "edge-0018",
       "from": "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform",
       "to": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
       "kind": "References",
@@ -2263,7 +2467,7 @@
       "contributor": "flux"
     },
     {
-      "id": "edge-0017",
+      "id": "edge-0019",
       "from": "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform",
       "to": "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
       "kind": "References",
@@ -2286,6 +2490,7 @@
     {
       "index": 2,
       "subjectIds": [
+        "core/v1/ConfigMap/flux-system/app-vars",
         "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform"
       ]
     },
@@ -2323,6 +2528,7 @@
       "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/kustomizations.kustomize.toolkit.fluxcd.io": 1,
       "apps/v1/Deployment/apps/app": 6,
       "core/v1/ConfigMap/apps/app-config-2hg8t92cgb": 5,
+      "core/v1/ConfigMap/flux-system/app-vars": 2,
       "core/v1/Namespace/_cluster/apps": 4,
       "core/v1/Namespace/_cluster/flux-system": 1,
       "core/v1/ServiceAccount/apps/app": 5,
@@ -2332,41 +2538,45 @@
     },
     "targetsBySourceObject": {
       "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps": [
-        "path|$FIXTURE_ROOT/flux/apps|kustomize"
+        "path|$FIXTURE_ROOT/flux/apps|builtin.flux-kustomization-materializer"
       ],
       "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra": [
-        "path|$FIXTURE_ROOT/flux/infra|kustomize"
+        "path|$FIXTURE_ROOT/flux/infra|builtin.flux-kustomization-materializer"
       ]
     },
     "incomingRelationsBySubject": {
       "apps/v1/Deployment/apps/app": [
         "rel-0004",
-        "rel-0005",
         "rel-0006",
-        "rel-0014"
+        "rel-0007",
+        "rel-0016"
       ],
       "core/v1/ConfigMap/apps/app-config-2hg8t92cgb": [
-        "rel-0007",
-        "rel-0008"
+        "rel-0008",
+        "rel-0009"
+      ],
+      "core/v1/ConfigMap/flux-system/app-vars": [
+        "rel-0012"
       ],
       "core/v1/ServiceAccount/apps/app": [
-        "rel-0009",
-        "rel-0010"
+        "rel-0010",
+        "rel-0011"
       ],
       "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps": [
         "rel-0002",
-        "rel-0011",
-        "rel-0015",
-        "rel-0016"
+        "rel-0005",
+        "rel-0013",
+        "rel-0017",
+        "rel-0018"
       ],
       "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra": [
         "rel-0003",
-        "rel-0012",
-        "rel-0017"
+        "rel-0014",
+        "rel-0019"
       ],
       "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform": [
         "rel-0001",
-        "rel-0013"
+        "rel-0015"
       ]
     },
     "outgoingRelationsBySubject": {
@@ -2380,28 +2590,32 @@
       "core/v1/ConfigMap/apps/app-config-2hg8t92cgb": [
         "rel-0004"
       ],
+      "core/v1/ConfigMap/flux-system/app-vars": [
+        "rel-0005"
+      ],
       "core/v1/Namespace/_cluster/apps": [
-        "rel-0005",
         "rel-0006",
         "rel-0007",
         "rel-0008",
         "rel-0009",
-        "rel-0010"
+        "rel-0010",
+        "rel-0011"
       ],
       "core/v1/Namespace/_cluster/flux-system": [
-        "rel-0011",
         "rel-0012",
-        "rel-0013"
-      ],
-      "core/v1/ServiceAccount/apps/app": [
-        "rel-0014"
-      ],
-      "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra": [
+        "rel-0013",
+        "rel-0014",
         "rel-0015"
       ],
-      "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform": [
-        "rel-0016",
+      "core/v1/ServiceAccount/apps/app": [
+        "rel-0016"
+      ],
+      "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra": [
         "rel-0017"
+      ],
+      "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform": [
+        "rel-0018",
+        "rel-0019"
       ]
     },
     "conditionsBySubject": {
@@ -2466,6 +2680,7 @@
         "core/v1/ServiceAccount/apps/app"
       ],
       "flux-system": [
+        "core/v1/ConfigMap/flux-system/app-vars",
         "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
         "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",
         "source.toolkit.fluxcd.io/v1/GitRepository/flux-system/platform"
@@ -2473,7 +2688,8 @@
     },
     "objectsByKind": {
       "ConfigMap": [
-        "core/v1/ConfigMap/apps/app-config-2hg8t92cgb"
+        "core/v1/ConfigMap/apps/app-config-2hg8t92cgb",
+        "core/v1/ConfigMap/flux-system/app-vars"
       ],
       "CustomResourceDefinition": [
         "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/gitrepositories.source.toolkit.fluxcd.io",
@@ -2506,6 +2722,7 @@
       "$FIXTURE_ROOT/flux/flux-system/kustomizations.yaml": [
         "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/gitrepositories.source.toolkit.fluxcd.io",
         "apiextensions.k8s.io/v1/CustomResourceDefinition/_cluster/kustomizations.kustomize.toolkit.fluxcd.io",
+        "core/v1/ConfigMap/flux-system/app-vars",
         "core/v1/Namespace/_cluster/flux-system",
         "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/apps",
         "kustomize.toolkit.fluxcd.io/v1/Kustomization/flux-system/infra",

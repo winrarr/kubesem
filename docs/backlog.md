@@ -102,6 +102,24 @@ Bias:
 - prefer shared helpers before new kernel facts
 - prefer more analyzers before inventing generic frameworks
 
+### Generated Artifact Binding
+
+Potential future generic support for repositories that analyze checked-in or prebuilt generated manifests while preserving provenance back to the source definition.
+
+Possible uses:
+
+- checked-in `rendered/` directories
+- build-step outputs analyzed as an input tree
+- controller-oriented source objects such as `HelmRelease` that also have separately generated local manifests
+
+If this is implemented later, keep it generic:
+
+- bind generated manifest trees back to source subjects explicitly
+- preserve source-to-artifact provenance in the document
+- avoid tool-specific special cases for `HelmRelease`, `rendered/`, or one repo layout
+
+Do not special-case generated artifacts until repeated repo pressure shows a stable generic shape.
+
 ## Analyzer Coverage
 
 ### Broader Kubernetes Static Validation

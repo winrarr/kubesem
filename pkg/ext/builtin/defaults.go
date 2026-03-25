@@ -8,6 +8,7 @@ func DefaultRegistry() *ext.Registry {
 	registry.Register(YAMLMaterializer{})
 	registry.Register(KustomizeMaterializer{})
 	registry.Register(HelmMaterializer{})
+	registry.Register(FluxKustomizationMaterializer{})
 	registry.Register(CertManagerExtension{})
 	registry.Register(ESOExtension{})
 	registry.Register(KubernetesObjectResolution{})

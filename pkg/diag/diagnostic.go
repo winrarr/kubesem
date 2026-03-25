@@ -13,6 +13,7 @@ const (
 const (
 	CodeUnresolvedReference    = "UnresolvedReference"
 	CodeMissingReferenceKey    = "MissingReferenceKey"
+	CodeMissingSubstitutionVar = "MissingSubstitutionVariable"
 	CodeMissingCRD             = "MissingCRD"
 	CodeRuntimeDependentHelm   = "RuntimeDependentHelm"
 	CodeGeneratedNameAmbiguity = "GeneratedNameAmbiguity"

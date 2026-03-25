@@ -3,6 +3,7 @@ module kubelens
 go 1.25.0
 
 require (
+	github.com/drone/envsubst/v2 v2.0.0-20210730161058-179042472c46
 	helm.sh/helm/v3 v3.20.1
 	k8s.io/apimachinery v0.35.3
 	sigs.k8s.io/kustomize/api v0.21.1

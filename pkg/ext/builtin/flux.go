@@ -64,6 +64,9 @@ func (FluxKustomizationExtension) Run(_ context.Context, snapshot kernel.Snapsho
 		for _, ref := range fluxConfigRefs(obj) {
 			target, ok := objectsByKey[ref.Target.Key()]
 			if !ok {
+				if ref.Optional {
+					continue
+				}
 				diagnostics = append(diagnostics, diag.Diagnostic{
 					Code:       diag.CodeUnresolvedReference,
 					Severity:   diag.Warning,
@@ -203,6 +206,7 @@ func (FluxKustomizationExtension) Run(_ context.Context, snapshot kernel.Snapsho
 				})
 			} else {
 				for _, target := range discoveredTargets {
+					target.PreferredMaterializer = fluxManagedMaterializer
 					targets = append(targets, ext.MustTargetSubject(target))
 				}
 				hintUses = append(hintUses, kernel.HintUse{
@@ -411,6 +415,7 @@ type fluxReference struct {
 	Target     model.ObjectID
 	FieldPath  string
 	ReasonCode string
+	Optional   bool
 }
 
 func fluxConfigRefs(obj model.Object) []fluxReference {
@@ -448,10 +453,12 @@ func fluxConfigRefs(obj model.Object) []fluxReference {
 		default:
 			continue
 		}
+		optional, _ := entry["optional"].(bool)
 		refs = append(refs, fluxReference{
 			Target:     model.ObjectID{Version: version, Kind: targetKind, Namespace: obj.ID.Namespace, Name: name},
 			FieldPath:  "spec.postBuild.substituteFrom",
 			ReasonCode: "flux-postbuild-substitute-from",
+			Optional:   optional,
 		})
 	}
 
